@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshvardhan | Websites for businesses</title>
+  <meta name="description" content="Harshvardhan Singh Chauhan is a freelance web designer and developer. Fast, mobile-friendly websites for restaurants, salons, gyms, clinics and local businesses.">
+  <meta name="theme-color" content="#EDEFF3">
+  <meta property="og:title" content="Harshvardhan | Websites for businesses">
+  <meta property="og:description" content="Fast, mobile-friendly websites for restaurants, salons, gyms, clinics and local businesses.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/work/restaurant.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" integrity="sha384-gNKFsxEO/HxWOwNuzDJ+LC49+5LQTHKAZjdsSKgbraM36zXn2VDakftLnW9c7W3t" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    // Enable animation states early; fall back to plain page if scripts never arrive.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+      try { if (sessionStorage.getItem('hv-seen')) d.classList.add('seen'); } catch (e) {}
+      setTimeout(function () { if (!window.__hvReady) d.classList.remove('js'); }, 5000);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Loader: rolling counter -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="counter">
+        <span class="counter__col"><span class="counter__strip" data-strip="h"><span>0</span><span>1</span></span></span>
+        <span class="counter__col"><span class="counter__strip" data-strip="t"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span>
+        <span class="counter__col"><span class="counter__strip" data-strip="o"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span>
+      </div>
+      <p class="loader__name">Harshvardhan</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <a class="logo" href="#top" aria-label="Harshvardhan, back to top">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" /><path d="M8 10v12M8 16h7M15 10v12M17.5 10l4.5 12 4.5-12" /></svg>
+        <span>Harshvardhan</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#process">Process</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact">Book a free call</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="nav__toggle-label">Menu</span>
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="#process">Process</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="menu__foot">
+        <a href="mailto:harshchauhan4542@gmail.com">harshchauhan4542@gmail.com</a>
+        <a href="tel:+918930525786">+91 89305 25786</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero__meta" data-hero-fade>
+          <span>Freelance web designer and developer</span>
+          <span class="hero__time">India, <time data-clock>--:--</time> IST</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>Taking new projects</span>
+        </div>
+
+        <h1 class="hero__title" data-hero-title>Websites that make your business look as good as it really is.</h1>
+
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="hero__lead" data-hero-fade>I'm Harshvardhan. I plan, design and build fast, mobile-friendly websites for restaurants, salons, gyms, clinics and local shops, then keep them running after launch.</p>
+            <div class="hero__actions" data-hero-fade>
+              <a class="btn btn--primary" href="#contact">Book a free call</a>
+              <a class="btn btn--ghost" href="#work">See my work</a>
+            </div>
+            <ul class="hero__points" data-hero-fade>
+              <li>Ready in 1 to 3 weeks</li>
+              <li>Fixed price, agreed up front</li>
+              <li>You talk to me directly</li>
+            </ul>
+          </div>
+
+          <figure class="board" data-board>
+            <div class="board__canvas">
+              <div class="board__art">
+              <svg class="drawing" viewBox="0 0 800 470" role="img" aria-labelledby="drawing-title">
+                <title id="drawing-title">A website plan with labels for the call button, photos and services, which turns into a finished restaurant website.</title>
+                <!-- dimension line -->
+                <g class="dim">
+                  <path d="M30 30H610M30 22v16M610 22v16M26 34l8-8M606 34l8-8" />
+                  <rect x="282" y="21" width="76" height="18" class="dim__patch" />
+                  <text x="320" y="34" text-anchor="middle">1440 px</text>
+                </g>
+                <!-- browser frame -->
+                <g class="draw">
+                  <rect x="30" y="50" width="580" height="400" rx="10" />
+                  <path d="M30 82H610" />
+                  <circle cx="50" cy="66" r="4" /><circle cx="66" cy="66" r="4" /><circle cx="82" cy="66" r="4" />
+                  <rect x="110" y="58" width="260" height="16" rx="8" />
+                  <!-- nav -->
+                  <circle cx="62" cy="108" r="12" />
+                  <path d="M400 108h28M442 108h28M484 108h28" />
+                  <rect x="528" y="98" width="62" height="20" rx="10" class="hl" />
+                  <!-- hero -->
+                  <rect x="54" y="146" width="230" height="18" rx="2" />
+                  <rect x="54" y="172" width="180" height="18" rx="2" />
+                  <path d="M54 212h220M54 224h200M54 236h160" />
+                  <rect x="54" y="256" width="104" height="30" rx="15" class="hl" />
+                  <rect x="168" y="256" width="84" height="30" rx="15" />
+                  <!-- photo -->
+                  <rect x="316" y="136" width="270" height="160" rx="4" />
+                  <path d="M316 136L586 296M586 136L316 296" class="thin" />
+                  <!-- service cards -->
+                  <rect x="54" y="318" width="166" height="108" rx="4" />
+                  <rect x="236" y="318" width="166" height="108" rx="4" />
+                  <rect x="418" y="318" width="166" height="108" rx="4" />
+                  <path d="M70 396h96M70 408h66M252 396h96M252 408h66M434 396h96M434 408h66" class="thin" />
+                  <circle cx="84" cy="352" r="14" /><circle cx="266" cy="352" r="14" /><circle cx="448" cy="352" r="14" />
+                </g>
+                <!-- callouts -->
+                <g class="callouts">
+                  <g class="callout"><circle cx="590" cy="108" r="3" /><path d="M590 108H640" /><text x="648" y="104">Call or</text><text x="648" y="120">book button</text></g>
+                  <g class="callout"><circle cx="586" cy="216" r="3" /><path d="M586 216H640" /><text x="648" y="212">Your real</text><text x="648" y="228">photos</text></g>
+                  <g class="callout"><circle cx="584" cy="372" r="3" /><path d="M584 372H640" /><text x="648" y="368">Services</text><text x="648" y="384">and prices</text></g>
+                </g>
+              </svg>
+              <div class="board__live" data-live>
+                <img src="assets/work/restaurant.webp" alt="Homepage of Vasudeva Restaurant's website, with a booking form and Google rating" width="1440" height="900">
+              </div>
+              </div>
+            </div>
+            <figcaption class="board__bar">
+              <div class="toggle" role="group" aria-label="Show the plan or the finished site">
+                <button type="button" class="toggle__btn" data-view="plan" aria-pressed="true">Plan</button>
+                <button type="button" class="toggle__btn" data-view="live" aria-pressed="false">Finished site</button>
+              </div>
+              <span class="board__caption">Vasudeva Restaurant, Gurugram</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for -->
+    <div class="marquee" aria-label="Businesses I build for: restaurants, salons, gyms, real estate, clinics, cafés, coaching centres, boutiques and hotels">
+      <div class="marquee__track" aria-hidden="true">
+        <div class="marquee__group">
+          <span>Restaurants</span><i class="g g--c"></i><span>Salons</span><i class="g g--s"></i><span>Gyms</span><i class="g g--t"></i><span>Real estate</span><i class="g g--c"></i><span>Clinics</span><i class="g g--s"></i><span>Cafés</span><i class="g g--t"></i><span>Coaching centres</span><i class="g g--c"></i><span>Boutiques</span><i class="g g--s"></i><span>Hotels</span><i class="g g--t"></i>
+        </div>
+        <div class="marquee__group">
+          <span>Restaurants</span><i class="g g--c"></i><span>Salons</span><i class="g g--s"></i><span>Gyms</span><i class="g g--t"></i><span>Real estate</span><i class="g g--c"></i><span>Clinics</span><i class="g g--s"></i><span>Cafés</span><i class="g g--t"></i><span>Coaching centres</span><i class="g g--c"></i><span>Boutiques</span><i class="g g--s"></i><span>Hotels</span><i class="g g--t"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statement -->
+    <section class="statement">
+      <div class="wrap">
+        <h2 class="statement__title" data-reveal="blur">Your website isn't decoration. It's where customers decide whether to call you, visit you, or keep scrolling.</h2>
+        <div class="statement__grid">
+          <p class="statement__body">Most people look a business up online before they walk in. I make sure what they find is clear, quick and trustworthy: your services, your prices, your photos, and one tap to call or WhatsApp you.</p>
+          <p class="equation" aria-label="Design plus build plus care equals one person, start to finish.">
+            <span>Design</span><b aria-hidden="true">+</b><span>Build</span><b aria-hidden="true">+</b><span>Care</span><b aria-hidden="true">=</b><span class="equation__result">One person, start to finish.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-reveal="blur">How we'll work together</h2>
+          <p>Four steps from the first call to a live website. You always know what happens next.</p>
+        </div>
+
+        <div class="route" data-route>
+          <svg class="route__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M20 20H980" class="route__base" />
+            <path d="M20 20H980" class="route__ink" data-route-ink />
+          </svg>
+          <span class="route__end route__end--a" aria-hidden="true">A</span>
+          <span class="route__end route__end--b" aria-hidden="true">B</span>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3>Free call</h3>
+            <p>We talk about your business, your customers and what the site needs to do. It takes about 20 minutes and costs nothing.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3>Design</h3>
+            <p>You see the full design before any code is written, and ask for changes until it feels right for your business.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3>Build</h3>
+            <p>I build it to load fast on every phone and to be ready for Google. You get a private link to try it first.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <h3>Launch and care</h3>
+            <p>I put it live on your own domain, show you how it works, and fix anything that comes up after launch.</p>
+          </li>
+        </ol>
+        <p class="route__legend"><span>A</span> Your idea <span>B</span> Your live website</p>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-reveal="blur">Recent work</h2>
+          <p>Live websites I've designed and built for businesses. Open any of them on your phone to see how they feel.</p>
+        </div>
+      </div>
+
+      <div class="work__stage" data-work>
+        <div class="wrap work__grid">
+          <ol class="work__list">
+            <li class="work-item">
+              <div class="work-item__text">
+                <h3>Vasudeva Restaurant</h3>
+                <p class="work-item__type">Restaurant, Gurugram</p>
+                <p>A booking form for dinners and parties, real photos of the space, the Google rating up front and a call button that follows you down the page.</p>
+                <a class="link" href="https://vasudevarestaurant.in/" target="_blank" rel="noopener">Visit vasudevarestaurant.in</a>
+              </div>
+              <div class="work-item__media">
+                <div class="mask"><img src="assets/work/restaurant.webp" alt="Vasudeva Restaurant website on desktop" width="1440" height="900" loading="lazy"></div>
+                <div class="phone"><img src="assets/work/restaurant-mobile.webp" alt="Vasudeva Restaurant website on a phone" width="585" height="1266" loading="lazy"></div>
+              </div>
+            </li>
+            <li class="work-item">
+              <div class="work-item__text">
+                <h3>Glitz &amp; Bliss</h3>
+                <p class="work-item__type">Unisex salon, Gurugram</p>
+                <p>Services for hair, skin, makeup and nails, a lookbook of real work, and a one-tap call button so visitors can book straight away.</p>
+                <a class="link" href="https://gurgaonsector99.glitzandbliss.in/" target="_blank" rel="noopener">Visit glitzandbliss.in</a>
+              </div>
+              <div class="work-item__media">
+                <div class="mask"><img src="assets/work/salon.webp" alt="Glitz and Bliss salon website on desktop" width="1440" height="900" loading="lazy"></div>
+                <div class="phone"><img src="assets/work/salon-mobile.webp" alt="Glitz and Bliss salon website on a phone" width="585" height="1266" loading="lazy"></div>
+              </div>
+            </li>
+            <li class="work-item">
+              <div class="work-item__text">
+                <h3>Chauhan Properties</h3>
+                <p class="work-item__type">Estate agent, Gurugram</p>
+                <p>Services for buying, selling and renting, opening hours, the office address and a WhatsApp button for quick enquiries.</p>
+                <a class="link" href="https://chauhan-properties.grexa.site/" target="_blank" rel="noopener">Visit chauhan-properties</a>
+              </div>
+              <div class="work-item__media">
+                <div class="mask"><img src="assets/work/properties.webp" alt="Chauhan Properties website on desktop" width="1440" height="900" loading="lazy"></div>
+                <div class="phone"><img src="assets/work/properties-mobile.webp" alt="Chauhan Properties website on a phone" width="585" height="1266" loading="lazy"></div>
+              </div>
+            </li>
+            <li class="work-item">
+              <div class="work-item__text">
+                <h3>Pro Ultimate</h3>
+                <p class="work-item__type">Gyms and fitness equipment</p>
+                <p>A bold, video-led site for gym locations, equipment sales and franchise enquiries, with a call-back form for new leads.</p>
+                <a class="link" href="https://proultimate.com/" target="_blank" rel="noopener">Visit proultimate.com</a>
+              </div>
+              <div class="work-item__media">
+                <div class="mask"><img src="assets/work/gym.webp" alt="Pro Ultimate gym website on desktop" width="1440" height="900" loading="lazy"></div>
+                <div class="phone"><img src="assets/work/gym-mobile.webp" alt="Pro Ultimate gym website on a phone" width="585" height="1266" loading="lazy"></div>
+              </div>
+            </li>
+          </ol>
+          <p class="work__count" aria-hidden="true"><span data-work-count>1</span> / 4</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="wrap about__grid">
+        <h2 class="about__title" data-reveal="blur">Hi, I'm Harshvardhan.</h2>
+        <div class="about__body">
+          <p class="about__lead">I study engineering at IIT Kharagpur and build websites for businesses on the side. You deal with me directly from the first call to launch, with no agency in the middle and no hand-offs.</p>
+          <dl class="spec">
+            <div><dt>Studying</dt><dd>Dual degree (B.Tech + M.Tech) in Aerospace Engineering, IIT Kharagpur</dd></div>
+            <div><dt>Building websites</dt><dd>2+ years, for restaurants, salons, gyms and property firms</dd></div>
+            <div><dt>Started</dt><dd>Co-founded Past Perfect, a marketplace used by 2,000+ people</dd></div>
+            <div><dt>Next</dt><dd>AI Engineer intern at Windflow.ai, summer 2027</dd></div>
+            <div><dt>Also</dt><dd>Codeforces Specialist, 600+ coding problems solved</dd></div>
+          </dl>
+          <p class="about__more">Need more than a website? I also build booking systems, dashboards and AI chat assistants that answer your customers' questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-reveal="blur">Packages</h2>
+          <p>Clear starting prices. Your final price is agreed before any work begins, so there are no surprises.</p>
+        </div>
+
+        <div class="sheets">
+          <article class="sheet">
+            <h3>Starter</h3>
+            <p class="sheet__desc">A clean, credible site for a new business or one that has never been online.</p>
+            <p class="sheet__price"><span>From</span> ₹12,000</p>
+            <ul class="sheet__list">
+              <li>1 to 3 pages</li>
+              <li>Design made for your brand</li>
+              <li>Call, WhatsApp and Google Maps</li>
+              <li>Contact form to your email</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Book a free call</a>
+            <dl class="titleblock">
+              <div><dt>Pages</dt><dd>1–3</dd></div>
+              <div><dt>Ready in</dt><dd>5–7 days</dd></div>
+              <div><dt>Design rounds</dt><dd>2</dd></div>
+            </dl>
+          </article>
+
+          <article class="sheet sheet--pick">
+            <span class="stamp" aria-hidden="true">Best for most businesses</span>
+            <h3>Business</h3>
+            <p class="sheet__desc">Everything a growing business needs to win customers online and look established.</p>
+            <p class="sheet__price"><span>From</span> ₹25,000</p>
+            <ul class="sheet__list">
+              <li>5 to 8 pages</li>
+              <li>Menu, services or price lists</li>
+              <li>Photo gallery and Google reviews</li>
+              <li>Booking or enquiry forms</li>
+              <li>Google Business Profile setup</li>
+            </ul>
+            <a class="btn btn--primary" href="#contact">Book a free call</a>
+            <dl class="titleblock">
+              <div><dt>Pages</dt><dd>5–8</dd></div>
+              <div><dt>Ready in</dt><dd>2–3 weeks</dd></div>
+              <div><dt>Design rounds</dt><dd>3</dd></div>
+            </dl>
+          </article>
+
+          <article class="sheet">
+            <h3>Custom</h3>
+            <p class="sheet__desc">For businesses that need the site to do real work: take bookings, payments or answer questions.</p>
+            <p class="sheet__price"><span>From</span> ₹45,000</p>
+            <ul class="sheet__list">
+              <li>8+ pages</li>
+              <li>Online booking or payments</li>
+              <li>Admin panel to edit content</li>
+              <li>AI chat assistant (optional)</li>
+            </ul>
+            <a class="btn btn--ghost" href="#contact">Book a free call</a>
+            <dl class="titleblock">
+              <div><dt>Pages</dt><dd>8+</dd></div>
+              <div><dt>Ready in</dt><dd>3–5 weeks</dd></div>
+              <div><dt>Design rounds</dt><dd>Unlimited</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="included">
+          <h3>Every website includes</h3>
+          <ul>
+            <li>Works on every phone and screen</li>
+            <li>Loads fast</li>
+            <li>Set up for Google search</li>
+            <li>SSL security (https)</li>
+            <li>Help buying your domain</li>
+            <li>30 days of free fixes after launch</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq__grid">
+        <div class="section-head section-head--stack">
+          <h2 data-reveal="blur">Questions</h2>
+          <p>Tap a question to open it. Still unsure about something? <a class="link" href="#contact">Ask me directly.</a></p>
+        </div>
+
+        <div class="editor">
+          <div class="editor__bar">
+            <span class="editor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="editor__tab">FAQ.md</span>
+          </div>
+          <div class="editor__body" data-faq>
+            <div class="fold">
+              <h3><button class="ln ln--h" type="button" aria-expanded="true" aria-controls="faq-1"><span class="chev" aria-hidden="true"></span><span class="hash" aria-hidden="true"># </span>How long does a website take?</button></h3>
+              <div class="fold__body" id="faq-1">
+                <p class="ln">Most small business sites take 1 to 3 weeks from our first call. It depends on the number of pages and how quickly your photos and text arrive.</p>
+                <p class="ln ln--blank" aria-hidden="true"></p>
+              </div>
+            </div>
+            <div class="fold">
+              <h3><button class="ln ln--h" type="button" aria-expanded="false" aria-controls="faq-2"><span class="chev" aria-hidden="true"></span><span class="hash" aria-hidden="true"># </span>What do you need from me?</button></h3>
+              <div class="fold__body" id="faq-2" hidden>
+                <p class="ln">Your logo if you have one, photos of your place and work, your services and prices, and your contact details.</p>
+                <p class="ln">No good photos yet? I'll tell you exactly what to shoot on your phone, or use quality stock images for now.</p>
+                <p class="ln ln--blank" aria-hidden="true"></p>
+              </div>
+            </div>
+            <div class="fold">
+              <h3><button class="ln ln--h" type="button" aria-expanded="false" aria-controls="faq-3"><span class="chev" aria-hidden="true"></span><span class="hash" aria-hidden="true"># </span>Do I need to buy a domain and hosting?</button></h3>
+              <div class="fold__body" id="faq-3" hidden>
+                <p class="ln">You'll need a domain name (like yourbusiness.in), which usually costs ₹800 to ₹1,500 a year. I'll help you buy it in your own name and set up fast hosting, so you always own both.</p>
+                <p class="ln ln--blank" aria-hidden="true"></p>
+              </div>
+            </div>
+            <div class="fold">
+              <h3><button class="ln ln--h" type="button" aria-expanded="false" aria-controls="faq-4"><span class="chev" aria-hidden="true"></span><span class="hash" aria-hidden="true"># </span>Will my site show up on Google?</button></h3>
+              <div class="fold__body" id="faq-4" hidden>
+                <p class="ln">Every site is set up with what Google looks for: clear page titles, fast loading, a proper mobile layout and a link to your Google Business Profile.</p>
+                <p class="ln">Ranking higher takes time, but you'll start on the right foot.</p>
+                <p class="ln ln--blank" aria-hidden="true"></p>
+              </div>
+            </div>
+            <div class="fold">
+              <h3><button class="ln ln--h" type="button" aria-expanded="false" aria-controls="faq-5"><span class="chev" aria-hidden="true"></span><span class="hash" aria-hidden="true"># </span>Can I update the site myself later?</button></h3>
+              <div class="fold__body" id="faq-5" hidden>
+                <p class="ln">Yes. I can set up a simple way for you to change text, prices and photos. Or just send the changes to me on WhatsApp and I'll make them.</p>
+                <p class="ln ln--blank" aria-hidden="true"></p>
+              </div>
+            </div>
+            <div class="fold">
+              <h3><button class="ln ln--h" type="button" aria-expanded="false" aria-controls="faq-6"><span class="chev" aria-hidden="true"></span><span class="hash" aria-hidden="true"># </span>Do you work with businesses outside my city?</button></h3>
+              <div class="fold__body" id="faq-6" hidden>
+                <p class="ln">Yes. Everything works over calls, video and WhatsApp, so I can build for businesses anywhere in India or abroad.</p>
+                <p class="ln ln--blank" aria-hidden="true"></p>
+              </div>
+            </div>
+            <div class="fold">
+              <h3><button class="ln ln--h" type="button" aria-expanded="false" aria-controls="faq-7"><span class="chev" aria-hidden="true"></span><span class="hash" aria-hidden="true"># </span>How do payments work?</button></h3>
+              <div class="fold__body" id="faq-7" hidden>
+                <p class="ln">Usually half to start and half before the site goes live. Larger projects can be split into smaller milestones.</p>
+                <p class="ln">UPI, bank transfer and international payments all work.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="wrap contact__grid">
+        <div class="contact__intro">
+          <h2 data-reveal="blur">Tell me about your business.</h2>
+          <p class="contact__lead">Call, message or email. I usually reply within a day, and the first call is always free.</p>
+
+          <ul class="channels">
+            <li class="channel">
+              <span class="channel__label">Email</span>
+              <a class="channel__value" href="mailto:harshchauhan4542@gmail.com">harshchauhan4542@gmail.com</a>
+              <button class="channel__action" type="button" data-copy="harshchauhan4542@gmail.com">Copy</button>
+            </li>
+            <li class="channel">
+              <span class="channel__label">Phone</span>
+              <a class="channel__value" href="tel:+918930525786">+91 89305 25786</a>
+              <a class="channel__action" href="https://wa.me/918930525786?text=Hi%20Harshvardhan%2C%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a>
+            </li>
+            <li class="channel">
+              <span class="channel__label">LinkedIn</span>
+              <a class="channel__value" href="https://www.linkedin.com/in/harsh-vardhan4542/" target="_blank" rel="noopener">harsh-vardhan4542</a>
+              <a class="channel__action" href="https://www.linkedin.com/in/harsh-vardhan4542/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Open</a>
+            </li>
+          </ul>
+          <p class="sr-only" aria-live="polite" data-copy-status></p>
+        </div>
+
+        <form class="form" data-form novalidate>
+          <h3 class="form__title">Or send a quick message</h3>
+          <label class="field">
+            <span>Your name</span>
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>Business name</span>
+            <input name="business" type="text" autocomplete="organization">
+          </label>
+          <fieldset class="field field--choice">
+            <legend>What do you need?</legend>
+            <div class="chips">
+              <label><input type="radio" name="need" value="A new website" checked><span>A new website</span></label>
+              <label><input type="radio" name="need" value="A redesign of my current site"><span>A redesign</span></label>
+              <label><input type="radio" name="need" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <label class="field">
+            <span>A few words about it</span>
+            <textarea name="message" rows="4" placeholder="What does your business do, and what should the site help with?"></textarea>
+          </label>
+          <p class="form__error" data-form-error role="alert"></p>
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit" data-send="email">Send by email</button>
+            <button class="btn btn--ghost" type="submit" data-send="whatsapp">Send on WhatsApp</button>
+          </div>
+          <p class="form__note">Both buttons open your email or WhatsApp app with your message filled in, ready to send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <p class="footer__pitch">Websites for businesses, designed and built by one person who cares how they turn out.</p>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="mailto:harshchauhan4542@gmail.com">Email</a>
+          <a href="tel:+918930525786">Call</a>
+          <a href="https://wa.me/918930525786" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.linkedin.com/in/harsh-vardhan4542/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/HarshVardhansinghChauhan4542" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <p class="footer__word" aria-hidden="true">Harshvardhan</p>
+      <div class="footer__bottom">
+        <span>© 2026 Harshvardhan Singh Chauhan</span>
+        <span>India, <time data-clock>--:--</time> IST</span>
+        <a href="#top" data-top>Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" crossorigin="anonymous" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
