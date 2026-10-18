@@ -1,0 +1,14 @@
+Photos used in the concept sites. All are CC0 or public domain (via Openverse); no attribution is required, listed here for reference.
+
+ember-oat/img/hero.webp  CC0  freestocks.org  https://www.flickr.com/photos/135396164@N05/42261360291
+ember-oat/img/pour.webp  CC0  unknown  https://www.rawpixel.com/image/6035661/photo-image-public-domain-person-coffee
+ember-oat/img/overhead.webp  CC0  freestocks.org  https://www.flickr.com/photos/135396164@N05/28550715076
+ember-oat/img/breakfast.webp  CC0  freestocks.org  https://www.flickr.com/photos/135396164@N05/29767892498
+ember-oat/img/espresso.webp  PDM  tapecode  https://www.flickr.com/photos/148019735@N08/31813073584
+ember-oat/img/table.webp  CC0  freestocks.org  https://www.flickr.com/photos/135396164@N05/27390560067
+studio-mitti/img/hero.webp  PDM  Foto Miki Digital  https://www.flickr.com/photos/96511847@N04/10798143964
+studio-mitti/img/living.webp  CC0  unknown  https://www.rawpixel.com/image/5927318/photo-image-public-domain-minimalist-house
+studio-mitti/img/corner.webp  CC0  unknown  https://www.rawpixel.com/image/5917348/image-frame-light-public-domain
+studio-mitti/img/minimal.webp  CC0  unknown  https://www.rawpixel.com/image/5915137/image-light-public-domain-plants
+studio-mitti/img/lounge.webp  PDM  Foto Miki Digital  https://www.flickr.com/photos/96511847@N04/9200493419
+studio-mitti/img/bedroom.webp  PDM  Foto Miki Digital  https://www.flickr.com/photos/96511847@N04/9202944918

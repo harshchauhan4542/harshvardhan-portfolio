@@ -1,0 +1,12 @@
+{
+  "name": "Harshvardhan Singh Chauhan, Web Design",
+  "short_name": "Harshvardhan",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#EDEFF3",
+  "theme_color": "#EDEFF3",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

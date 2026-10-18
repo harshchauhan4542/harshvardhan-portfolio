@@ -26,6 +26,37 @@
   tick();
   setInterval(tick, 15000);
 
+  /* ---------- Light / dark theme ---------- */
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+  const isDark = () => root.getAttribute('data-theme') === 'dark';
+  const syncThemeBtn = () => {
+    themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  const applyTheme = (theme, remember) => {
+    root.setAttribute('data-theme', theme);
+    if (remember) { try { localStorage.setItem('hv-theme', theme); } catch (e) { /* storage blocked */ } }
+    syncThemeBtn();
+  };
+  syncThemeBtn();
+
+  themeBtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    if (!document.startViewTransition || reduce) { applyTheme(next, true); return; }
+    // Reveal the new theme as a circle growing out of the button.
+    const r = themeBtn.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(() => applyTheme(next, true));
+    vt.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 700, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
+  });
+
+
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
   if (motion && typeof Lenis !== 'undefined') {
@@ -293,6 +324,86 @@
       return () => tweens.forEach((t) => { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
     });
 
+    // Concept projects: pin the row and slide it sideways as you scroll (desktop)
+    const conceptsVp = document.querySelector('[data-concepts]');
+    const conceptsTrack = document.querySelector('[data-concepts-track]');
+    mm.add('(min-width: 992px)', () => {
+      const dist = () => Math.max(0, conceptsTrack.scrollWidth - conceptsVp.clientWidth);
+      const tw = gsap.to(conceptsTrack, {
+        x: () => -dist(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: conceptsVp,
+          start: 'center center',
+          end: () => '+=' + dist(),
+          pin: true,
+          scrub: 0.5,
+          invalidateOnRefresh: true
+        }
+      });
+      return () => {
+        if (tw.scrollTrigger) tw.scrollTrigger.kill();
+        tw.kill();
+        gsap.set(conceptsTrack, { clearProps: 'transform' });
+      };
+    });
+
+    // Marquee and hero badge spin faster with scroll speed, and follow scroll direction
+    const marquee = document.querySelector('.marquee');
+    marquee.classList.add('is-js');
+    const marqueeTween = gsap.to('.marquee__track', { xPercent: -50, duration: 42, ease: 'none', repeat: -1 });
+    const ringTween = gsap.to('[data-badge-ring]', { rotation: 360, duration: 18, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+    [marqueeTween, ringTween].forEach((t) => t.totalTime(t.duration() * 400));
+    const speed = { v: 1 };
+    ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        const dir = self.direction;
+        const boost = gsap.utils.clamp(1, 5, 1 + Math.abs(self.getVelocity()) / 700);
+        gsap.to(speed, {
+          v: dir * boost, duration: 0.25, overwrite: true,
+          onComplete: () => gsap.to(speed, { v: dir, duration: 1.4, ease: 'power2.out' })
+        });
+      }
+    });
+    gsap.ticker.add(() => {
+      marqueeTween.timeScale(speed.v);
+      ringTween.timeScale(speed.v);
+    });
+
+    // Big line before contact drifts sideways with scroll
+    gsap.fromTo('[data-bigline]', { xPercent: 0 }, {
+      xPercent: -28, ease: 'none',
+      scrollTrigger: { trigger: '.bigline', start: 'top bottom', end: 'bottom top', scrub: 0.5 }
+    });
+
+    // Footer name rises letter by letter
+    const footerWord = document.querySelector('[data-footer-word]');
+    if (hasSplit && footerWord) {
+      const chars = SplitText.create(footerWord, { type: 'chars', mask: 'chars' }).chars;
+      gsap.from(chars, {
+        yPercent: 105, duration: 1, ease: 'power4.out', stagger: 0.035,
+        scrollTrigger: { trigger: footerWord, start: 'top 95%', toggleActions: 'play none none none' }
+      });
+    }
+
+    // Magnetic pull on the main buttons (mouse only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.btn--primary, .badge, .theme-btn').forEach((el) => {
+        const strength = el.classList.contains('badge') ? 0.18 : 0.28;
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          gsap.to(el, {
+            x: (e.clientX - (r.left + r.width / 2)) * strength,
+            y: (e.clientY - (r.top + r.height / 2)) * strength,
+            duration: 0.4, ease: 'power3.out'
+          });
+        });
+        el.addEventListener('mouseleave', () => gsap.to(el, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' }));
+      });
+    }
+
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
     window.addEventListener('load', () => ScrollTrigger.refresh());
   };
@@ -368,7 +479,7 @@
     ].join('\n');
 
     if (via === 'whatsapp') {
-      window.open('https://wa.me/918930525786?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      window.open('https://api.whatsapp.com/send?phone=918930525786&text=' + encodeURIComponent(text), '_blank', 'noopener');
     } else {
       const subject = 'Website enquiry' + (business ? ` from ${business}` : '');
       window.location.href = 'mailto:harshchauhan4542@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
