@@ -6,10 +6,10 @@
   transition: transform .45s var(--ease), background-color .3s, box-shadow .3s;
 }
 .nav.is-scrolled {
-  background: linear-gradient(to bottom, rgba(6, 8, 13, .94), rgba(6, 8, 13, .74));
+  background: linear-gradient(to bottom, rgb(var(--shade-rgb) / .94), rgb(var(--shade-rgb) / .74));
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 rgba(236, 232, 221, .08);
+  box-shadow: 0 1px 0 rgb(var(--bone-rgb) / .08);
 }
 .nav.is-hidden { transform: translateY(-100%); }
 .nav__inner {
@@ -23,9 +23,9 @@
 .logo { display: inline-flex; align-items: center; margin-right: auto; text-decoration: none; min-width: 0; }
 .logo__name {
   display: block; height: 20px; width: auto;
-  filter: drop-shadow(0 0 6px rgba(159, 220, 255, .25)); transition: filter .3s;
+  filter: drop-shadow(0 0 6px rgb(var(--glow-rgb) / .25)); transition: filter .3s;
 }
-.logo:hover .logo__name { filter: drop-shadow(0 0 10px rgba(159, 220, 255, .6)); }
+.logo:hover .logo__name { filter: drop-shadow(0 0 10px rgb(var(--glow-rgb) / .6)); }
 
 .nav__links { display: flex; gap: 26px; }
 .nav__links a {
@@ -56,6 +56,8 @@
 .hk-sound:hover { border-color: var(--accent); color: var(--accent); }
 .hk-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .hk-sound .on { display: none; }
+/* theme toggle: same plate, without the pressed glow */
+.hk-theme[aria-pressed="true"] { box-shadow: none; }
 .hk-sound[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 16px var(--glow); }
 .hk-sound[aria-pressed="true"] .on { display: block; }
 .hk-sound[aria-pressed="true"] .off { display: none; }
@@ -80,7 +82,7 @@
   height: calc(100dvh - var(--nav-h));
   overflow-y: auto;
   background:
-    radial-gradient(600px 400px at 80% 0%, rgba(159, 220, 255, .08), transparent 70%),
+    radial-gradient(600px 400px at 80% 0%, rgb(var(--glow-rgb) / .08), transparent 70%),
     var(--paper);
   padding: 20px var(--gutter) 32px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
@@ -91,7 +93,7 @@
   display: flex; align-items: baseline; gap: 16px;
   font-family: var(--display); font-size: clamp(1.9rem, 8vw, 2.8rem); font-weight: 600; letter-spacing: .02em;
   text-decoration: none; padding: 12px 0;
-  border-bottom: 1px solid rgba(236, 232, 221, .1);
+  border-bottom: 1px solid rgb(var(--bone-rgb) / .1);
   animation: menu-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms);
 }
 .menu nav a.active { color: var(--accent); text-shadow: 0 0 20px var(--glow); }

@@ -13,7 +13,7 @@
   font-size: var(--fs-display);
   line-height: 1.02;
   max-width: 17ch;
-  text-shadow: 0 0 28px rgba(159, 220, 255, .22), 0 2px 0 rgba(0, 0, 0, .6);
+  text-shadow: 0 0 28px rgb(var(--glow-rgb) / .22), 0 2px 0 var(--emboss);
 }
 .hero__grid {
   display: grid;
@@ -36,9 +36,9 @@
 .wi {
   justify-self: end; width: 100%; max-width: 580px;
   padding: clamp(16px, 2.6svh, 28px) clamp(18px, 2vw, 30px);
-  background: linear-gradient(to bottom, rgba(6, 9, 15, .62), rgba(6, 9, 15, .78));
+  background: linear-gradient(to bottom, rgb(var(--shade-rgb) / .62), rgb(var(--shade-rgb) / .78));
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  border-radius: 3px; box-shadow: 0 40px 80px -40px #000;
+  border-radius: 3px; box-shadow: 0 40px 80px -40px var(--drop);
 }
 .wi__eyebrow {
   font-family: var(--display); font-size: .8rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
@@ -47,8 +47,8 @@
 .wi__lede { margin-top: 8px; color: var(--graphite); font-size: var(--fs-small); font-style: italic; }
 .wi__list { margin-top: clamp(14px, 2.4svh, 26px); }
 .wi__list li { position: relative; }
-.wi__rule { position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, rgba(236, 232, 221, .3), rgba(236, 232, 221, .06)); }
-.wi__list li:last-child::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, rgba(236, 232, 221, .3), rgba(236, 232, 221, .06)); }
+.wi__rule { position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, rgb(var(--bone-rgb) / .3), rgb(var(--bone-rgb) / .06)); }
+.wi__list li:last-child::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, rgb(var(--bone-rgb) / .3), rgb(var(--bone-rgb) / .06)); }
 .wi__row {
   display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; gap: 14px;
   padding: clamp(9px, 1.7svh, 16px) 6px; text-decoration: none; color: var(--ink);
@@ -78,7 +78,7 @@
 .page-hero__inner { position: relative; z-index: 1; }
 .page-hero__title {
   font-size: clamp(3rem, 1.4rem + 6vw, 7.4rem); line-height: 1; max-width: 14ch;
-  text-shadow: 0 0 34px rgba(159, 220, 255, .25), 0 2px 0 rgba(0, 0, 0, .6);
+  text-shadow: 0 0 34px rgb(var(--glow-rgb) / .25), 0 2px 0 var(--emboss);
 }
 .page-hero__title::after { width: min(340px, 80%); margin-top: 18px; }
 .page-hero__lead { margin-top: 22px; font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); max-width: 42ch; }

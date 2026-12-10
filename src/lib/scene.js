@@ -15,9 +15,9 @@ export function rng(seed) {
 const f = (n) => Math.round(n * 10) / 10;
 
 export const SCENE_DEFS = `
-  <linearGradient id="hk-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040915"/><stop offset=".55" stop-color="#0A1D38"/><stop offset="1" stop-color="#03060C"/></linearGradient>
-  <radialGradient id="hk-core"><stop offset="0" stop-color="#EAF8FF"/><stop offset=".25" stop-color="#9ED8FF" stop-opacity=".85"/><stop offset=".6" stop-color="#3E8FD0" stop-opacity=".35"/><stop offset="1" stop-color="#1B4E86" stop-opacity="0"/></radialGradient>
-  <linearGradient id="hk-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFFF" stop-opacity=".22"/><stop offset="1" stop-color="#CFEFFF" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hk-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sc-bg-1)"/><stop offset=".55" style="stop-color:var(--sc-bg-2)"/><stop offset="1" style="stop-color:var(--sc-bg-3)"/></linearGradient>
+  <radialGradient id="hk-core"><stop offset="0" style="stop-color:var(--sc-core-1)"/><stop offset=".25" style="stop-color:var(--sc-core-2)" stop-opacity=".85"/><stop offset=".6" style="stop-color:var(--sc-core-3)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--sc-core-4)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hk-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sc-ray)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--sc-ray)" stop-opacity="0"/></linearGradient>
   <linearGradient id="hk-trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--c-deep)"/><stop offset=".45" style="stop-color:var(--c-trunk)"/><stop offset=".7" style="stop-color:var(--c-trunk-hi)"/><stop offset="1" style="stop-color:var(--c-deep)"/></linearGradient>
   <linearGradient id="hk-root" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c-root)"/><stop offset="1" style="stop-color:var(--c-deep)"/></linearGradient>
   <radialGradient id="hk-pus" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#FFF1C8"/><stop offset=".3" stop-color="#FFB24A"/><stop offset=".75" stop-color="#E8641C"/><stop offset="1" stop-color="#7A2408"/></radialGradient>
@@ -136,14 +136,14 @@ function silhouettes(r) {
     const s = flip ? -1 : 1;
     const top = 900 - h;
     return `<g transform="translate(${x} 0) scale(${s} 1)">` +
-      `<path d="M0 905C6 ${900 - h * 0.5} 30 ${top + 60} 70 ${top + 30}" fill="none" stroke="#020307" stroke-width="13" stroke-linecap="round"/>` +
-      `<path d="M70 ${top + 30}c34-22 62 6 50 32-10 20-38 18-40 0-2-14 14-18 20-8" fill="none" stroke="#020307" stroke-width="10" stroke-linecap="round"/>` +
-      `<path d="M14 ${900 - h * 0.45}c-60-40-120-20-150 30 50 6 100-2 150-30Z" fill="#020307"/>` +
-      `<path d="M26 ${900 - h * 0.7}c50-50 110-46 140-10-50 14-96 18-140 10Z" fill="#020307"/>` +
-      `<g filter="url(#hk-glow)"><circle cx="112" cy="${top + 64}" r="4" fill="#BFEAFF"/></g></g>`;
+      `<path d="M0 905C6 ${900 - h * 0.5} 30 ${top + 60} 70 ${top + 30}" fill="none" style="stroke:var(--sc-sil)" stroke-width="13" stroke-linecap="round"/>` +
+      `<path d="M70 ${top + 30}c34-22 62 6 50 32-10 20-38 18-40 0-2-14 14-18 20-8" fill="none" style="stroke:var(--sc-sil)" stroke-width="10" stroke-linecap="round"/>` +
+      `<path d="M14 ${900 - h * 0.45}c-60-40-120-20-150 30 50 6 100-2 150-30Z" style="fill:var(--sc-sil)"/>` +
+      `<path d="M26 ${900 - h * 0.7}c50-50 110-46 140-10-50 14-96 18-140 10Z" style="fill:var(--sc-sil)"/>` +
+      `<g filter="url(#hk-glow)"><circle cx="112" cy="${top + 64}" r="4" style="fill:var(--c-moth)"/></g></g>`;
   };
   return plant(-10, 300 + r() * 60, false) + plant(140, 180, false) + plant(1610, 340, true) + plant(1460, 200, true) +
-    '<path d="M-20 900C200 860 420 892 600 870S1000 860 1200 880 1520 860 1640 880V920H-20Z" fill="#020307"/>';
+    '<path d="M-20 900C200 860 420 892 600 870S1000 860 1200 880 1520 860 1640 880V920H-20Z" style="fill:var(--sc-sil)"/>';
 }
 
 function moths(n, r, box) {
@@ -169,11 +169,11 @@ export function cavernLayers({ seed = 7, small = false, light = [1080, 470] } = 
   const [lx, ly] = light;
   let back = '<rect width="1600" height="900" fill="url(#hk-bg)"/>';
   back += '<g filter="url(#hk-soft)" opacity=".9">' +
-    `<ellipse cx="${lx}" cy="${ly}" rx="380" ry="320" fill="#2C6FB0" opacity=".55"/>` +
-    `<ellipse cx="${lx - 40}" cy="${ly - 90}" rx="160" ry="130" fill="#BFE6FF" opacity=".5"/>` +
-    `<ellipse cx="${lx + 80}" cy="${ly + 130}" rx="180" ry="120" fill="#8FD0FF" opacity=".42"/>` +
-    `<ellipse cx="${lx - 220}" cy="${ly + 50}" rx="120" ry="160" fill="#5BA8E8" opacity=".3"/>` +
-    '<ellipse cx="1240" cy="300" rx="140" ry="220" fill="#2B5E96" opacity=".4"/></g>';
+    `<ellipse cx="${lx}" cy="${ly}" rx="380" ry="320" style="fill:var(--sc-haze-1)" opacity=".55"/>` +
+    `<ellipse cx="${lx - 40}" cy="${ly - 90}" rx="160" ry="130" style="fill:var(--sc-haze-2)" opacity=".5"/>` +
+    `<ellipse cx="${lx + 80}" cy="${ly + 130}" rx="180" ry="120" style="fill:var(--sc-haze-3)" opacity=".42"/>` +
+    `<ellipse cx="${lx - 220}" cy="${ly + 50}" rx="120" ry="160" style="fill:var(--sc-haze-4)" opacity=".3"/>` +
+    '<ellipse cx="1240" cy="300" rx="140" ry="220" style="fill:var(--sc-haze-5)" opacity=".4"/></g>';
   back += `<ellipse cx="${lx - 35}" cy="${ly - 85}" rx="80" ry="64" fill="url(#hk-core)" opacity=".8"/>`;
   back += `<ellipse cx="${lx + 85}" cy="${ly + 135}" rx="96" ry="62" fill="url(#hk-core)" opacity=".55"/>`;
   back += '<g class="hk-rays">';

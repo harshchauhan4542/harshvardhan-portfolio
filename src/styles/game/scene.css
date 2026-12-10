@@ -8,13 +8,13 @@
 .hk-backdrop svg { width: 100%; height: 100%; display: block; }
 .hk-backdrop::after {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 52% 70% at center, rgba(6, 8, 13, .82) 35%, transparent 88%);
+  background: radial-gradient(ellipse 52% 70% at center, rgb(var(--shade-rgb) / .82) 35%, transparent 88%);
 }
 
 .hk-spores { position: fixed; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%; }
 
 /* layered scene behind page headers */
-.hk-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #03060C; }
+.hk-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--sc-bg-3); }
 /* fade the bottom of header scenes out so they melt into the section below */
 .hk-scene {
   --fade: linear-gradient(to bottom, #000 50%, rgba(0, 0, 0, .75) 68%, rgba(0, 0, 0, .35) 84%, transparent);
@@ -32,13 +32,13 @@
 /* keep the text side darker so it stays easy to read */
 .hk-scene--shade-left .hk-scene__shade {
   background:
-    linear-gradient(90deg, rgba(3, 6, 12, .86) 0%, rgba(3, 6, 12, .62) 30%, rgba(3, 6, 12, .12) 55%, transparent 70%),
-    linear-gradient(to bottom, rgba(3, 6, 12, .55), transparent 22%),
+    linear-gradient(90deg, rgb(var(--shade-rgb) / .86) 0%, rgb(var(--shade-rgb) / .62) 30%, rgb(var(--shade-rgb) / .12) 55%, transparent 70%),
+    linear-gradient(to bottom, rgb(var(--shade-rgb) / .55), transparent 22%),
     linear-gradient(to top, var(--paper), transparent 18%);
 }
 .hk-scene--shade-center .hk-scene__shade {
   background:
-    linear-gradient(to bottom, rgba(3, 6, 12, .7), rgba(3, 6, 12, .55) 40%, rgba(3, 6, 12, .72)),
+    linear-gradient(to bottom, rgb(var(--shade-rgb) / .7), rgb(var(--shade-rgb) / .55) 40%, rgb(var(--shade-rgb) / .72)),
     linear-gradient(to top, var(--paper), transparent 20%);
 }
 
@@ -77,7 +77,7 @@
 @media (max-width: 991px) {
   .hk-scene--shade-left .hk-scene__shade {
     background:
-      linear-gradient(to bottom, rgba(3, 6, 12, .6), rgba(3, 6, 12, .72) 40%, rgba(3, 6, 12, .45)),
+      linear-gradient(to bottom, rgb(var(--shade-rgb) / .6), rgb(var(--shade-rgb) / .72) 40%, rgb(var(--shade-rgb) / .45)),
       linear-gradient(to top, var(--paper), transparent 15%);
   }
 }
@@ -98,29 +98,50 @@
    ========================================================== */
 :root {
   --corrupt: 0;
+  /* starting (healthy) colours; the light theme swaps these */
+  --b-leaf: #9EDCFF;
+  --b-stem: #6FB8E8;
+  --b-moth: #BFEAFF;
+  --b-glow: #2C6FB0;
+  --b-glow-2: #6FB8F0;
+  --b-rim: rgba(120, 175, 235, .28);
+  --b-band: rgba(120, 170, 230, .22);
+  --b-root: #1A3256;
+  --b-trunk: #132845;
+  --b-trunk-hi: #1B3559;
+  --b-deep: #050A12;
+  --b-vine: #07101F;
+  --b-vine-back: #0C1A30;
+  --b-accent: #9FDCFF;
+  --b-accent-soft: rgb(var(--glow-rgb) / .7);
+  --b-accent-glow: rgb(var(--glow-rgb) / .18);
+  --b-card: rgb(var(--panel-rgb) / .72);
+  --b-card-2: rgb(var(--panel2-rgb) / .86);
+  --b-line: rgb(var(--bone-rgb) / .22);
+  --b-line-soft: rgb(var(--bone-rgb) / .08);
   --k: calc(var(--corrupt) * 100%);
-  --c-leaf: color-mix(in oklab, #9EDCFF, #FFB04A var(--k));
-  --c-stem: color-mix(in oklab, #6FB8E8, #E8782A var(--k));
-  --c-moth: color-mix(in oklab, #BFEAFF, #FFD08A var(--k));
-  --c-glow: color-mix(in oklab, #2C6FB0, #B8460F var(--k));
-  --c-glow-2: color-mix(in oklab, #6FB8F0, #FF8A2E var(--k));
-  --c-rim: color-mix(in oklab, rgba(120, 175, 235, .28), rgba(255, 140, 60, .4) var(--k));
-  --c-band: color-mix(in oklab, rgba(120, 170, 230, .22), rgba(255, 130, 50, .26) var(--k));
-  --c-root: color-mix(in oklab, #1A3256, #4A2010 var(--k));
-  --c-trunk: color-mix(in oklab, #132845, #3A1A0C var(--k));
-  --c-trunk-hi: color-mix(in oklab, #1B3559, #52250F var(--k));
-  --c-deep: color-mix(in oklab, #050A12, #0E0503 var(--k));
-  --c-vine: color-mix(in oklab, #07101F, #170904 var(--k));
-  --c-vine-back: color-mix(in oklab, #0C1A30, #2A1208 var(--k));
+  --c-leaf: color-mix(in oklab, var(--b-leaf), #FFB04A var(--k));
+  --c-stem: color-mix(in oklab, var(--b-stem), #E8782A var(--k));
+  --c-moth: color-mix(in oklab, var(--b-moth), #FFD08A var(--k));
+  --c-glow: color-mix(in oklab, var(--b-glow), #B8460F var(--k));
+  --c-glow-2: color-mix(in oklab, var(--b-glow-2), #FF8A2E var(--k));
+  --c-rim: color-mix(in oklab, var(--b-rim), rgba(255, 140, 60, .4) var(--k));
+  --c-band: color-mix(in oklab, var(--b-band), rgba(255, 130, 50, .26) var(--k));
+  --c-root: color-mix(in oklab, var(--b-root), #4A2010 var(--k));
+  --c-trunk: color-mix(in oklab, var(--b-trunk), #3A1A0C var(--k));
+  --c-trunk-hi: color-mix(in oklab, var(--b-trunk-hi), #52250F var(--k));
+  --c-deep: color-mix(in oklab, var(--b-deep), #0E0503 var(--k));
+  --c-vine: color-mix(in oklab, var(--b-vine), #170904 var(--k));
+  --c-vine-back: color-mix(in oklab, var(--b-vine-back), #2A1208 var(--k));
   /* decorative accents in the scenery-side UI (big line, footer) */
-  --c-accent: color-mix(in oklab, #9FDCFF, #FFB866 var(--k));
-  --c-accent-soft: color-mix(in oklab, rgba(159, 220, 255, .7), rgba(255, 170, 90, .75) var(--k));
-  --c-accent-glow: color-mix(in oklab, rgba(159, 220, 255, .18), rgba(255, 140, 50, .28) var(--k));
+  --c-accent: color-mix(in oklab, var(--b-accent), #FFB866 var(--k));
+  --c-accent-soft: color-mix(in oklab, var(--b-accent-soft), rgba(255, 170, 90, .75) var(--k));
+  --c-accent-glow: color-mix(in oklab, var(--b-accent-glow), rgba(255, 140, 50, .28) var(--k));
   /* cards that sit in the cave (home page doors) */
-  --c-card: color-mix(in oklab, rgba(16, 24, 38, .72), rgba(34, 18, 10, .74) var(--k));
-  --c-card-2: color-mix(in oklab, rgba(8, 12, 20, .86), rgba(18, 9, 5, .88) var(--k));
-  --c-line: color-mix(in oklab, rgba(236, 232, 221, .22), rgba(255, 170, 90, .34) var(--k));
-  --c-line-soft: color-mix(in oklab, rgba(236, 232, 221, .08), rgba(255, 150, 70, .14) var(--k));
+  --c-card: color-mix(in oklab, var(--b-card), rgba(34, 18, 10, .74) var(--k));
+  --c-card-2: color-mix(in oklab, var(--b-card-2), rgba(18, 9, 5, .88) var(--k));
+  --c-line: color-mix(in oklab, var(--b-line), rgba(255, 170, 90, .34) var(--k));
+  --c-line-soft: color-mix(in oklab, var(--b-line-soft), rgba(255, 150, 70, .14) var(--k));
   /* tint for blue artwork (the footer emblem) */
   --c-art-filter: sepia(calc(var(--corrupt) * .9)) saturate(calc(1 + var(--corrupt) * 2.2)) hue-rotate(calc(var(--corrupt) * -26deg));
 }

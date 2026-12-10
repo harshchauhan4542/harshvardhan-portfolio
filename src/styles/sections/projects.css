@@ -7,20 +7,20 @@
   position: relative;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px);
   padding: clamp(24px, 3.4vw, 52px);
-  background: linear-gradient(to bottom, rgba(16, 24, 38, .82), rgba(8, 12, 20, .9));
+  background: linear-gradient(to bottom, rgb(var(--panel-rgb) / .82), rgb(var(--panel2-rgb) / .9));
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  border: 1px solid rgba(236, 232, 221, .22); border-radius: 3px;
-  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px rgba(236, 232, 221, .1), 0 40px 70px -30px #000;
+  border: 1px solid rgb(var(--bone-rgb) / .22); border-radius: 3px;
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px rgb(var(--bone-rgb) / .1), 0 40px 70px -30px var(--drop);
   scroll-margin-top: calc(var(--nav-h) + 24px);
   transition: border-color .3s, box-shadow .3s;
 }
 .proj:hover {
-  border-color: rgba(159, 220, 255, .5);
-  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px rgba(159, 220, 255, .22), 0 0 40px rgba(159, 220, 255, .1), 0 40px 70px -30px #000;
+  border-color: rgb(var(--glow-rgb) / .5);
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px rgb(var(--glow-rgb) / .22), 0 0 40px rgb(var(--glow-rgb) / .1), 0 40px 70px -30px var(--drop);
 }
 .proj__num {
   position: absolute; top: clamp(14px, 2vw, 26px); right: clamp(18px, 2.4vw, 34px);
-  font-family: var(--display); font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem); line-height: 1; color: rgba(159, 220, 255, .28);
+  font-family: var(--display); font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem); line-height: 1; color: rgb(var(--glow-rgb) / .28);
 }
 .proj__meta {
   font-family: var(--display); font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
@@ -32,9 +32,9 @@
 .proj__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .proj__tags li {
   font-family: var(--display); font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  padding: 5px 11px; border: 1px solid rgba(159, 220, 255, .3); border-radius: 999px; color: var(--ink-2);
+  padding: 5px 11px; border: 1px solid rgb(var(--glow-rgb) / .3); border-radius: 999px; color: var(--ink-2);
 }
-.proj__detail { border-left: 1px solid rgba(236, 232, 221, .14); padding-left: clamp(24px, 3vw, 48px); align-self: center; }
+.proj__detail { border-left: 1px solid rgb(var(--bone-rgb) / .14); padding-left: clamp(24px, 3vw, 48px); align-self: center; }
 .proj__label {
   font-family: var(--display); font-size: .72rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
   color: var(--graphite); margin-bottom: 14px;
@@ -47,16 +47,16 @@
 }
 .proj__more {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
-  margin-top: clamp(36px, 5vw, 64px); padding-top: 28px; border-top: 1px solid rgba(236, 232, 221, .14);
+  margin-top: clamp(36px, 5vw, 64px); padding-top: 28px; border-top: 1px solid rgb(var(--bone-rgb) / .14);
 }
 .proj__more p { color: var(--graphite); font-size: var(--fs-lead); }
 
 @media (max-width: 991px) {
   .proj { grid-template-columns: 1fr; }
-  .proj__detail { border-left: 0; padding-left: 0; padding-top: 24px; border-top: 1px solid rgba(236, 232, 221, .14); }
+  .proj__detail { border-left: 0; padding-left: 0; padding-top: 24px; border-top: 1px solid rgb(var(--bone-rgb) / .14); }
 }
 @media (max-width: 600px) {
-  .proj { padding: 22px 18px 26px; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px rgba(236, 232, 221, .1), 0 30px 50px -30px #000; }
+  .proj { padding: 22px 18px 26px; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px rgb(var(--bone-rgb) / .1), 0 30px 50px -30px var(--drop); }
   .proj__meta { padding-right: 48px; }
   .proj__points li { font-size: 1.08rem; }
   .proj__more .btn { width: 100%; }
@@ -69,8 +69,8 @@
 .lead__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
 .lead__item {
   padding: clamp(20px, 2.4vw, 30px);
-  background: linear-gradient(to bottom, var(--c-card, rgba(16, 24, 38, .72)), var(--c-card-2, rgba(8, 12, 20, .84)));
-  border: 1px solid var(--c-line, rgba(236, 232, 221, .2)); border-radius: 3px;
+  background: linear-gradient(to bottom, var(--c-card, rgb(var(--panel-rgb) / .72)), var(--c-card-2, rgb(var(--panel2-rgb) / .84)));
+  border: 1px solid var(--c-line, rgb(var(--bone-rgb) / .2)); border-radius: 3px;
 }
 .lead__role {
   font-family: var(--display); font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;

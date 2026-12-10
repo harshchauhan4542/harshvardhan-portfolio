@@ -13,3 +13,6 @@
 
 @import "./game/scene.css";
 @import "./game/ui.css";
+
+/* light theme overrides: last, so they win */
+@import "./theme-light.css";

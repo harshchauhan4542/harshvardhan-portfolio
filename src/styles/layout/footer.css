@@ -4,7 +4,7 @@
 .footer {
   position: relative; z-index: 1;
   /* see-through at the top so the cave (and its infection) carries on into it */
-  background: linear-gradient(to bottom, transparent, rgba(2, 3, 7, .45) 35%, rgba(0, 0, 0, .82));
+  background: linear-gradient(to bottom, transparent, rgb(var(--shade-rgb) / .45) 35%, rgba(0, 0, 0, .82));
   padding-top: clamp(56px, 7vw, 96px); overflow: hidden;
 }
 .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 40px; align-items: flex-start; }
@@ -24,7 +24,7 @@
 .footer__bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px;
   padding: 24px 0 28px; margin-top: 24px;
-  border-top: 1px solid rgba(236, 232, 221, .1);
+  border-top: 1px solid rgb(var(--bone-rgb) / .1);
   font-family: var(--display); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: #8E9AB8;
 }
 .footer__bottom time { font-variant-numeric: tabular-nums; }
@@ -55,4 +55,4 @@
 .counter__strip { display: flex; flex-direction: column; will-change: transform; }
 .counter__strip span { display: block; height: 1em; }
 .loader__emblem { width: min(460px, 78vw); height: auto; animation: emblem-breathe 2.4s ease-in-out infinite; }
-@keyframes emblem-breathe { 50% { filter: drop-shadow(0 0 18px rgba(159, 220, 255, .45)); } }
+@keyframes emblem-breathe { 50% { filter: drop-shadow(0 0 18px rgb(var(--glow-rgb) / .45)); } }

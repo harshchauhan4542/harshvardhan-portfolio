@@ -37,7 +37,7 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
-::placeholder { font-style: italic; color: rgba(236, 232, 221, .4); }
+::placeholder { font-style: italic; color: rgb(var(--bone-rgb) / .4); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
@@ -91,7 +91,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: .02em; }
   content: ""; display: block;
   width: min(300px, 80%); height: 22px; margin-top: 14px;
   background: var(--ornament) left center / contain no-repeat;
-  filter: drop-shadow(0 0 6px rgba(159, 220, 255, .35));
+  filter: drop-shadow(0 0 6px rgb(var(--glow-rgb) / .35));
   /* drawn out from the left on reveal: useReveal tweens --orn from 0% to 100% */
   clip-path: inset(0 calc(100% - var(--orn, 100%)) 0 0);
 }
@@ -108,7 +108,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: .02em; }
 
 kbd {
   display: inline-block; min-width: 1.5em; padding: 0 4px; margin-inline: 2px; text-align: center;
-  border: 1px solid rgba(236, 232, 221, .35); border-radius: 3px;
+  border: 1px solid rgb(var(--bone-rgb) / .35); border-radius: 3px;
   font-family: var(--display); font-size: .72em; line-height: 1.5;
 }
 
@@ -126,13 +126,13 @@ kbd {
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .btn--primary {
   background: var(--ink); color: var(--on-accent);
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(6, 8, 13, .55);
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgb(var(--shade-rgb) / .55);
 }
 .btn--primary:hover {
   background: #fff;
-  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(6, 8, 13, .55), 0 0 26px var(--glow), 0 0 60px rgba(159, 220, 255, .18);
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgb(var(--shade-rgb) / .55), 0 0 26px var(--glow), 0 0 60px rgb(var(--glow-rgb) / .18);
 }
-.btn--ghost { border-color: rgba(236, 232, 221, .55); background: transparent; color: var(--ink); }
+.btn--ghost { border-color: rgb(var(--bone-rgb) / .55); background: transparent; color: var(--ink); }
 .btn--ghost:hover { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 20px var(--glow); }
 .btn--sm { min-height: 42px; padding: 0 18px; font-size: .78rem; }
 

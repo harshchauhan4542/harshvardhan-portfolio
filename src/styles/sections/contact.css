@@ -12,14 +12,14 @@
 }
 .contact__title {
   font-size: clamp(2.8rem, 1.2rem + 5vw, 6rem); line-height: 1;
-  text-shadow: 0 0 34px rgba(159, 220, 255, .25), 0 2px 0 rgba(0, 0, 0, .6);
+  text-shadow: 0 0 34px rgb(var(--glow-rgb) / .25), 0 2px 0 var(--emboss);
 }
 .contact__lead { margin-top: 24px; font-size: var(--fs-lead); line-height: 1.45; color: #A9B3C4; max-width: 40ch; }
 
-.channels { margin-top: 40px; border-top: 1px solid rgba(236, 232, 221, .14); }
+.channels { margin-top: 40px; border-top: 1px solid rgb(var(--bone-rgb) / .14); }
 .channel {
   display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 16px; align-items: center;
-  padding: 16px 0; border-bottom: 1px solid rgba(236, 232, 221, .14);
+  padding: 16px 0; border-bottom: 1px solid rgb(var(--bone-rgb) / .14);
 }
 .channel__label { font-family: var(--display); font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #A9B3C4; }
 .channel__value {
@@ -29,7 +29,7 @@
 .channel__value:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .channel__action {
   display: inline-flex; align-items: center; min-height: 40px;
-  border: 1.5px solid rgba(236, 232, 221, .45); border-radius: 999px; background: transparent; color: inherit;
+  border: 1.5px solid rgb(var(--bone-rgb) / .45); border-radius: 999px; background: transparent; color: inherit;
   padding: 0 14px; font-family: var(--display); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   text-decoration: none; transition: background-color .25s, color .25s, box-shadow .25s;
 }
@@ -38,10 +38,10 @@
 .form {
   display: grid; gap: 20px;
   padding: clamp(22px, 3vw, 40px);
-  background: linear-gradient(to bottom, rgba(16, 22, 34, .86), rgba(8, 11, 18, .92));
+  background: linear-gradient(to bottom, rgb(var(--panel-rgb) / .86), rgb(var(--shade-rgb) / .92));
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  border: 1px solid rgba(236, 232, 221, .22); border-radius: var(--radius);
-  box-shadow: 0 0 0 5px rgba(6, 8, 13, .85), 0 0 0 6px rgba(236, 232, 221, .1), 0 40px 80px -30px #000;
+  border: 1px solid rgb(var(--bone-rgb) / .22); border-radius: var(--radius);
+  box-shadow: 0 0 0 5px rgb(var(--shade-rgb) / .85), 0 0 0 6px rgb(var(--bone-rgb) / .1), 0 40px 80px -30px var(--drop);
 }
 .form__title { font-size: var(--fs-h3); }
 .field { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -51,7 +51,7 @@
 .field legend { margin-bottom: 8px; }
 .field input, .field textarea {
   width: 100%; padding: 12px 14px;
-  border: 1px solid var(--line); border-radius: var(--radius); background: rgba(236, 232, 221, .04);
+  border: 1px solid var(--line); border-radius: var(--radius); background: rgb(var(--bone-rgb) / .04);
   font-size: 1.15rem; font-weight: 500;
   transition: border-color .2s, box-shadow .2s;
 }

@@ -6,6 +6,9 @@ import { getCorruption } from '../../lib/corruption';
 const BLUE = '159,220,255';
 const WARM = '255,206,140';
 const TOXIC = ['255,150,60', '255,120,40', '255,190,100'];
+// light theme (moss grotto): lime motes and old-gold specks
+const LIME = '150,215,60';
+const GOLD = '214,170,60';
 
 // Each colour's glow is drawn once to a small canvas and then stamped with
 // drawImage, which is far cheaper than building a gradient per spore per frame.
@@ -31,7 +34,7 @@ export default function Spores() {
     const canvas = ref.current;
     const ctx = canvas.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const sprites = Object.fromEntries([BLUE, WARM, ...TOXIC].map((c) => [c, makeSprite(c)]));
+    const sprites = Object.fromEntries([BLUE, WARM, LIME, GOLD, ...TOXIC].map((c) => [c, makeSprite(c)]));
     let W = 0; let H = 0; let raf = 0; let t = 0;
     const size = () => {
       W = window.innerWidth; H = window.innerHeight;
@@ -49,6 +52,9 @@ export default function Spores() {
     const tick = () => {
       t += 0.016;
       ctx.clearRect(0, 0, W, H);
+      const light = document.documentElement.dataset.theme === 'light';
+      const cool = light ? LIME : BLUE;
+      const warm = light ? GOLD : WARM;
       for (let i = 0; i < spores.length; i++) {
         let s = spores[i];
         s.y -= s.vy;
@@ -56,7 +62,7 @@ export default function Spores() {
         if (s.y < -10) { s = spawn(false); spores[i] = s; }
         const a = 0.35 + 0.35 * Math.sin(t * 1.6 + s.phase);
         // the deeper the visitor scrolls, the more spores turn toxic
-        const c = s.roll < getCorruption() * 0.9 ? s.toxic : (s.warm ? WARM : BLUE);
+        const c = !light && s.roll < getCorruption() * 0.9 ? s.toxic : (s.warm ? warm : cool);
         const d = s.r * 10;
         ctx.globalAlpha = a;
         ctx.drawImage(sprites[c], s.x - d / 2, s.y - d / 2, d, d);

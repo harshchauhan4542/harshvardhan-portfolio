@@ -8,6 +8,15 @@
   <meta name="author" content="Harshvardhan Singh Chauhan">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#06080D">
+  <script>
+    // apply the saved theme before first paint (see ThemeToggle)
+    // (?theme=light or ?theme=dark in the URL picks one and remembers it)
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      if (q === 'light' || q === 'dark') localStorage.setItem('hv-theme', q);
+      if (localStorage.getItem('hv-theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]').content = '#E8EFD3'; }
+    } catch (e) {}
+  </script>
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Harshvardhan Singh Chauhan">

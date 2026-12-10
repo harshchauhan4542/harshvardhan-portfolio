@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { profile } from '../../data/profile';
 import { lockScroll } from '../../lib/scroll';
 import SoundToggle from '../game/SoundToggle';
+import ThemeToggle from './ThemeToggle';
 import MapButton from '../game/MapButton';
 
 const LINKS = [
@@ -67,6 +68,7 @@ export default function Nav() {
         <div className="nav__tools">
           <MapButton />
           <SoundToggle />
+          <ThemeToggle />
         </div>
         <Link className="btn btn--primary btn--sm nav__cta" to="/contact">Get in touch</Link>
         <button
