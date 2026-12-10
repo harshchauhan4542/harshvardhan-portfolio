@@ -1,0 +1,37 @@
+# Harshvardhan Singh Chauhan, engineer and developer
+
+> Dual-degree (B.Tech + M.Tech) Aerospace Engineering student at IIT Kharagpur (2023 to 2028). Builds AI systems, low-latency and backend software, and websites for businesses. Incoming AI Engineer intern at Windflow.ai (summer 2027). Open to internships, engineering roles, research collaborations and freelance web projects.
+
+## Experience
+- Windflow.ai: incoming AI Engineer intern, summer 2027
+- Climitra (2025): Founders' Office Engineer intern. Geospatial data pipelines and remote-sensing ML models; Streamlit dashboard mapping 500+ steel plants
+- Past Perfect (2024 to 2025): co-founder of an AI-powered second-hand marketplace used by 2,000+ people. FastAPI services, Bayesian pricing engine, PhonePe payments
+- Freelance web designer and developer: websites for restaurants, salons, estate agents and gyms
+
+## Projects
+- PayPilot: agentic AI checkout gateway with replay-safe, idempotent checkout and a JSON-RPC 2.0 agent interface
+- Multilingual entity resolution (Amazon ML Challenge 2026, top 300 of 30,000+ teams): 10M records, 0.97 F0.5
+- Synthetic-Bull: HFT market simulator handling 500K+ orders a second (Inter-Hall Open Soft 2026, bronze)
+
+## Achievements
+- National semi-finalist, Goldman Sachs Quant Hackathon 2026
+- Codeforces Specialist (max 1562), LeetCode max 1697, 600+ problems solved
+- JEE Advanced 2023 AIR 4542, JEE Main AIR 3156
+
+## Skills
+- Languages: C++, Go, Python, C, Java, SQL, JavaScript, R, Matlab
+- AI and ML: PyTorch, TensorFlow, Hugging Face, LLMs, NLP, transformers, fine-tuning, tool calling, evals
+- Frameworks and tools: React, FastAPI, Django, Flask, WebSockets, Docker, PostgreSQL, Redis, AWS S3, Temporal, LangChain, LangGraph
+
+## Contact
+- Email: harshchauhan4542@gmail.com
+- Phone and WhatsApp: +91 89305 25786
+- LinkedIn: https://www.linkedin.com/in/harsh-vardhan4542
+- GitHub: https://github.com/harshchauhan4542
+- Resume: https://harshvardhan-sand.vercel.app/assets/Harshvardhan-Singh-Chauhan-Resume.pdf
+
+## Pages
+- [Home](https://harshvardhan-sand.vercel.app/): about, experience, projects, client websites, freelance FAQ and contact
+- [Café website concept](https://harshvardhan-sand.vercel.app/concepts/ember-oat/)
+- [Interior design website concept](https://harshvardhan-sand.vercel.app/concepts/studio-mitti/)
+- [Coaching centre website concept](https://harshvardhan-sand.vercel.app/concepts/northstar/)

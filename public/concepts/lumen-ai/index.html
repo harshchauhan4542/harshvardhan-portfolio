@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen AI · Answers from your data, in plain English</title>
+<meta name="description" content="Concept website: Lumen AI, an analytics assistant that answers business questions from your data in plain English.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07080F; --panel: #0F1220; --panel-2: #141829; --line: rgba(255,255,255,.08);
+    --text: #EDEFF7; --muted: #9AA1B9; --violet: #8B7CFF; --cyan: #4FD8FF; --pink: #FF6FB5; --green: #5BE49B;
+    --grad: linear-gradient(120deg, var(--violet), var(--cyan));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: 'Space Grotesk', Inter, sans-serif; line-height: 1.08; letter-spacing: -.02em; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: .95rem; border: 1px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn--main { background: var(--grad); color: #07080F; box-shadow: 0 10px 40px -10px rgba(139,124,255,.7); }
+  .btn--main:hover { transform: translateY(-2px); box-shadow: 0 16px 50px -10px rgba(79,216,255,.7); }
+  .btn--ghost { border-color: var(--line); background: rgba(255,255,255,.03); }
+  .btn--ghost:hover { background: rgba(255,255,255,.08); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-size: .82rem; color: var(--muted); }
+  .pill b { color: var(--text); font-weight: 600; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(7,8,15,.7); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.2rem; }
+  .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--grad); position: relative; }
+  .logo i::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--bg); }
+  .nav ul { display: flex; gap: 28px; list-style: none; color: var(--muted); font-size: .93rem; }
+  .nav ul a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { position: relative; padding: 64px 0 60px; text-align: center; }
+  .hero::before { content: ""; position: absolute; left: 50%; top: -120px; width: 900px; height: 600px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(139,124,255,.32), transparent), radial-gradient(closest-side at 70% 60%, rgba(79,216,255,.2), transparent); pointer-events: none; z-index: -1; }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 20ch; margin: 20px auto 0; }
+  .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { max-width: 56ch; margin: 20px auto 0; color: var(--muted); font-size: 1.12rem; }
+  .hero .cta { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .hero small { display: block; margin-top: 14px; color: var(--muted); font-size: .82rem; }
+
+  /* product window */
+  .app { margin: 44px auto 0; max-width: 1040px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: 0 50px 120px -40px rgba(79,216,255,.35), 0 0 0 1px rgba(255,255,255,.02) inset; overflow: hidden; text-align: left; }
+  .app__bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .app__bar i { width: 10px; height: 10px; border-radius: 50%; background: #2A2F45; }
+  .app__bar span { margin-left: 12px; font-size: .8rem; color: var(--muted); }
+  .app__body { display: grid; grid-template-columns: 220px 1fr; min-height: 380px; }
+  .side { border-right: 1px solid var(--line); padding: 18px 14px; display: grid; gap: 6px; align-content: start; font-size: .85rem; color: var(--muted); }
+  .side div { padding: 8px 10px; border-radius: 8px; }
+  .side .on { background: rgba(139,124,255,.14); color: var(--text); }
+  .main { padding: 22px 24px; display: grid; gap: 16px; align-content: start; }
+  .ask { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(139,124,255,.4); background: rgba(139,124,255,.07); font-size: .95rem; }
+  .ask b { width: 28px; height: 28px; border-radius: 8px; background: var(--grad); flex: none; }
+  .ask .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--cyan); vertical-align: -3px; margin-left: 2px; animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .answer { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.02); padding: 16px; }
+  .card h4 { font-size: .78rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+  .kpi { font-family: 'Space Grotesk'; font-size: 2rem; margin-top: 6px; }
+  .up { color: var(--green); font-size: .85rem; font-weight: 600; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 130px; margin-top: 14px; }
+  .bars span { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--cyan), rgba(139,124,255,.5)); transform-origin: bottom; animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+  .bars span:nth-child(odd) { background: linear-gradient(180deg, var(--violet), rgba(139,124,255,.25)); }
+  @keyframes grow { from { transform: scaleY(.1); } }
+  .insight { font-size: .9rem; color: #C9CDE0; }
+  .insight p + p { margin-top: 10px; }
+  .insight em { color: var(--cyan); font-style: normal; font-weight: 600; }
+  .src { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .src span { font-size: .72rem; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.05); color: var(--muted); }
+
+  /* logos */
+  .logos { padding: 50px 0 20px; text-align: center; color: var(--muted); font-size: .85rem; }
+  .logos ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 52px; margin-top: 20px; font-family: 'Space Grotesk'; font-weight: 600; font-size: 1.25rem; color: #5D637C; }
+
+  section.block { padding: 100px 0; }
+  .head { text-align: center; max-width: 640px; margin: 0 auto 54px; }
+  .head h2 { font-size: clamp(2rem, 4vw, 3rem); margin-top: 14px; }
+  .head p { margin-top: 14px; color: var(--muted); font-size: 1.05rem; }
+  .eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); font-weight: 600; }
+
+  /* features */
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat { padding: 28px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); transition: border-color .3s, transform .3s; }
+  .feat:hover { border-color: rgba(139,124,255,.5); transform: translateY(-4px); }
+  .feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(139,124,255,.14); }
+  .feat .ic svg { width: 22px; height: 22px; stroke: var(--cyan); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .feat h3 { font-size: 1.2rem; margin-top: 18px; }
+  .feat p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { padding: 26px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+  .step::before { counter-increment: s; content: "0" counter(s); font-family: 'Space Grotesk'; font-size: 2.4rem; font-weight: 700; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step h3 { margin-top: 10px; font-size: 1.15rem; }
+  .step p { margin-top: 6px; color: var(--muted); font-size: .95rem; }
+
+  /* pricing */
+  .switch { display: inline-flex; padding: 4px; border-radius: 999px; border: 1px solid var(--line); margin: 0 auto 40px; background: var(--panel); }
+  .switch button { border: 0; background: none; color: var(--muted); padding: 9px 18px; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--grad); color: #07080F; }
+  .switch em { font-style: normal; font-size: .75rem; color: var(--green); margin-left: 6px; }
+  .center { text-align: center; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan { padding: 30px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+  .plan--hot { border-color: transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--grad) border-box; border: 1.5px solid transparent; box-shadow: 0 30px 80px -30px rgba(139,124,255,.6); }
+  .plan h3 { font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
+  .plan h3 span { font-family: Inter; font-size: .72rem; padding: 4px 10px; border-radius: 999px; background: rgba(91,228,155,.14); color: var(--green); }
+  .price { font-family: 'Space Grotesk'; font-size: 2.8rem; font-weight: 700; margin-top: 14px; }
+  .price small { font-size: .95rem; color: var(--muted); font-weight: 500; }
+  .plan p.for { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  .plan ul { list-style: none; display: grid; gap: 10px; margin: 22px 0 28px; font-size: .93rem; }
+  .plan li::before { content: "✓"; color: var(--cyan); margin-right: 10px; font-weight: 700; }
+  .plan .btn { margin-top: auto; justify-content: center; }
+
+  /* faq */
+  .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 18px 22px; }
+  .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::after { content: "+"; color: var(--cyan); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { margin-top: 10px; color: var(--muted); }
+
+  .final { margin: 40px auto 100px; padding: 70px 30px; border-radius: 26px; text-align: center; background: radial-gradient(circle at 20% 0%, rgba(139,124,255,.35), transparent 50%), radial-gradient(circle at 90% 100%, rgba(79,216,255,.28), transparent 50%), var(--panel); border: 1px solid var(--line); }
+  .final h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+  .final p { color: var(--muted); margin: 14px auto 28px; max-width: 48ch; }
+  .final form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .final input { min-width: 280px; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.3); color: var(--text); font: inherit; }
+  .final .ok { margin-top: 16px; color: var(--green); font-weight: 600; min-height: 1.4em; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .85rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .app__body { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .answer, .feats, .steps, .plans { grid-template-columns: 1fr; }
+    .hero { padding-top: 60px; }
+    section.block { padding: 70px 0; }
+  }
+  @media (max-width: 520px) {
+    .nav .btn--ghost { display: none; }
+    .final input { min-width: 0; width: 100%; }
+    .main { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><i></i>Lumen</a>
+    <ul><li><a href="#features">Product</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+    <div style="display:flex;gap:10px"><a class="btn btn--ghost" href="#start">Sign in</a><a class="btn btn--main" href="#start">Start free</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill"><span class="dot"></span><b>New</b> Lumen connects to Postgres, Sheets and Stripe</span>
+      <h1>Ask your data anything. <span>Get answers you can trust.</span></h1>
+      <p class="lead">Lumen is an AI analyst for your whole team. Type a question in plain English and get a chart, the numbers behind it, and the exact query it ran, in seconds.</p>
+      <div class="cta"><a class="btn btn--main" href="#start">Start free for 14 days →</a><a class="btn btn--ghost" href="#how">See how it works</a></div>
+      <small>No credit card needed · Set up in under 5 minutes</small>
+
+      <div class="app" aria-label="Lumen product preview">
+        <div class="app__bar"><i></i><i></i><i></i><span>lumen.app / workspace / growth</span></div>
+        <div class="app__body">
+          <div class="side">
+            <div class="on">✦ Ask Lumen</div><div>Dashboards</div><div>Saved answers</div><div>Data sources</div><div>Alerts</div><div>Team</div>
+          </div>
+          <div class="main">
+            <div class="ask"><b></b><span id="typed">Why did revenue grow last quarter?</span><span class="caret"></span></div>
+            <div class="answer">
+              <div class="card">
+                <h4>Revenue by month</h4>
+                <div class="kpi">₹4.82 Cr <span class="up">▲ 23.4%</span></div>
+                <div class="bars"><span style="height:38%"></span><span style="height:46%;animation-delay:.05s"></span><span style="height:42%;animation-delay:.1s"></span><span style="height:55%;animation-delay:.15s"></span><span style="height:61%;animation-delay:.2s"></span><span style="height:58%;animation-delay:.25s"></span><span style="height:72%;animation-delay:.3s"></span><span style="height:84%;animation-delay:.35s"></span><span style="height:96%;animation-delay:.4s"></span></div>
+              </div>
+              <div class="card insight">
+                <h4>Lumen's answer</h4>
+                <p style="margin-top:10px">Growth came mostly from <em>annual plans</em>, up 41% after the September price change.</p>
+                <p>Churn fell to <em>2.1%</em>, the lowest in a year, led by teams in Bengaluru and Pune.</p>
+                <div class="src"><span>stripe.subscriptions</span><span>crm.accounts</span><span>SQL ▸ view</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos">
+    <div class="wrap">Trusted by data-curious teams at
+      <ul><li>Northwind</li><li>Kestrel</li><li>Orbitly</li><li>Tidepool</li><li>Monarch</li><li>Quillstack</li></ul>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Product</span><h2>Everything an analyst does, minus the wait</h2><p>Lumen reads your schema, writes the query, checks it, and explains the result like a colleague would.</p></div>
+      <div class="feats">
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z"/></svg></div><h3>Plain-English questions</h3><p>Ask "Which city has the most repeat buyers?" and get the answer, not a ticket in a queue.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Charts that build themselves</h3><p>Lumen picks the right chart, labels it properly, and lets you pin it to a dashboard in one click.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Every answer is checkable</h3><p>See the exact SQL and the tables it touched. No black boxes, no made-up numbers.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Alerts that explain</h3><p>When a metric moves, Lumen tells you what changed and why, straight to Slack or email.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>Private by default</h3><p>Read-only connections, row-level permissions and your data never used to train models.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div><h3>Weekly briefings</h3><p>A short Monday summary of what moved, written for people who don't read dashboards.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How it works</span><h2>From connected to confident in an afternoon</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Connect a source</h3><p>Postgres, MySQL, BigQuery, Google Sheets, Stripe or a CSV. Read-only, encrypted, done in minutes.</p></div>
+        <div class="step"><h3>Ask a question</h3><p>Lumen maps your tables, learns your metric names and answers in plain language with a chart.</p></div>
+        <div class="step"><h3>Share and automate</h3><p>Pin answers to dashboards, schedule briefings and set alerts for the numbers that matter.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Pricing</span><h2>Simple plans that grow with you</h2></div>
+      <div class="center"><div class="switch" role="group" aria-label="Billing period"><button type="button" aria-pressed="true" data-bill="m">Monthly</button><button type="button" aria-pressed="false" data-bill="y">Yearly <em>save 20%</em></button></div></div>
+      <div class="plans">
+        <div class="plan"><h3>Starter</h3><div class="price"><span data-m="0" data-y="0">₹0</span> <small>/ month</small></div><p class="for">For trying Lumen on one source.</p><ul><li>1 data source</li><li>100 questions a month</li><li>Charts and SQL view</li></ul><a class="btn btn--ghost" href="#start">Start free</a></div>
+        <div class="plan plan--hot"><h3>Team <span>Most popular</span></h3><div class="price"><span data-m="2,499" data-y="1,999">₹2,499</span> <small>/ seat / month</small></div><p class="for">For teams who want answers daily.</p><ul><li>Unlimited sources</li><li>Unlimited questions</li><li>Dashboards and alerts</li><li>Slack and email briefings</li></ul><a class="btn btn--main" href="#start">Start 14-day trial</a></div>
+        <div class="plan"><h3>Enterprise</h3><div class="price">Custom</div><p class="for">For security reviews and scale.</p><ul><li>SSO and audit logs</li><li>Row-level permissions</li><li>Private deployment</li><li>Dedicated support</li></ul><a class="btn btn--ghost" href="#start">Talk to sales</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+      <div class="faq">
+        <details open><summary>Do I need to know SQL?</summary><p>No. Lumen writes the SQL for you, and shows it if you want to check or reuse it.</p></details>
+        <details><summary>Can Lumen change my data?</summary><p>Never. Every connection is read-only, and you choose exactly which tables Lumen can see.</p></details>
+        <details><summary>How accurate are the answers?</summary><p>Lumen validates every query before running it and tells you when a question is ambiguous instead of guessing.</p></details>
+        <details><summary>Is my data used to train AI models?</summary><p>No. Your data stays yours and is only used to answer your team's questions.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="start">
+    <div class="final">
+      <h2>Stop waiting on reports.</h2>
+      <p>Start a free 14-day trial and ask your first question in five minutes.</p>
+      <form id="trial"><input type="email" required placeholder="you@company.com" aria-label="Work email"><button class="btn btn--main" type="submit">Get started</button></form>
+      <div class="ok" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Lumen AI · A concept website</span><span>Privacy · Terms · Status</span></div></footer>
+
+<script>
+  // billing toggle
+  document.querySelectorAll('.switch button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.switch button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const k = b.dataset.bill;
+    document.querySelectorAll('[data-m]').forEach((p) => { p.textContent = '₹' + p.dataset[k]; });
+  }));
+  // typing questions in the product window
+  const qs = ['Why did revenue grow last quarter?', 'Which city has the most repeat buyers?', 'What will churn look like next month?'];
+  const el = document.getElementById('typed');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let qi = 0;
+    setInterval(() => {
+      qi = (qi + 1) % qs.length; const q = qs[qi]; let i = 0; el.textContent = '';
+      const t = setInterval(() => { el.textContent = q.slice(0, ++i); if (i >= q.length) clearInterval(t); }, 38);
+    }, 5200);
+  }
+  document.getElementById('trial').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.querySelector('.ok').textContent = "You're in! Check your inbox for a sign-in link. (Demo: nothing was sent.)";
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

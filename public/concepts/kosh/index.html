@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosh · The money app that saves for you</title>
+<meta name="description" content="Concept website: Kosh, a personal finance app that tracks spending and saves automatically.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0E1B17; --muted: #5B6B65; --bg: #F4F7F2; --card: #FFFFFF; --mint: #1FCB8E; --mint-d: #0E9F6C; --lime: #D7F76B; --line: #E2E8E1; --navy: #0E1B17; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Manrope, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px; font-weight: 700; border: 0; cursor: pointer; font: inherit; font-weight: 700; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--dark { background: var(--navy); color: #fff; }
+  .btn--lime { background: var(--lime); color: var(--ink); }
+  .btn--line { background: transparent; border: 1.5px solid var(--ink); }
+
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .logo { font-weight: 800; font-size: 1.45rem; display: flex; gap: 8px; align-items: center; }
+  .logo i { width: 28px; height: 28px; border-radius: 9px; background: var(--mint); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 1rem; }
+  .nav ul { display: flex; gap: 30px; list-style: none; font-weight: 600; color: var(--muted); }
+  .nav ul a:hover { color: var(--ink); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
+  .tag { display: inline-flex; gap: 8px; align-items: center; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .85rem; font-weight: 600; }
+  .tag b { background: var(--lime); padding: 2px 8px; border-radius: 6px; }
+  .hero h1 { font-size: clamp(2.8rem, 6.2vw, 5rem); margin-top: 20px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(transparent 60%, var(--lime) 60%); }
+  .hero p { margin-top: 20px; font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
+  .hero .cta { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .trust { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+  .trust div { font-size: .85rem; color: var(--muted); }
+  .trust b { display: block; font-size: 1.5rem; color: var(--ink); }
+
+  /* phone */
+  .stage { position: relative; display: grid; place-items: center; min-height: 560px; }
+  .stage::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--lime), transparent 68%); opacity: .8; }
+  .phone { position: relative; width: 290px; height: 590px; border-radius: 44px; background: var(--navy); padding: 12px; box-shadow: 0 50px 90px -30px rgba(14,27,23,.55); }
+  .screen { height: 100%; border-radius: 34px; background: #F7FAF6; overflow: hidden; padding: 22px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+  .notch { width: 90px; height: 22px; border-radius: 12px; background: var(--navy); margin: -10px auto 4px; }
+  .hi { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--muted); }
+  .hi b { color: var(--ink); font-size: .95rem; display: block; }
+  .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--mint), var(--lime)); }
+  .bal { background: var(--navy); color: #fff; border-radius: 22px; padding: 18px; }
+  .bal small { opacity: .7; font-size: .75rem; }
+  .bal strong { display: block; font-size: 1.9rem; letter-spacing: -.02em; margin-top: 2px; }
+  .bal .row { display: flex; gap: 8px; margin-top: 12px; }
+  .bal .row span { flex: 1; text-align: center; font-size: .72rem; padding: 8px 0; border-radius: 12px; background: rgba(255,255,255,.1); }
+  .bal .row span:first-child { background: var(--lime); color: var(--ink); font-weight: 700; }
+  .mini { background: #fff; border-radius: 18px; padding: 14px; border: 1px solid var(--line); }
+  .mini h4 { font-size: .78rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
+  .mini h4 b { color: var(--mint-d); }
+  .spark { display: block; width: 100%; margin-top: 10px; height: 70px; }
+  .spark path.l { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.8s .3s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .tx { display: grid; gap: 10px; }
+  .tx div { display: flex; align-items: center; gap: 10px; font-size: .8rem; }
+  .tx i { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-style: normal; background: #EEF5EC; }
+  .tx span { flex: 1; } .tx b { font-weight: 700; }
+  .float { position: absolute; background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(14,27,23,.35); font-size: .82rem; font-weight: 600; display: flex; gap: 10px; align-items: center; animation: bob 5s ease-in-out infinite; }
+  .float i { width: 30px; height: 30px; border-radius: 10px; background: var(--lime); display: grid; place-items: center; font-style: normal; }
+  .float small { display: block; color: var(--muted); font-weight: 500; }
+  .f1 { left: -10px; top: 90px; } .f2 { right: -16px; bottom: 120px; animation-delay: -2.5s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+
+  section.block { padding: 100px 0; }
+  .head { max-width: 620px; margin-bottom: 50px; }
+  .head h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+  .head p { margin-top: 14px; color: var(--muted); font-size: 1.08rem; }
+  .kick { font-weight: 700; color: var(--mint-d); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 12px; }
+
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .b { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 30px; }
+  .b h3 { font-size: 1.45rem; }
+  .b p { color: var(--muted); margin-top: 10px; }
+  .b1 { grid-column: span 4; background: var(--navy); color: #fff; } .b1 p { color: #B9C7C1; }
+  .b2 { grid-column: span 2; background: var(--lime); } .b2 p { color: #3D4A2A; }
+  .b3, .b4, .b5 { grid-column: span 2; }
+  .pots { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .pot { flex: 1; min-width: 140px; background: rgba(255,255,255,.08); border-radius: 18px; padding: 16px; }
+  .pot small { opacity: .7; font-size: .8rem; }
+  .pot b { display: block; font-size: 1.3rem; margin-top: 4px; }
+  .bar { height: 8px; border-radius: 6px; background: rgba(255,255,255,.12); margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--mint); border-radius: 6px; }
+  .big { font-size: 3.4rem; font-weight: 800; letter-spacing: -.04em; margin-top: 16px; }
+
+  /* calculator */
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 30px; padding: 40px; align-items: center; }
+  .calc label { display: block; font-weight: 700; margin-top: 22px; }
+  .calc label span { float: right; color: var(--mint-d); }
+  .calc input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--mint); }
+  .result { background: var(--navy); color: #fff; border-radius: 24px; padding: 34px; }
+  .result small { opacity: .7; }
+  .result strong { display: block; font-size: clamp(2.6rem, 5vw, 3.6rem); letter-spacing: -.03em; margin-top: 6px; color: var(--lime); }
+  .result p { color: #B9C7C1; margin-top: 10px; font-size: .95rem; }
+
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .q { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px; }
+  .q p { font-size: 1.02rem; }
+  .q footer { margin-top: 18px; display: flex; gap: 10px; align-items: center; font-size: .88rem; color: var(--muted); }
+  .q footer i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; color: var(--ink); background: var(--lime); }
+  .stars { color: #F5B100; letter-spacing: 2px; margin-bottom: 10px; }
+
+  .download { background: var(--navy); color: #fff; border-radius: 34px; padding: 70px 40px; text-align: center; position: relative; overflow: hidden; margin-bottom: 90px; }
+  .download::after { content: ""; position: absolute; right: -80px; top: -80px; width: 300px; height: 300px; border-radius: 50%; background: var(--mint); opacity: .25; }
+  .download h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); position: relative; }
+  .download p { color: #B9C7C1; margin: 14px auto 28px; max-width: 46ch; position: relative; }
+  .stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .store { display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); padding: 10px 18px; border-radius: 14px; text-align: left; font-weight: 700; }
+  .store small { display: block; font-size: .7rem; color: var(--muted); font-weight: 600; }
+  .safe { margin-top: 26px; font-size: .82rem; color: #93A59D; position: relative; }
+  .foot { padding: 30px 0 40px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .hero .wrap, .calc { grid-template-columns: 1fr; }
+    .stage { min-height: 520px; }
+    .b1, .b2, .b3, .b4, .b5 { grid-column: span 6; }
+    .quotes { grid-template-columns: 1fr; }
+    section.block { padding: 70px 0; }
+    .calc { padding: 26px; }
+  }
+  @media (max-width: 520px) { .f1 { left: 0; } .f2 { right: 0; } .nav .btn { padding: 10px 16px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .spark path.l { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><i>₭</i>kosh</a>
+  <ul><li><a href="#features">Features</a></li><li><a href="#calc">Savings</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#security">Security</a></li></ul>
+  <a class="btn btn--dark" href="#get">Get the app</a>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="tag"><b>New</b> Round-ups now invest in index funds</span>
+      <h1>Your money, <em>sorted</em> while you sleep.</h1>
+      <p>Kosh tracks every rupee across your bank accounts, splits it into goals, and saves a little every day so you never have to think about it.</p>
+      <div class="cta"><a class="btn btn--dark" href="#get">Download free</a><a class="btn btn--line" href="#calc">See how much you'd save</a></div>
+      <div class="trust"><div><b>12 lakh+</b>people saving</div><div><b>4.8 ★</b>on app stores</div><div><b>₹0</b>to open</div></div>
+    </div>
+    <div class="stage">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="hi"><div>Good morning<b>Ananya</b></div><span class="av"></span></div>
+        <div class="bal"><small>Total balance</small><strong>₹1,84,250</strong><div class="row"><span>+ Add</span><span>Send</span><span>Goals</span></div></div>
+        <div class="mini"><h4>Saved this month <b>+₹6,420</b></h4>
+          <svg class="spark" viewBox="0 0 240 70" preserveAspectRatio="none"><path d="M0 60 C30 58 40 40 70 44 S110 20 140 30 190 8 240 6" class="l"/><path d="M0 60 C30 58 40 40 70 44 S110 20 140 30 190 8 240 6 V70 H0Z" fill="#1FCB8E" opacity=".12"/></svg></div>
+        <div class="mini tx"><h4>Recent</h4>
+          <div><i>☕</i><span>Blue Tokai</span><b>−₹340</b></div>
+          <div><i>🛒</i><span>Groceries</span><b>−₹1,280</b></div>
+          <div><i>💼</i><span>Salary</span><b style="color:#0E9F6C">+₹92,000</b></div>
+        </div>
+      </div></div>
+      <div class="float f1"><i>🎯</i><div>Goa trip<small>78% saved</small></div></div>
+      <div class="float f2"><i>⚡</i><div>Rounded up ₹12<small>to Emergency fund</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="features" style="padding-top:20px"><div class="wrap">
+    <div class="head"><span class="kick">Features</span><h2>Everything your bank app should have been.</h2></div>
+    <div class="bento">
+      <div class="b b1"><h3>Goals that fill themselves</h3><p>Create pots for anything. Kosh moves money in automatically, based on what you can actually afford this week.</p>
+        <div class="pots">
+          <div class="pot"><small>Emergency fund</small><b>₹62,000</b><div class="bar"><i style="width:62%"></i></div></div>
+          <div class="pot"><small>Goa trip</small><b>₹23,400</b><div class="bar"><i style="width:78%"></i></div></div>
+          <div class="pot"><small>New laptop</small><b>₹41,900</b><div class="bar"><i style="width:45%"></i></div></div>
+        </div></div>
+      <div class="b b2"><h3>Round-ups</h3><p>Every payment rounds up to the nearest ₹10. The change gets invested.</p><div class="big">₹2,140</div><p style="margin-top:0">average saved a month</p></div>
+      <div class="b b3"><h3>All accounts, one view</h3><p>Link any Indian bank through Account Aggregator and see everything in one place.</p></div>
+      <div class="b b4"><h3>Bills, never missed</h3><p>Kosh spots your rent, EMIs and subscriptions and reminds you before they're due.</p></div>
+      <div class="b b5" id="security"><h3>Bank-grade security</h3><p>256-bit encryption, RBI-regulated partners and a lock on every transfer.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="calc" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="kick">Savings calculator</span><h2>Small habits, big numbers.</h2></div>
+    <div class="calc">
+      <div>
+        <label>Saved each day <span id="dayV">₹100</span><input id="day" type="range" min="20" max="1000" step="10" value="100"></label>
+        <label>For how long <span id="yrsV">3 years</span><input id="yrs" type="range" min="1" max="10" value="3"></label>
+        <label>Expected yearly return <span id="retV">8%</span><input id="ret" type="range" min="0" max="14" value="8"></label>
+      </div>
+      <div class="result"><small>You could have</small><strong id="out">₹1,22,000</strong><p id="note">That's ₹1,09,500 saved plus returns on top.</p><a class="btn btn--lime" href="#get" style="margin-top:20px">Start saving</a></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="reviews" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="kick">Reviews</span><h2>People actually like their money app now.</h2></div>
+    <div class="quotes">
+      <div class="q"><div class="stars">★★★★★</div><p>"I saved for my first trip abroad without once feeling like I was saving."</p><footer><i>R</i>Riya, Pune</footer></div>
+      <div class="q"><div class="stars">★★★★★</div><p>"Finally one place for my salary account, credit card and the old bank account I forgot about."</p><footer><i>A</i>Arjun, Bengaluru</footer></div>
+      <div class="q"><div class="stars">★★★★★</div><p>"The bill reminders alone have saved me thousands in late fees."</p><footer><i>S</i>Sana, Delhi</footer></div>
+    </div>
+  </div></section>
+
+  <section class="wrap" id="get"><div class="download">
+    <h2>Start saving in two minutes.</h2>
+    <p>Free to download. No minimum balance. Cancel any time.</p>
+    <div class="stores"><a class="store" href="#get">▶<span><small>Get it on</small>Google Play</span></a><a class="store" href="#get"><span><small>Download on the</small>App Store</span></a></div>
+    <p class="safe">Concept website. Kosh is not a real product and this page collects nothing.</p>
+  </div></section>
+</main>
+<div class="wrap foot"><span>© 2026 Kosh · A concept website</span><span>Privacy · Terms · Grievance officer</span></div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+  function calc() {
+    const d = +$('day').value, y = +$('yrs').value, r = +$('ret').value / 100;
+    const monthly = d * 30.4, n = y * 12, i = r / 12;
+    const total = i ? monthly * ((Math.pow(1 + i, n) - 1) / i) : monthly * n;
+    const put = monthly * n;
+    $('dayV').textContent = inr(d); $('yrsV').textContent = y + (y > 1 ? ' years' : ' year'); $('retV').textContent = (r * 100) + '%';
+    $('out').textContent = inr(total);
+    $('note').textContent = `That's ${inr(put)} saved plus ${inr(total - put)} in returns.`;
+  }
+  ['day', 'yrs', 'ret'].forEach((k) => $(k).addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>

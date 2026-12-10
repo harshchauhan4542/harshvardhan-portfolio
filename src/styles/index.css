@@ -1,0 +1,15 @@
+/* Global stylesheet: imported once from src/main.jsx. */
+@import "./tokens.css";
+@import "./base.css";
+
+@import "./layout/nav.css";
+@import "./layout/footer.css";
+
+@import "./sections/hero.css";
+@import "./sections/home.css";
+@import "./sections/projects.css";
+@import "./sections/websites.css";
+@import "./sections/contact.css";
+
+@import "./game/scene.css";
+@import "./game/ui.css";

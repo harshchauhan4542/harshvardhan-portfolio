@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightpath Dental · Gentle dentistry in Gurugram</title>
+<meta name="description" content="Concept website: Brightpath Dental, a family dental clinic with online appointment booking.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0F2A3A; --muted: #587080; --bg: #FFFFFF; --soft: #EEF7F8; --teal: #0E8C8C; --teal-d: #0A6B6B; --sky: #CFEDEE; --line: #E1ECEE; --peach: #FFE7D9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600; border: 0; cursor: pointer; font: inherit; font-weight: 600; transition: background .2s, transform .2s; }
+  .btn--teal { background: var(--teal); color: #fff; } .btn--teal:hover { background: var(--teal-d); }
+  .btn--soft { background: var(--soft); color: var(--teal-d); }
+
+  .top { background: var(--ink); color: #CFE3E8; font-size: .85rem; }
+  .top .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; flex-wrap: wrap; }
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: Fraunces; font-size: 1.35rem; font-weight: 600; }
+  .logo svg { width: 32px; height: 32px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; color: var(--muted); font-weight: 500; }
+  .nav ul a:hover { color: var(--teal); }
+
+  .hero { background: linear-gradient(180deg, var(--soft), #fff); padding: 60px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 50px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--teal-d); }
+  .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); margin-top: 18px; }
+  .hero h1 i { color: var(--teal); }
+  .hero p { margin-top: 18px; font-size: 1.12rem; color: var(--muted); max-width: 48ch; }
+  .hero .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .facts { display: flex; gap: 26px; margin-top: 34px; flex-wrap: wrap; }
+  .facts div { font-size: .88rem; color: var(--muted); }
+  .facts b { display: block; font-family: Fraunces; font-size: 1.6rem; color: var(--ink); }
+
+  .art { position: relative; aspect-ratio: 1; max-width: 480px; justify-self: center; width: 100%; }
+  .art .disc { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--sky) 60%, #B5E1E3); }
+  .art svg.tooth { position: absolute; inset: 14%; width: 72%; height: 72%; filter: drop-shadow(0 30px 40px rgba(14,140,140,.25)); }
+  .chip { position: absolute; background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: 0 18px 40px -18px rgba(15,42,58,.35); display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .88rem; }
+  .chip small { display: block; color: var(--muted); font-weight: 500; font-size: .78rem; }
+  .chip i { width: 34px; height: 34px; border-radius: 10px; background: var(--peach); display: grid; place-items: center; font-style: normal; }
+  .c1 { left: -10px; top: 18%; } .c2 { right: -6px; bottom: 16%; }
+  .spark { position: absolute; color: #fff; font-size: 2rem; animation: tw 2.6s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity: .2; transform: scale(.7); } }
+
+  section.block { padding: 90px 0; }
+  .head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+  .head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .head p { margin-top: 12px; color: var(--muted); }
+  .kick { color: var(--teal); font-weight: 700; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .svc { border: 1px solid var(--line); border-radius: 20px; padding: 26px; transition: box-shadow .25s, transform .25s, border-color .25s; background: #fff; }
+  .svc:hover { box-shadow: 0 24px 50px -28px rgba(15,42,58,.35); transform: translateY(-4px); border-color: var(--sky); }
+  .svc .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--soft); display: grid; place-items: center; }
+  .svc .ic svg { width: 24px; height: 24px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .svc h3 { font-size: 1.3rem; margin-top: 16px; }
+  .svc p { color: var(--muted); margin-top: 6px; font-size: .95rem; }
+  .svc .price { margin-top: 14px; font-weight: 700; color: var(--teal-d); }
+
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .doc { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .doc .ph { aspect-ratio: 4 / 3; display: grid; place-items: center; font-family: Fraunces; font-size: 3rem; color: var(--teal-d); background: radial-gradient(circle at 50% 120%, var(--sky), var(--soft)); position: relative; }
+  .doc .ph::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 46%; height: 42%; transform: translateX(-50%); border-radius: 50% 50% 0 0; background: rgba(14,140,140,.18); }
+  .doc div.t { padding: 18px 20px 22px; }
+  .doc h3 { font-size: 1.2rem; }
+  .doc p { color: var(--muted); font-size: .92rem; }
+
+  .book { background: var(--ink); color: #fff; border-radius: 30px; padding: 46px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; }
+  .book h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .book p.lead { color: #B8CED6; margin-top: 12px; }
+  .info { margin-top: 26px; display: grid; gap: 14px; font-size: .95rem; color: #CFE3E8; }
+  .info b { color: #fff; display: block; }
+  form.f { background: #fff; color: var(--ink); border-radius: 22px; padding: 26px; display: grid; gap: 14px; }
+  .f label { font-weight: 600; font-size: .88rem; display: grid; gap: 6px; }
+  .f input, .f select { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); font: inherit; background: #FAFCFC; }
+  .f .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .days, .slots { display: flex; gap: 8px; flex-wrap: wrap; }
+  .days button, .slots button { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+  .days button small { display: block; font-size: .7rem; color: var(--muted); }
+  .days button[aria-pressed="true"], .slots button[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .days button[aria-pressed="true"] small { color: #D6F1F1; }
+  .slots button:disabled { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+  .done { color: var(--teal-d); font-weight: 600; min-height: 1.4em; }
+
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rv { background: var(--soft); border-radius: 20px; padding: 26px; }
+  .rv .s { color: #F2A900; letter-spacing: 2px; }
+  .rv p { margin-top: 10px; }
+  .rv footer { margin-top: 14px; color: var(--muted); font-size: .88rem; font-weight: 600; }
+  .g { display: inline-flex; align-items: center; gap: 10px; margin: 0 auto 36px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; }
+
+  footer.site { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: .88rem; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .call { position: fixed; right: 18px; bottom: 18px; background: var(--teal); color: #fff; width: 56px; height: 56px; border-radius: 50%; display: none; place-items: center; box-shadow: 0 14px 30px -10px rgba(14,140,140,.7); font-size: 1.4rem; }
+
+  @media (max-width: 920px) {
+    .nav ul, .top .hide { display: none; }
+    .hero .wrap, .book { grid-template-columns: 1fr; }
+    .services, .team, .reviews { grid-template-columns: 1fr; }
+    .book { padding: 26px; }
+    .call { display: grid; }
+    section.block { padding: 64px 0; }
+  }
+  @media (max-width: 520px) { .f .two { grid-template-columns: 1fr; } .chip { font-size: .8rem; } .nav .btn { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>📍 Sector 57, Gurugram · Open Mon–Sat, 9am–8pm</span><span class="hide">Emergency? Call 98100 12345</span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#0E8C8C"/><path d="M10 11c0-2 2-3 3.5-2.5S16 9.5 16 9.5s1-1.5 2.5-1S22 9 22 11c0 3-1 4-1.4 7-.3 2-.8 4-2 4-1.4 0-1.3-4-2.6-4s-1.2 4-2.6 4c-1.2 0-1.7-2-2-4C11 15 10 14 10 11z" fill="#fff"/></svg>Brightpath Dental</a>
+  <ul><li><a href="#services">Treatments</a></li><li><a href="#team">Our dentists</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Contact</a></li></ul>
+  <a class="btn btn--teal" href="#book">Book a visit</a>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="badge">✓ Painless treatment · No hidden charges</span>
+      <h1>Healthy smiles, <i>gently</i> done.</h1>
+      <p>Family dentistry in Gurugram for kids, adults and nervous patients. Clear prices before we start, modern equipment, and dentists who explain everything.</p>
+      <div class="cta"><a class="btn btn--teal" href="#book">Book an appointment</a><a class="btn btn--soft" href="#services">See treatments & prices</a></div>
+      <div class="facts"><div><b>15+ yrs</b>in practice</div><div><b>9,000+</b>happy patients</div><div><b>4.9 ★</b>on Google</div></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="disc"></div>
+      <svg class="tooth" viewBox="0 0 200 200"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4F3F4"/></linearGradient></defs><path d="M52 52c4-22 30-26 48-16 18-10 44-6 48 16 4 22-6 40-10 64-4 26-10 58-26 58-14 0-12-42-24-42s-10 42-24 42c-16 0-22-32-26-58-4-24-14-42-10-64z" fill="url(#tg)" stroke="#BFE3E5" stroke-width="3"/><path d="M72 62c6-8 18-9 26-4" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/></svg>
+      <span class="spark" style="left:18%;top:12%">✦</span><span class="spark" style="right:20%;top:30%;animation-delay:-1s;font-size:1.4rem">✦</span>
+      <div class="chip c1"><i>🗓️</i><div>Next free slot<small>Today, 5:30 pm</small></div></div>
+      <div class="chip c2"><i>⭐</i><div>4.9 from 640 reviews<small>Google</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="services"><div class="wrap">
+    <div class="head"><span class="kick">Treatments</span><h2>Everything for your smile, under one roof</h2><p>Prices shown are starting prices. You'll always get an exact quote before treatment.</p></div>
+    <div class="services">
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></div><h3>Check-up & cleaning</h3><p>A full exam, X-ray if needed, and a professional scale and polish.</p><div class="price">from ₹800</div></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 3 7 7 0 6-7 11-7 11S5 16 5 10c0-4 3-7 7-7z"/></svg></div><h3>Root canal</h3><p>Single-sitting RCT with rotary tools and proper numbing. Truly painless.</p><div class="price">from ₹4,500</div></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></div><h3>Braces & aligners</h3><p>Metal, ceramic or clear aligners, with free consultations and EMI options.</p><div class="price">from ₹35,000</div></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M4 12h4M16 12h4"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Teeth whitening</h3><p>In-clinic whitening that's safe for enamel, with results in one visit.</p><div class="price">from ₹6,000</div></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V10M8 14l4-4 4 4"/><rect x="7" y="2" width="10" height="6" rx="2"/></svg></div><h3>Dental implants</h3><p>Permanent replacements for missing teeth, planned with 3D scans.</p><div class="price">from ₹28,000</div></article>
+      <article class="svc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg></div><h3>Kids' dentistry</h3><p>Friendly first visits, fluoride care and sealants for little teeth.</p><div class="price">from ₹600</div></article>
+    </div>
+  </div></section>
+
+  <section class="block" id="team" style="background:var(--soft)"><div class="wrap">
+    <div class="head"><span class="kick">Our dentists</span><h2>Experienced, and genuinely kind</h2></div>
+    <div class="team">
+      <article class="doc"><div class="ph">MS</div><div class="t"><h3>Dr. Meera Sharma</h3><p>BDS, MDS · Endodontist · 15 years</p></div></article>
+      <article class="doc"><div class="ph">RK</div><div class="t"><h3>Dr. Rohan Kapoor</h3><p>BDS, MDS · Orthodontist · 11 years</p></div></article>
+      <article class="doc"><div class="ph">AN</div><div class="t"><h3>Dr. Aisha Naqvi</h3><p>BDS · Paediatric dentist · 8 years</p></div></article>
+    </div>
+  </div></section>
+
+  <section class="block" id="reviews"><div class="wrap" style="text-align:center">
+    <div class="head" style="margin-bottom:20px"><span class="kick">Reviews</span><h2>What our patients say</h2></div>
+    <div class="g"><span style="color:#4285F4;font-weight:800">G</span> 4.9 ★★★★★ · 640 Google reviews</div>
+    <div class="reviews" style="text-align:left">
+      <div class="rv"><div class="s">★★★★★</div><p>"I've been scared of dentists my whole life. Dr. Meera talked me through every step and my root canal didn't hurt at all."</p><footer>Karan M.</footer></div>
+      <div class="rv"><div class="s">★★★★★</div><p>"They gave me the exact price on day one and stuck to it. Clean clinic, no waiting."</p><footer>Priya S.</footer></div>
+      <div class="rv"><div class="s">★★★★★</div><p>"My daughter actually asks when her next visit is. That says everything."</p><footer>Neha G.</footer></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="book" style="padding-top:0"><div class="wrap">
+    <div class="book">
+      <div>
+        <span class="kick" style="color:#7FD4D4">Book a visit</span>
+        <h2>Pick a time that suits you</h2>
+        <p class="lead">Choose a day and a free slot. We'll confirm on WhatsApp within the hour.</p>
+        <div class="info">
+          <div><b>Address</b>Plot 14, Sector 57, Gurugram, Haryana 122011</div>
+          <div><b>Timings</b>Mon–Sat 9:00am–8:00pm · Sunday by appointment</div>
+          <div><b>Phone</b>+91 98100 12345</div>
+        </div>
+      </div>
+      <form class="f" id="bookForm">
+        <div class="two"><label>Your name<input required placeholder="Full name"></label><label>Phone<input required type="tel" placeholder="10-digit mobile"></label></div>
+        <label>Treatment<select><option>Check-up & cleaning</option><option>Tooth pain</option><option>Root canal</option><option>Braces & aligners</option><option>Whitening</option><option>Implants</option><option>Kids' dentistry</option></select></label>
+        <div><label style="margin-bottom:8px">Day</label><div class="days" id="days"></div></div>
+        <div><label style="margin-bottom:8px">Time</label><div class="slots" id="slots"></div></div>
+        <button class="btn btn--teal" type="submit" style="justify-content:center">Request appointment</button>
+        <div class="done" aria-live="polite"></div>
+      </form>
+    </div>
+  </div></section>
+</main>
+<footer class="site"><div class="wrap"><span>© 2026 Brightpath Dental · A concept website</span><span>Not a real clinic. No data is collected.</span></div></footer>
+<a class="call" href="#book" aria-label="Book a visit">📞</a>
+
+<script>
+  const days = document.getElementById('days'), slots = document.getElementById('slots');
+  const TIMES = ['9:30', '10:30', '11:30', '12:30', '4:30', '5:30', '6:30', '7:30'];
+  let pickedDay = 0, pickedTime = null;
+  const fmt = new Intl.DateTimeFormat('en-IN', { weekday: 'short' });
+  const fmtD = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
+  function renderDays() {
+    days.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const d = new Date(); d.setDate(d.getDate() + i);
+      const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-pressed', i === pickedDay);
+      b.innerHTML = `${i === 0 ? 'Today' : fmt.format(d)}<small>${fmtD.format(d)}</small>`;
+      b.onclick = () => { pickedDay = i; pickedTime = null; renderDays(); renderSlots(); };
+      days.appendChild(b);
+    }
+  }
+  function renderSlots() {
+    slots.innerHTML = '';
+    TIMES.forEach((t, j) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = t + (j < 4 ? ' am' : ' pm');
+      b.disabled = (j * 7 + pickedDay * 3) % 5 === 0; // some slots already taken
+      b.setAttribute('aria-pressed', pickedTime === t);
+      b.onclick = () => { pickedTime = t; renderSlots(); };
+      slots.appendChild(b);
+    });
+  }
+  renderDays(); renderSlots();
+  document.getElementById('bookForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const out = document.querySelector('.done');
+    if (!pickedTime) { out.textContent = 'Please pick a time slot.'; return; }
+    out.textContent = 'Thanks! This is a demo, so nothing was sent, but a real clinic would confirm on WhatsApp.';
+  });
+</script>
+</body>
+</html>

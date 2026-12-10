@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.DS_Store
+*.log
+
+# original uploads and reference art (not part of the site)
+Projects/
+Do_bCJPU4AAWg8n.jpg
+Music/

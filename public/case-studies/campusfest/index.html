@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CampusFest Growth Center: Case Study</title>
+<meta name="description" content="How I turned a messy sponsorship spreadsheet into a weekly decision loop for a college festival: measure, diagnose, decide, execute." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --canvas: #efedf5;
+    --paper: #faf9fc;
+    --ink: #1d1a33;
+    --ink-2: #4a4560;
+    --ink-3: #7a7590;
+    --line: rgba(29, 26, 51, 0.09);
+    --line-strong: rgba(29, 26, 51, 0.16);
+    --accent: #4b3fc4;
+    --marigold: #e0a52b;
+    --butter: #f2c230;
+    --stamp: #b4352b;
+    --scale: #1f7a54;
+    --change: #a86a0c;
+    --r-panel: 22px;
+    --measure: 68ch;
+    --ease: cubic-bezier(.23, 1, .32, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(90% 60% at 100% 0%, rgba(242, 194, 48, .18) 0%, rgba(242, 194, 48, 0) 60%),
+      radial-gradient(80% 50% at 0% 40%, rgba(75, 63, 196, .06) 0%, rgba(75, 63, 196, 0) 60%),
+      var(--canvas);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img, video { display: block; max-width: 100%; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p, li { text-wrap: pretty; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .prose { max-width: var(--measure); }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    position: sticky; top: 14px; z-index: 20;
+    width: min(1180px, 100% - 28px); margin: 14px auto 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 8px 8px 8px 20px; border-radius: 999px;
+    background: rgba(250, 249, 252, .72); backdrop-filter: blur(16px) saturate(1.3);
+    border: 1px solid var(--line);
+  }
+  .bar .brand { font-weight: 500; letter-spacing: -.02em; font-size: 15px; white-space: nowrap; }
+  .bar nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .bar nav a {
+    color: var(--ink-2); text-decoration: none; font-size: 14px; padding: 8px 14px; border-radius: 999px;
+    white-space: nowrap; transition: background .2s var(--ease), color .2s var(--ease);
+  }
+  .bar nav a:hover { background: rgba(29, 26, 51, .06); color: var(--ink); }
+  .bar nav a.cta { background: var(--ink); color: #fff; }
+  .bar nav a.cta:hover { background: #2d2950; }
+  @media (max-width: 760px) { .bar nav a:not(.cta) { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 88px 0 40px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); letter-spacing: .01em; }
+  .eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: var(--marigold); display: inline-block; }
+  .hero h1 { margin-top: 18px; font-size: clamp(44px, 7vw, 92px); font-weight: 300; letter-spacing: -.045em; line-height: 1.0; }
+  .hero .lede { margin-top: 26px; font-size: clamp(19px, 2vw, 23px); line-height: 1.5; color: var(--ink-2); max-width: 760px; font-weight: 400; letter-spacing: -.01em; }
+  .meta { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line-strong); }
+  .meta div { padding: 18px 20px 0 0; }
+  .meta dt { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 500; }
+  .meta dd { margin: 6px 0 0; font-size: 15.5px; font-weight: 500; line-height: 1.45; }
+  @media (max-width: 760px) { .meta { grid-template-columns: 1fr 1fr; row-gap: 18px; } }
+
+  /* ---------- video ---------- */
+  .film { margin-top: 56px; }
+  .frame {
+    border-radius: 26px; padding: 10px; background: rgba(255, 255, 255, .55);
+    border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(29, 26, 51, .35);
+  }
+  .frame video, .frame img { border-radius: 18px; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #e7e5f0; }
+  .film figcaption { margin-top: 14px; font-size: 14px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- sections ---------- */
+  section { padding: 96px 0 0; }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--marigold); }
+  h2 { margin-top: 12px; font-size: clamp(32px, 4.2vw, 52px); font-weight: 300; letter-spacing: -.04em; line-height: 1.08; max-width: 900px; }
+  h3 { font-size: 21px; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; }
+  section > .wrap > p, .prose p { color: var(--ink-2); }
+  .intro { margin-top: 22px; font-size: 19px; color: var(--ink-2); max-width: var(--measure); }
+
+  .panel { background: rgba(250, 249, 252, .78); border: 1px solid var(--line); border-radius: var(--r-panel); }
+
+  /* TL;DR stats */
+  .stats { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat { padding: 24px; }
+  .stat .big { font-size: 46px; font-weight: 300; letter-spacing: -.045em; line-height: 1; }
+  .stat p { margin: 14px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .stat.ink { background: var(--ink); color: #fff; border-color: transparent; }
+  .stat.ink p { color: rgba(255, 255, 255, .72); }
+  .stat.ink .big { color: var(--butter); }
+  @media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+
+  /* problem columns */
+  .cols { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cols .panel { padding: 26px; }
+  .cols .panel p { margin: 10px 0 0; font-size: 15.5px; color: var(--ink-2); }
+  .k { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+
+  blockquote.q {
+    margin: 40px 0 0; padding: 0 0 0 26px; border-left: 3px solid var(--marigold);
+    font-size: clamp(21px, 2.4vw, 28px); font-weight: 300; letter-spacing: -.025em; line-height: 1.4; max-width: 900px;
+  }
+
+  /* insight table */
+  .table-wrap { margin-top: 36px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 15px; }
+  th, td { text-align: left; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+  td.r, th.r { text-align: right; }
+  tr:last-child td { border-bottom: 0; }
+  tr.hot td { background: rgba(180, 53, 43, .06); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; }
+  .bar-cell { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+  .mini { width: 90px; height: 7px; border-radius: 99px; background: rgba(29, 26, 51, .08); overflow: hidden; }
+  .mini b { display: block; height: 100%; border-radius: 99px; background: var(--ink); }
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 500; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .p-stop { background: rgba(180, 53, 43, .1); color: var(--stamp); }
+  .p-change { background: rgba(224, 165, 43, .16); color: var(--change); }
+  .p-scale { background: rgba(31, 122, 84, .1); color: var(--scale); }
+  .p-watch { background: rgba(29, 26, 51, .07); color: var(--ink-2); }
+  .note { margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+
+  /* decisions */
+  .decisions { margin-top: 44px; display: grid; gap: 14px; }
+  .decision { display: grid; grid-template-columns: 76px 1fr 1fr; gap: 28px; padding: 30px; align-items: start; }
+  .decision .n { font-size: 40px; font-weight: 300; letter-spacing: -.04em; color: var(--ink-3); line-height: 1; }
+  .decision h3 { margin-bottom: 10px; }
+  .decision p { margin: 0; font-size: 15.5px; color: var(--ink-2); }
+  .decision .side { border-left: 1px solid var(--line); padding-left: 28px; }
+  .decision .side .k { display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+  .decision .side p + .k { margin-top: 16px; }
+  @media (max-width: 900px) {
+    .decision { grid-template-columns: 1fr; gap: 14px; }
+    .decision .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+  }
+
+  /* bets */
+  .bets { margin-top: 40px; display: grid; gap: 10px; }
+  .bet { display: grid; grid-template-columns: 44px 1.2fr 130px 2fr; gap: 20px; align-items: center; padding: 20px 24px; }
+  .bet .rk { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--canvas); font-weight: 600; font-size: 14px; }
+  .bet:first-child .rk { background: var(--butter); }
+  .bet .nm { font-weight: 500; letter-spacing: -.015em; }
+  .bet .why { font-size: 15px; color: var(--ink-2); }
+  @media (max-width: 820px) { .bet { grid-template-columns: 40px 1fr; } .bet .why { grid-column: 1 / -1; } .bet .st { grid-column: 2; } }
+
+  /* rules */
+  .rules { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rule { padding: 26px; }
+  .rule h3 { font-size: 18px; }
+  .rule ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .rule li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--ink-2); }
+  .rule li .pill { min-width: 70px; text-align: center; }
+  .rule .ev { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
+  @media (max-width: 820px) { .rules { grid-template-columns: 1fr; } }
+
+  /* product tour */
+  .tour { margin-top: 48px; display: grid; gap: 72px; }
+  .stop { display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: center; }
+  .stop:nth-child(even) { grid-template-columns: 1fr 360px; }
+  .stop:nth-child(even) .copy { order: 2; }
+  .stop .tag { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  .stop .tag b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--butter); color: var(--ink); font-size: 13px; }
+  .stop h3 { margin-top: 14px; font-size: 30px; font-weight: 300; letter-spacing: -.035em; }
+  .stop p { margin: 14px 0 0; font-size: 16px; color: var(--ink-2); }
+  .stop ul { margin: 16px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 15.5px; }
+  .stop ul li { margin-top: 6px; }
+  .shot { display: block; border-radius: 20px; padding: 8px; background: rgba(255, 255, 255, .55); border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(29, 26, 51, .4); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .shot:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -36px rgba(29, 26, 51, .45); }
+  .shot img { border-radius: 13px; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  @media (max-width: 960px) {
+    .stop, .stop:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+    .stop:nth-child(even) .copy { order: 0; }
+  }
+
+  /* principles */
+  .principles { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .principles .panel { padding: 26px; }
+  .principles h3 { font-size: 18px; }
+  .principles p { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); }
+  @media (max-width: 900px) { .principles { grid-template-columns: 1fr; } }
+
+  .duo { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .duo figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+  @media (max-width: 820px) { .duo { grid-template-columns: 1fr; } }
+
+  /* outcome */
+  .outcome { margin-top: 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
+  .outcome .panel { padding: 30px; }
+  .outcome .ink { background: var(--ink); color: #fff; border-color: transparent; }
+  .outcome .ink p { color: rgba(255, 255, 255, .74); }
+  .outcome .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .outcome .row:last-of-type { border-bottom: 0; }
+  .outcome .row span { font-size: 15px; color: rgba(255, 255, 255, .72); }
+  .outcome .row b { font-size: 26px; font-weight: 300; letter-spacing: -.03em; }
+  .outcome .row b.y { color: var(--butter); }
+  .outcome ul { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 15.5px; }
+  .outcome ul li { margin-top: 8px; }
+  @media (max-width: 900px) { .outcome { grid-template-columns: 1fr; } }
+
+  .learn { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .learn .panel { padding: 28px; }
+  .learn ol, .learn ul { margin: 14px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 15.5px; }
+  .learn li { margin-top: 10px; }
+  .learn li b { color: var(--ink); font-weight: 500; }
+  @media (max-width: 900px) { .learn { grid-template-columns: 1fr; } }
+
+  footer { margin-top: 120px; padding: 40px 0 56px; border-top: 1px solid var(--line-strong); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--ink-3); }
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv { opacity: 1; transform: none; transition: none; }
+    .shot { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar" aria-label="Case study navigation">
+  <span class="brand"><a href="/projects" style="color:var(--ink-3);text-decoration:none;margin-right:10px" aria-label="Back to portfolio">&larr;</a>CampusFest Growth Center</span>
+  <nav>
+    <a href="#problem">Problem</a>
+    <a href="#insight">Insight</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#product">Product</a>
+    <a href="#outcome">Outcome</a>
+    <a class="cta" href="#film">Watch demo</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <span class="eyebrow rv"><i></i>Case study · Growth product · Sponsorship</span>
+    <h1 class="rv">Turning a sponsorship spreadsheet into weekly decisions</h1>
+    <p class="lede rv">A college festival had a fixed date, a small team and an ambitious cash target. Their outreach was tracked in a spreadsheet that said what had happened, but not what to do next. I designed and built a command center that answers four questions in order: where do we stand, why, what should we do, and who does it by when.</p>
+    <dl class="meta rv">
+      <div><dt>My role</dt><dd>Strategy, product, design and build (solo)</dd></div>
+      <div><dt>Context</dt><dd>RISA Labs Growth APM challenge: sponsorship growth</dd></div>
+      <div><dt>Users</dt><dd>Sponsorship lead and four partnership reps</dd></div>
+      <div><dt>Deliverables</dt><dd>Growth strategy, working dashboard, task tool, AI analyst</dd></div>
+    </dl>
+
+    <figure class="film rv" id="film">
+      <div class="frame">
+        <video controls playsinline preload="metadata" poster="assets/measure.jpg">
+          <source src="demo.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <figcaption><span>Narrated product walkthrough, 2:28. Measure → Diagnose → Decide → Execute → AI Analyst.</span><span>Recorded in 2560 × 1440</span></figcaption>
+    </figure>
+  </div>
+
+  <!-- ================= TL;DR ================= -->
+  <section aria-labelledby="tldr">
+    <div class="wrap">
+      <span class="label">At a glance</span>
+      <h2 id="tldr" class="rv">The product found the leak, priced the fix and turned it into work.</h2>
+      <div class="stats">
+        <div class="panel stat ink rv"><div class="big num">60%</div><p>of all outreach went to one cold-email campaign that signed <b style="color:#fff">zero</b> deals. The dashboard shows this within seconds of opening it.</p></div>
+        <div class="panel stat rv"><div class="big num">₹10.5L</div><p>in stalled deals, ranked by which can still sign before the festival. That's where the last day of effort should go.</p></div>
+        <div class="panel stat rv"><div class="big num">20×</div><p>better conversion from introductions and inbound interest than from cold email, at a fraction of the effort.</p></div>
+        <div class="panel stat rv"><div class="big num">6 → 1</div><p>campaigns reduced to one clear verdict each (scale, change, stop or watch) from thresholds the team can edit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROBLEM ================= -->
+  <section id="problem" aria-labelledby="problem-h">
+    <div class="wrap">
+      <span class="label">01 · The problem</span>
+      <h2 id="problem-h" class="rv">Maximise sponsorship cash collected before a festival in Bengaluru.</h2>
+      <p class="intro rv">The brief: imagine running a major college festival with limited time, budget and people. Set an ambitious goal, make decisions on incomplete information, and build the tool the team would actually use to run the campaign. I chose sponsorship growth and set a <b>₹25L base target</b> with a <b>₹35L stretch</b>.</p>
+
+      <div class="cols">
+        <div class="panel rv">
+          <span class="k">What the team had</span>
+          <h3>A spreadsheet that records the past</h3>
+          <p>180 brands, 6 campaigns across 4 channels, about 2,200 rows of outreach, meetings and deal history. It told them <i>what happened</i>.</p>
+        </div>
+        <div class="panel rv">
+          <span class="k">What they needed</span>
+          <h3>Answers they could act on this week</h3>
+          <p>Which campaign deserves the next hour of a rep's time? Where are we losing brands? Which deals will turn into cash before the gates open? What should we stop?</p>
+        </div>
+        <div class="panel rv">
+          <span class="k">The constraint</span>
+          <h3>A date that doesn't move</h3>
+          <p>A sponsorship deal is only useful if the money arrives before the festival. Every decision is made against a countdown, usually on thin evidence.</p>
+        </div>
+      </div>
+
+      <blockquote class="q rv">The real job wasn't a prettier report. It was shortening the distance between "something looks off" and "someone owns the fix, due Thursday."</blockquote>
+    </div>
+  </section>
+
+  <!-- ================= INSIGHT ================= -->
+  <section id="insight" aria-labelledby="insight-h">
+    <div class="wrap">
+      <span class="label">02 · What the data said</span>
+      <h2 id="insight-h" class="rv">Most of the effort went where the deals weren't.</h2>
+      <p class="intro rv">Before designing anything, I rebuilt the funnel by hand from the raw sheets, campaign by campaign. One pattern was impossible to miss: the campaign that consumed most of the team's outreach produced none of the signed deals, and the warm channels that took almost no effort produced nearly all of them.</p>
+
+      <div class="panel table-wrap rv">
+        <table>
+          <thead>
+            <tr><th>Campaign</th><th>Channel</th><th class="r">Share of outreach</th><th class="r">Signed deals</th><th class="r">Deals per 100 touches</th><th>Verdict</th></tr>
+          </thead>
+          <tbody class="num">
+            <tr class="hot"><td><span class="dot" style="background:#b07510"></span>Brand Discovery Email</td><td>Cold email</td><td class="r"><div class="bar-cell">60%<span class="mini"><b style="width:100%;background:#b4352b"></b></span></div></td><td class="r">0</td><td class="r">0.0</td><td><span class="pill p-stop">Stop</span></td></tr>
+            <tr><td><span class="dot" style="background:#a0479b"></span>Brand Leader LinkedIn</td><td>LinkedIn</td><td class="r"><div class="bar-cell">15%<span class="mini"><b style="width:25%"></b></span></div></td><td class="r">0</td><td class="r">0.0</td><td><span class="pill p-change">Change</span></td></tr>
+            <tr><td><span class="dot" style="background:#d07a3a"></span>Past Conversation Revival</td><td>Email</td><td class="r"><div class="bar-cell">12%<span class="mini"><b style="width:20%"></b></span></div></td><td class="r">0</td><td class="r">0.0</td><td><span class="pill p-change">Change</span></td></tr>
+            <tr><td><span class="dot" style="background:#00917c"></span>Creator Network Referrals</td><td>Introduction</td><td class="r"><div class="bar-cell">6%<span class="mini"><b style="width:10%"></b></span></div></td><td class="r">9</td><td class="r">42.9</td><td><span class="pill p-scale">Scale</span></td></tr>
+            <tr><td><span class="dot" style="background:#4b3fc4"></span>Partner Interest Form</td><td>Inbound</td><td class="r"><div class="bar-cell">5%<span class="mini"><b style="width:8%"></b></span></div></td><td class="r">7</td><td class="r">38.9</td><td><span class="pill p-scale">Scale</span></td></tr>
+            <tr><td><span class="dot" style="background:#00917c"></span>Warm Partner Introductions</td><td>Introduction</td><td class="r"><div class="bar-cell">2%<span class="mini"><b style="width:4%"></b></span></div></td><td class="r">8</td><td class="r">88.9</td><td><span class="pill p-watch">Watch</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note rv">Figures as of the festival eve (11 Apr). Warm Partner Introductions converts best but has only 8 prospects, below the 15-prospect minimum, so it's flagged "watch" rather than "scale". Small samples don't earn big bets.</p>
+
+      <div class="prose rv" style="margin-top:36px">
+        <p>Cold discovery email also caused every opt-out in the dataset. So the problem wasn't too little outreach. Effort was going to the wrong places, and nobody could see it, because each row in the spreadsheet looked like progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DECISIONS ================= -->
+  <section id="decisions" aria-labelledby="decisions-h">
+    <div class="wrap">
+      <span class="label">03 · Key decisions</span>
+      <h2 id="decisions-h" class="rv">Five calls that shaped the product.</h2>
+      <p class="intro rv">Most of the work was deciding what to measure and what to ignore. Each of these choices traded something away on purpose.</p>
+
+      <div class="decisions">
+        <article class="panel decision rv">
+          <div class="n">01</div>
+          <div>
+            <h3>A signed deal is not cash, so measure cash.</h3>
+            <p>The data recorded the value each sponsor <i>agreed</i> to pay, not what had arrived. Yet the goal was cash collected before the festival. Counting signatures would have hidden the real risk: sponsors who sign but pay after the event.</p>
+          </div>
+          <div class="side">
+            <span class="k">What I did</span>
+            <p>Modelled a simple payment schedule (half 7 days after signing, half after 21) and labelled it "Modeled" everywhere it appears. That surfaced ₹2.9L owed by 5 sponsors, all due <i>after</i> the festival starts.</p>
+            <span class="k">Trade-off</span>
+            <p>The number is an estimate, so I chose to label it openly rather than hide it or leave it out.</p>
+          </div>
+        </article>
+
+        <article class="panel decision rv">
+          <div class="n">02</div>
+          <div>
+            <h3>The scarce resource is time, not budget.</h3>
+            <p>The brief asked for budgets and cost per deal. But for a student festival, sending one more email costs nothing. What runs out is the team's hours and the days left on the calendar. A cost-per-rupee metric would have been precise and useless.</p>
+          </div>
+          <div class="side">
+            <span class="k">What I did</span>
+            <p>Removed spend entirely and replaced it with <b>deals won per 100 outreach touches</b>, a measure of what a rep's effort actually buys.</p>
+            <span class="k">Trade-off</span>
+            <p>It departs from the literal brief, so I explained the reasoning in the product and the write-up instead of quietly faking a budget.</p>
+          </div>
+        </article>
+
+        <article class="panel decision rv">
+          <div class="n">03</div>
+          <div>
+            <h3>With one day left, only chase what can still close.</h3>
+            <p>Deals here took a median of 16 days to sign. With one day left, a list of "all open deals" is mostly wishful thinking. The useful question is: which of these can realistically sign in time?</p>
+          </div>
+          <div class="side">
+            <span class="k">What I did</span>
+            <p>The follow-up list compares time-to-close with days left. Late in the cycle it automatically narrows to deals already at proposal or negotiation: 14 deals worth ₹10.5L, closest to signing first, each one click away from becoming a task.</p>
+            <span class="k">Trade-off</span>
+            <p>Early-stage deals get hidden by default. The full list is one tap away.</p>
+          </div>
+        </article>
+
+        <article class="panel decision rv">
+          <div class="n">04</div>
+          <div>
+            <h3>Make "scale, change, stop" a rule, not a feeling.</h3>
+            <p>Teams argue about underperforming campaigns because nobody agreed in advance what "underperforming" means. I wanted the verdict to come from thresholds set before the results arrived.</p>
+          </div>
+          <div class="side">
+            <span class="k">What I did</span>
+            <p>Two plain rules (shown below), each with a minimum sample so a lucky week can't trigger a big bet. The team can edit the thresholds, and every verdict updates instantly with a one-line next step.</p>
+            <span class="k">Trade-off</span>
+            <p>Simple rules miss nuance, so a verdict comes with its reasoning and the team can still override it.</p>
+          </div>
+        </article>
+
+        <article class="panel decision rv">
+          <div class="n">05</div>
+          <div>
+            <h3>Clean the data before trusting any chart.</h3>
+            <p>The raw sheets had traps: rows duplicated by import retries, deal histories stored as repeated snapshots, and outcomes that could leak into earlier dates. Any of these would silently inflate the numbers the team was making decisions on.</p>
+          </div>
+          <div class="side">
+            <span class="k">What I did</span>
+            <p>Removed the duplicates, always read the latest snapshot as of the chosen date, and made sure a deal only counts while it's actually live. For example, a sponsor that signed in February and withdrew in March is counted only between those dates. I reconciled every headline figure against an independent recount.</p>
+            <span class="k">Trade-off</span>
+            <p>Slower start, but every number in a meeting could be defended.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="rules">
+        <div class="panel rule rv">
+          <h3>Share of prospects reaching a conversation</h3>
+          <ul class="num">
+            <li><span class="pill p-scale">Scale</span>50% or more: add rep hours and intro asks</li>
+            <li><span class="pill p-change">Change</span>below 30%: rewrite the opener, re-target the list</li>
+            <li><span class="pill p-stop">Stop</span>below 10%: pause sends, move time to the top bet</li>
+          </ul>
+          <p class="ev">Needs at least 15 prospects before it can call a verdict.</p>
+        </div>
+        <div class="panel rule rv">
+          <h3>Deals won per 100 outreach touches</h3>
+          <ul class="num">
+            <li><span class="pill p-scale">Scale</span>20 or more: ask every partner for more intros</li>
+            <li><span class="pill p-change">Change</span>below 5: tighten the pitch or switch to a warmer channel</li>
+            <li><span class="pill p-stop">Stop</span>below 1: pause it, redeploy the team</li>
+          </ul>
+          <p class="ev">Needs at least 15 touches. Stop only if every rule says stop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STRATEGY ================= -->
+  <section aria-labelledby="bets-h">
+    <div class="wrap">
+      <span class="label">04 · Where to place the bets</span>
+      <h2 id="bets-h" class="rv">Five ranked bets, including the one to walk away from.</h2>
+      <p class="intro rv">I picked <b>Bengaluru</b> because it has India's densest cluster of consumer-brand, D2C and edtech marketing teams next to one of its largest student populations: the sponsors and the audience they want are in the same city. The strategy ranked five bets by evidence, and the product tracks each of them.</p>
+      <div class="bets">
+        <div class="panel bet rv"><span class="rk">1</span><span class="nm">Warm and creator introductions</span><span class="st"><span class="pill p-scale">Double down</span></span><span class="why">71–89% of introduced brands reach a meeting, and 17 of 24 signed deals started here.</span></div>
+        <div class="panel bet rv"><span class="rk">2</span><span class="nm">Inbound partner funnel</span><span class="st"><span class="pill p-scale">Grow</span></span><span class="why">Brands that fill in the interest form are already asking to talk: 72% reach a meeting.</span></div>
+        <div class="panel bet rv"><span class="rk">3</span><span class="nm">Revive past conversations</span><span class="st"><span class="pill p-change">Fix</span></span><span class="why">Meetings happen but nothing signs. It needs a sharper, smaller offer, not more volume.</span></div>
+        <div class="panel bet rv"><span class="rk">4</span><span class="nm">Leader-level LinkedIn</span><span class="st"><span class="pill p-change">Fix</span></span><span class="why">The highest reply rate of any cold channel, but replies don't become deals. Fix the proposal step.</span></div>
+        <div class="panel bet rv"><span class="rk">5</span><span class="nm">Cold discovery email</span><span class="st"><span class="pill p-stop">Deprioritize</span></span><span class="why">Most of the effort, every opt-out, zero deals. Its hours go to bet #1.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT ================= -->
+  <section id="product" aria-labelledby="product-h">
+    <div class="wrap">
+      <span class="label">05 · The product</span>
+      <h2 id="product-h" class="rv">One loop, one question per screen.</h2>
+      <p class="intro rv">Each tab is named after the question it answers, and they follow the order a lead actually thinks in. On a laptop every tab fits on one screen, so the answer is never below the fold.</p>
+
+      <div class="tour">
+        <div class="stop rv">
+          <div class="copy">
+            <span class="tag"><b>1</b>Measure</span>
+            <h3>How are we doing?</h3>
+            <p>Cash is the one element that glows. Collected, owed, in-kind and the gap to target sit in a single bar, with a forecast of what lands before the festival.</p>
+            <ul>
+              <li>Click any stage of the deal funnel to see the brands in it</li>
+              <li>Filter by industry, channel or brand qualification</li>
+            </ul>
+          </div>
+          <a class="shot" href="assets/measure.jpg" target="_blank" rel="noopener"><img src="assets/measure.jpg" alt="Measure tab: ₹17.1L cash collected, 68% of the base target, a deal pipeline funnel and a campaigns table" loading="lazy" /></a>
+        </div>
+
+        <div class="stop rv">
+          <div class="copy">
+            <span class="tag"><b>2</b>Diagnose</span>
+            <h3>Why are we here?</h3>
+            <p>Two rings in the same colours: where effort went, and where deals came from. A campaign with a big slice on the left and none on the right is effort with no payoff, and you can see it without reading a single number.</p>
+            <ul>
+              <li>Reply, meeting and win rates split by channel</li>
+              <li>What moved cash this week, campaign by campaign</li>
+            </ul>
+          </div>
+          <a class="shot" href="assets/diagnose.jpg" target="_blank" rel="noopener"><img src="assets/diagnose.jpg" alt="Diagnose tab: conversion rates by channel, and paired rings comparing share of outreach with share of signed deals" loading="lazy" /></a>
+        </div>
+
+        <div class="stop rv">
+          <div class="copy">
+            <span class="tag"><b>3</b>Decide</span>
+            <h3>What should we do?</h3>
+            <p>Three short lists: who to contact next, which signed sponsors still owe money, and a verdict for each campaign. Every row has a one-click "make this a task".</p>
+            <ul>
+              <li>"Can sign in time" filter that respects the countdown</li>
+              <li>Editable decision rules; verdicts update instantly</li>
+            </ul>
+          </div>
+          <a class="shot" href="assets/decide.jpg" target="_blank" rel="noopener"><img src="assets/decide.jpg" alt="Decide tab: reach-out list filtered to deals that can sign in time, cash still owed by signed sponsors, and campaign verdicts" loading="lazy" /></a>
+        </div>
+
+        <div class="stop rv">
+          <div class="copy">
+            <span class="tag"><b>4</b>Execute</span>
+            <h3>Who does what, by when?</h3>
+            <p>A task board per person, with owners and due dates. It closes the loop: logging a campaign's results here updates every other tab.</p>
+            <ul>
+              <li>Overdue work is visible per person at a glance</li>
+              <li>Tasks created from Decide or the AI analyst land here</li>
+            </ul>
+          </div>
+          <a class="shot" href="assets/execute.jpg" target="_blank" rel="noopener"><img src="assets/execute.jpg" alt="Execute tab: per-person workload cards, a to-do / in-progress / blocked / done board, and campaign owners" loading="lazy" /></a>
+        </div>
+
+        <div class="stop rv">
+          <div class="copy">
+            <span class="tag"><b>5</b>AI Analyst</span>
+            <h3>Ask, and get an answer you can trust.</h3>
+            <p>An assistant that reads the same live numbers as the dashboard. I designed it around three promises, because an AI that confidently invents a number is worse than no AI:</p>
+            <ul>
+              <li><b>Grounded:</b> every number is checked against the data before you see it</li>
+              <li><b>Honest:</b> asked about Instagram, it says the data doesn't track it</li>
+              <li><b>Supervised:</b> it can draft tasks, but nothing changes until a person approves</li>
+            </ul>
+          </div>
+          <a class="shot" href="assets/analyst.jpg" target="_blank" rel="noopener"><img src="assets/analyst.jpg" alt="AI Analyst explaining why Brand Discovery Email underperforms, then stating the data doesn't track Instagram" loading="lazy" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESIGN ================= -->
+  <section aria-labelledby="design-h">
+    <div class="wrap">
+      <span class="label">06 · Design principles</span>
+      <h2 id="design-h" class="rv">Calm, like dusk before a big night.</h2>
+      <p class="intro rv">The users are reps checking the dashboard between brand calls, days from opening night. The interface needed to be quiet and fast to read, with one thing that stands out.</p>
+      <div class="principles">
+        <div class="panel rv"><h3>One glowing thing</h3><p>Cash is the only dark, yellow-lit card on the page. Everything else stays quiet, so the eye always lands on what matters.</p></div>
+        <div class="panel rv"><h3>Questions, not features</h3><p>Page titles are the question you came with: "Why are we here?", "What should we do?". No one has to learn the app's vocabulary.</p></div>
+        <div class="panel rv"><h3>Say what's estimated</h3><p>Anything modelled carries a "Modeled" tag. "Not there yet" uses a hatched fill. Uncertainty is shown, not hidden.</p></div>
+      </div>
+      <div class="duo">
+        <figure class="rv" style="margin:0"><a class="shot" href="assets/decide-rules.jpg" target="_blank" rel="noopener"><img src="assets/decide-rules.jpg" alt="Decision rules dialog with stop, change and scale thresholds" loading="lazy" /></a><figcaption>Decision rules the team can edit, written in plain language.</figcaption></figure>
+        <figure class="rv" style="margin:0"><a class="shot" href="assets/measure-dark.jpg" target="_blank" rel="noopener"><img src="assets/measure-dark.jpg" alt="Measure tab in dark mode" loading="lazy" /></a><figcaption>Dark mode for late nights before the festival.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OUTCOME ================= -->
+  <section id="outcome" aria-labelledby="outcome-h">
+    <div class="wrap">
+      <span class="label">07 · Outcome</span>
+      <h2 id="outcome-h" class="rv">An honest picture on the festival eve, and a clear next move.</h2>
+      <p class="intro rv">The dashboard doesn't flatter the team. On the last day it says plainly that cash is short of the base target, and then shows exactly where the remaining money can still come from.</p>
+      <div class="outcome">
+        <div class="panel ink rv">
+          <div class="row"><span>Cash collected (modelled)</span><b class="y num">₹17.1L</b></div>
+          <div class="row"><span>Progress to ₹25L base target</span><b class="num">68%</b></div>
+          <div class="row"><span>Signed deals vs goal</span><b class="num">24 of 28</b></div>
+          <div class="row"><span>Deals that can still sign in time</span><b class="num">14 · ₹10.5L</b></div>
+          <div class="row"><span>Cash owed by signed sponsors</span><b class="num">₹2.9L</b></div>
+        </div>
+        <div class="panel rv">
+          <h3>How I checked it works</h3>
+          <ul>
+            <li>Every headline figure reconciled against an independent recount of the raw data</li>
+            <li>The AI analyst tested on 34 scenarios: calculations, follow-ups, off-topic and trick questions, and "the data can't answer this"</li>
+            <li>Changing a threshold, a task or a campaign's results updates every tab and the AI's answers immediately</li>
+            <li>Usable on a phone, because reps check it between meetings</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEARNINGS ================= -->
+  <section aria-labelledby="learn-h">
+    <div class="wrap">
+      <span class="label">08 · Reflection</span>
+      <h2 id="learn-h" class="rv">What I learned, and what I'd do next.</h2>
+      <div class="learn">
+        <div class="panel rv">
+          <h3>Lessons</h3>
+          <ol>
+            <li><b>Question the metric in the brief.</b> "Budget" sounded essential until I asked what was actually scarce. Changing the metric changed every recommendation.</li>
+            <li><b>The gap between signed and paid is where festivals lose money.</b> Measuring the outcome the team cares about (cash) instead of the easy proxy (signatures) exposed the real risk.</li>
+            <li><b>Trust is a feature.</b> Labelling estimates, enforcing minimum sample sizes and having the AI admit gaps made people more willing to act on the numbers, not less.</li>
+          </ol>
+        </div>
+        <div class="panel rv">
+          <h3>Next steps</h3>
+          <ul>
+            <li>Replace the modelled payments with real invoice and receipt data</li>
+            <li>Sign-in and live sync, so the whole team edits the same plan safely</li>
+            <li>Track whether recommendations were followed, and whether they worked, to tune the thresholds from evidence</li>
+            <li>Start the "can sign in time" view weeks earlier, as a forecast rather than a last-day triage</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CampusFest Growth Center · Case study</span>
+    <span>The dataset is synthetic, provided for the RISA Labs Growth APM challenge. Contact details are blurred in the demo.</span>
+  </div>
+</footer>
+
+<script>
+  // Fade sections in as they scroll into view (skipped when reduced motion is on).
+  const els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    els.forEach((e) => e.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach((e) => io.observe(e));
+  }
+</script>
+</body>
+</html>

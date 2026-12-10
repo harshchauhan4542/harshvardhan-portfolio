@@ -1,0 +1,179 @@
+/* ==========================================================
+   Glowing cavern scenery (drawn by src/lib/scene.js)
+   ========================================================== */
+.hk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* faint cavern behind the whole site (larger screens) */
+.hk-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .85; }
+.hk-backdrop svg { width: 100%; height: 100%; display: block; }
+.hk-backdrop::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 52% 70% at center, rgba(6, 8, 13, .82) 35%, transparent 88%);
+}
+
+.hk-spores { position: fixed; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%; }
+
+/* layered scene behind page headers */
+.hk-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #03060C; }
+/* fade the bottom of header scenes out so they melt into the section below */
+.hk-scene {
+  --fade: linear-gradient(to bottom, #000 50%, rgba(0, 0, 0, .75) 68%, rgba(0, 0, 0, .35) 84%, transparent);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
+}
+/* a section right after a header scene has no roots above it to hang from,
+   so its vines grow out of the dark instead of starting at a hard edge */
+:not(.hk-env) + .hk-env > .hk-canopy {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%);
+  mask-image: linear-gradient(to bottom, transparent, #000 38%);
+}
+.hk-layer { position: absolute; inset: -50px -70px; will-change: transform; }
+.hk-layer svg { width: 100%; height: 100%; display: block; }
+.hk-scene__shade { position: absolute; inset: 0; }
+/* keep the text side darker so it stays easy to read */
+.hk-scene--shade-left .hk-scene__shade {
+  background:
+    linear-gradient(90deg, rgba(3, 6, 12, .86) 0%, rgba(3, 6, 12, .62) 30%, rgba(3, 6, 12, .12) 55%, transparent 70%),
+    linear-gradient(to bottom, rgba(3, 6, 12, .55), transparent 22%),
+    linear-gradient(to top, var(--paper), transparent 18%);
+}
+.hk-scene--shade-center .hk-scene__shade {
+  background:
+    linear-gradient(to bottom, rgba(3, 6, 12, .7), rgba(3, 6, 12, .55) 40%, rgba(3, 6, 12, .72)),
+    linear-gradient(to top, var(--paper), transparent 20%);
+}
+
+/* environment in every section: vines above, undergrowth below */
+.hk-env { position: relative; isolation: isolate; overflow-x: clip; overflow-y: visible; }
+.hk-env > :where(:not(.hk-canopy, .hk-floor, .hk-scene, .hk-relic)) { position: relative; z-index: 1; }
+.hk-canopy, .hk-floor { position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none; }
+.hk-canopy { top: 0; height: clamp(130px, 18vw, 300px); }
+.hk-floor { bottom: 0; height: clamp(80px, 11vw, 170px); }
+.hk-canopy svg, .hk-floor svg { width: 100%; height: 100%; display: block; }
+/* roots spill over the section edge so neighbouring sections join up */
+.hk-floor svg { overflow: visible; }
+.hk-canopy { overflow: hidden; }
+
+/* drawing parts */
+.trunk__body { fill: url(#hk-trunk); }
+.trunk__bands path { fill: none; stroke: var(--c-band); stroke-width: 2; }
+.trunk__vine { fill: none; stroke: var(--c-deep); stroke-width: 7; stroke-linecap: round; opacity: .85; }
+.vine { fill: none; stroke: var(--c-vine); stroke-width: 3; stroke-linecap: round; }
+.hk-vines-back .vine { stroke: var(--c-vine-back); stroke-width: 2.2; }
+.lf { fill: var(--c-leaf); }
+.stem { fill: none; stroke: var(--c-stem); stroke-width: 1.6; stroke-linecap: round; opacity: .9; }
+.root { fill: none; stroke: url(#hk-root); stroke-linecap: round; }
+.root-rim { fill: none; stroke: var(--c-rim); stroke-width: 1.4; }
+.moth ellipse { fill: var(--c-moth); opacity: .9; }
+
+.hk-vine { animation: hk-sway var(--d, 6s) ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.hk-sprout { animation: hk-sprout var(--d, 4s) ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.hk-rays path { animation: hk-ray 7s ease-in-out infinite alternate; }
+.moth__wings { animation: hk-flap .3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes hk-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes hk-sprout { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes hk-ray { from { opacity: .35; } to { opacity: 1; } }
+@keyframes hk-flap { to { transform: scaleY(.25); } }
+
+@media (max-width: 991px) {
+  .hk-scene--shade-left .hk-scene__shade {
+    background:
+      linear-gradient(to bottom, rgba(3, 6, 12, .6), rgba(3, 6, 12, .72) 40%, rgba(3, 6, 12, .45)),
+      linear-gradient(to top, var(--paper), transparent 15%);
+  }
+}
+
+/* scenery that is off screen stops animating (see usePauseOffscreen) */
+.is-off .hk-vine, .is-off .hk-sprout, .is-off .hk-drip path, .is-off .moth__wings, .is-off .hk-rays path { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hk-spores { display: none; }
+  .hk-vine, .hk-sprout, .hk-rays path, .moth__wings { animation: none; }
+}
+
+/* ==========================================================
+   Poison: the cavern sickens as you scroll deeper.
+   --corrupt (0..1) follows the scroll (see lib/corruption.js) and every
+   scenery colour below is mixed from it, so the whole cave turns from
+   cool blue to infected orange together.
+   ========================================================== */
+:root {
+  --corrupt: 0;
+  --k: calc(var(--corrupt) * 100%);
+  --c-leaf: color-mix(in oklab, #9EDCFF, #FFB04A var(--k));
+  --c-stem: color-mix(in oklab, #6FB8E8, #E8782A var(--k));
+  --c-moth: color-mix(in oklab, #BFEAFF, #FFD08A var(--k));
+  --c-glow: color-mix(in oklab, #2C6FB0, #B8460F var(--k));
+  --c-glow-2: color-mix(in oklab, #6FB8F0, #FF8A2E var(--k));
+  --c-rim: color-mix(in oklab, rgba(120, 175, 235, .28), rgba(255, 140, 60, .4) var(--k));
+  --c-band: color-mix(in oklab, rgba(120, 170, 230, .22), rgba(255, 130, 50, .26) var(--k));
+  --c-root: color-mix(in oklab, #1A3256, #4A2010 var(--k));
+  --c-trunk: color-mix(in oklab, #132845, #3A1A0C var(--k));
+  --c-trunk-hi: color-mix(in oklab, #1B3559, #52250F var(--k));
+  --c-deep: color-mix(in oklab, #050A12, #0E0503 var(--k));
+  --c-vine: color-mix(in oklab, #07101F, #170904 var(--k));
+  --c-vine-back: color-mix(in oklab, #0C1A30, #2A1208 var(--k));
+  /* decorative accents in the scenery-side UI (big line, footer) */
+  --c-accent: color-mix(in oklab, #9FDCFF, #FFB866 var(--k));
+  --c-accent-soft: color-mix(in oklab, rgba(159, 220, 255, .7), rgba(255, 170, 90, .75) var(--k));
+  --c-accent-glow: color-mix(in oklab, rgba(159, 220, 255, .18), rgba(255, 140, 50, .28) var(--k));
+  /* cards that sit in the cave (home page doors) */
+  --c-card: color-mix(in oklab, rgba(16, 24, 38, .72), rgba(34, 18, 10, .74) var(--k));
+  --c-card-2: color-mix(in oklab, rgba(8, 12, 20, .86), rgba(18, 9, 5, .88) var(--k));
+  --c-line: color-mix(in oklab, rgba(236, 232, 221, .22), rgba(255, 170, 90, .34) var(--k));
+  --c-line-soft: color-mix(in oklab, rgba(236, 232, 221, .08), rgba(255, 150, 70, .14) var(--k));
+  /* tint for blue artwork (the footer emblem) */
+  --c-art-filter: sepia(calc(var(--corrupt) * .9)) saturate(calc(1 + var(--corrupt) * 2.2)) hue-rotate(calc(var(--corrupt) * -26deg));
+}
+
+/* the infection: veins on roots and dripping ooze. Hidden near the
+   top of a page and spreading in as the corruption rises. */
+.hk-infect { opacity: clamp(0, calc(var(--corrupt) * 1.8 - .2), 1); }
+.hk-vein { fill: none; stroke: #FF8A2A; stroke-width: 2.4; stroke-linecap: round; opacity: .9; }
+.hk-drip path { animation: hk-drip var(--d, 3s) ease-in infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes hk-drip {
+  0% { transform: translateY(0) scaleY(.3); opacity: 0; }
+  20% { transform: translateY(0) scaleY(1); opacity: 1; }
+  55% { transform: translateY(2px) scaleY(1.15); opacity: 1; }
+  100% { transform: translateY(60px) scaleY(1.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hk-drip path { animation: none; }
+}
+
+/* toxic haze and drifting infected orbs */
+.hk-miasma {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: var(--corrupt); will-change: opacity;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 112%, rgba(255, 130, 40, .36), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 12% 72%, rgba(255, 110, 50, .24), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 88% 22%, rgba(214, 120, 40, .24), transparent 72%),
+    linear-gradient(to bottom, rgba(36, 16, 8, .45), rgba(52, 22, 8, .58));
+}
+.hk-miasma__orb {
+  position: absolute; border-radius: 50%;
+  animation: orb-drift 22s ease-in-out infinite alternate;
+}
+.hk-miasma__orb--a {
+  width: 380px; height: 380px; left: 6%; bottom: -90px;
+  background: radial-gradient(circle, rgba(255, 214, 140, .55), rgba(255, 150, 80, .20) 45%, transparent 70%);
+}
+.hk-miasma__orb--b {
+  width: 240px; height: 240px; right: 10%; top: 34%; animation-duration: 28s; animation-delay: -6s;
+  background: radial-gradient(circle, rgba(255, 170, 90, .48), rgba(255, 120, 50, .16) 45%, transparent 70%);
+}
+.hk-miasma__orb--c {
+  width: 150px; height: 150px; left: 52%; top: 10%; animation-duration: 18s; animation-delay: -3s;
+  background: radial-gradient(circle, rgba(255, 200, 120, .42), rgba(230, 130, 50, .14) 45%, transparent 70%);
+}
+@keyframes orb-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, -60px) scale(1.12); }
+}
+@media (max-width: 760px) {
+  .hk-miasma__orb--a { width: 260px; height: 260px; }
+  .hk-miasma__orb--b { width: 160px; height: 160px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hk-miasma__orb { animation: none; }
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Treks · Small-group Himalayan treks</title>
+<meta name="description" content="Concept website: Ridgeline Treks, small-group Himalayan trekking with certified guides.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #101826; --ink: #1B2333; --muted: #667084; --snow: #F6F3EE; --sun: #FF7A2F; --sun-2: #FFB23F; --pine: #24493F; --line: #E3DED5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Archivo, system-ui, sans-serif; background: var(--snow); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { line-height: .98; letter-spacing: -.02em; font-weight: 900; text-transform: uppercase; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 4px; font: inherit; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; border: 0; cursor: pointer; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--sun { background: var(--sun); color: #fff; }
+  .btn--clear { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+
+  /* hero */
+  .hero { position: relative; min-height: 92vh; color: #fff; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(180deg, #1C2440 0%, #5B3B6B 38%, #E0705A 68%, #FFB46A 100%); }
+  .hero nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; position: relative; z-index: 3; }
+  .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; text-transform: uppercase; }
+  .logo svg { width: 30px; height: 30px; }
+  .hero nav ul { display: flex; gap: 30px; list-style: none; font-weight: 600; font-size: .92rem; }
+  .sun { position: absolute; width: 170px; height: 170px; border-radius: 50%; left: 76%; top: 26%; background: radial-gradient(circle, #FFE3A3, #FFB23F 60%, rgba(255,178,63,0) 72%); }
+  .range { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 72%; }
+  .copy { position: relative; z-index: 2; margin-top: 8vh; }
+  .eyebrow { font-weight: 700; letter-spacing: .24em; text-transform: uppercase; font-size: .8rem; opacity: .9; }
+  .hero h1 { font-size: clamp(3rem, 7.4vw, 6.4rem); margin-top: 14px; max-width: 11ch; text-shadow: 0 10px 40px rgba(16,24,38,.25); }
+  .hero p { max-width: 44ch; margin-top: 18px; font-size: 1.12rem; opacity: .92; }
+  .hero .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .stats { position: relative; z-index: 2; margin-top: auto; background: rgba(16,24,38,.55); backdrop-filter: blur(8px); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stats div { padding: 20px 0; font-size: .85rem; color: #C9D0DD; }
+  .stats b { display: block; font-size: 1.7rem; color: #fff; font-weight: 900; }
+
+  section.block { padding: 96px 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+  .head h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .head p { max-width: 42ch; color: var(--muted); }
+  .k { color: var(--sun); font-weight: 800; letter-spacing: .2em; font-size: .8rem; display: block; margin-bottom: 10px; }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .filters button { border: 1.5px solid var(--ink); background: transparent; padding: 9px 16px; border-radius: 999px; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .treks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .trek { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s; }
+  .trek:hover { transform: translateY(-5px); box-shadow: 0 30px 50px -30px rgba(16,24,38,.5); }
+  .trek[hidden] { display: none; }
+  .trek .pic { aspect-ratio: 16 / 10; position: relative; }
+  .trek .pic svg { width: 100%; height: 100%; display: block; }
+  .trek .lvl { position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.92); padding: 5px 10px; border-radius: 4px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .trek .body { padding: 20px; }
+  .trek h3 { font-size: 1.45rem; }
+  .trek .meta { display: flex; gap: 14px; margin-top: 8px; color: var(--muted); font-size: .88rem; flex-wrap: wrap; }
+  .trek .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .trek .foot b { font-size: 1.3rem; }
+  .trek .foot small { color: var(--muted); font-weight: 500; font-size: .8rem; }
+  .trek .foot a { color: var(--sun); font-weight: 800; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+
+  .why { background: var(--night); color: #fff; }
+  .why .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,.1); border-radius: 10px; overflow: hidden; }
+  .why .grid div { background: var(--night); padding: 30px 24px; }
+  .why .grid i { font-style: normal; font-size: 1.8rem; }
+  .why h3 { font-size: 1.15rem; margin-top: 14px; }
+  .why .grid p { color: #A9B2C3; margin-top: 8px; font-size: .94rem; }
+  .why .head p { color: #A9B2C3; }
+
+  .itin { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
+  .itin .card { background: var(--pine); color: #fff; border-radius: 10px; padding: 30px; position: sticky; top: 20px; }
+  .itin .card h3 { font-size: 2rem; }
+  .itin .card p { color: #C6D8D1; margin-top: 10px; }
+  .itin .card ul { list-style: none; margin-top: 18px; display: grid; gap: 8px; font-size: .95rem; }
+  .itin .card li::before { content: "▲ "; color: var(--sun-2); font-size: .7rem; }
+  .days { border-left: 3px solid var(--line); padding-left: 26px; display: grid; gap: 12px; }
+  .days details { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; position: relative; }
+  .days details::before { content: ""; position: absolute; left: -35px; top: 20px; width: 14px; height: 14px; border-radius: 50%; background: var(--snow); border: 3px solid var(--sun); }
+  .days summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  .days summary span { color: var(--muted); font-weight: 600; font-size: .88rem; }
+  .days p { margin-top: 8px; color: var(--muted); }
+
+  .enq { background: linear-gradient(120deg, var(--sun), #E2553B); color: #fff; border-radius: 12px; padding: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 90px; }
+  .enq h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+  .enq p { margin-top: 12px; opacity: .92; }
+  .enq form { display: grid; gap: 10px; }
+  .enq input, .enq select { padding: 14px 16px; border-radius: 4px; border: 0; font: inherit; }
+  .enq .btn { background: var(--night); color: #fff; justify-content: center; }
+  .enq .ok { min-height: 1.4em; font-weight: 700; }
+  footer { background: var(--night); color: #8E98AC; padding: 30px 0; font-size: .88rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+  @media (max-width: 920px) {
+    .hero nav ul { display: none; }
+    .treks, .itin, .enq { grid-template-columns: 1fr; }
+    .why .grid, .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .itin .card { position: static; }
+    .enq { padding: 30px; }
+    section.block { padding: 70px 0; }
+    .sun { left: 68%; top: 16%; width: 110px; height: 110px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav><div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 30 30"><path d="M2 25L11 9l5 8 3-5 9 13z" fill="#fff"/><path d="M11 9l2.4 4.2L11 12l-2 2.5z" fill="#FFB23F"/></svg>Ridgeline</a>
+    <ul><li><a href="#treks">Treks</a></li><li><a href="#why">Why us</a></li><li><a href="#itinerary">Itinerary</a></li><li><a href="#enquire">Contact</a></li></ul>
+    <a class="btn btn--sun" href="#enquire">Enquire</a>
+  </div></nav>
+  <div class="sun"></div>
+  <svg class="range" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 330 L120 250 L210 300 L330 170 L420 240 L520 140 L640 260 L760 160 L880 250 L1000 120 L1120 230 L1230 180 L1340 260 L1440 210 V600 H0Z" fill="#8E5A7E" opacity=".55"/>
+    <path d="M0 400 L150 290 L260 350 L400 230 L520 330 L700 190 L820 300 L960 220 L1080 320 L1220 240 L1440 340 V600 H0Z" fill="#5D3C63"/>
+    <path d="M700 190 L740 232 L722 230 L700 252 L680 228 L664 236 Z M400 230 L432 262 L414 260 L398 276 L384 258 Z M960 220 L990 252 L972 250 L958 266 L944 248 Z" fill="#F6E6E6" opacity=".9"/>
+    <path d="M0 470 L180 380 L330 450 L470 360 L620 440 L780 350 L930 450 L1100 370 L1260 440 L1440 390 V600 H0Z" fill="#33284A"/>
+    <path d="M0 540 L120 500 L260 530 L400 480 L560 525 L720 470 L880 520 L1040 480 L1200 520 L1440 470 V600 H0Z" fill="#101826"/>
+    <g fill="#101826"><path d="M90 520 l14-40 14 40z"/><path d="M120 528 l10-30 10 30z"/><path d="M1290 505 l16-46 16 46z"/><path d="M1325 512 l11-32 11 32z"/><path d="M620 515 l12-34 12 34z"/></g>
+  </svg>
+  <div class="wrap copy">
+    <span class="eyebrow">Small groups · Certified guides · Since 2014</span>
+    <h1>Walk where the roads end.</h1>
+    <p>Hand-planned Himalayan treks for groups of 12 or fewer, with local guides, proper acclimatisation and camps you'll talk about for years.</p>
+    <div class="cta"><a class="btn btn--sun" href="#treks">Find your trek</a><a class="btn btn--clear" href="#itinerary">See a sample itinerary</a></div>
+  </div>
+  <div class="stats"><div class="wrap">
+    <div><b>6,800+</b>trekkers guided</div><div><b>42</b>routes across 4 states</div><div><b>1 : 6</b>guide to trekker ratio</div><div><b>4.9 ★</b>average rating</div>
+  </div></div>
+</header>
+
+<main>
+  <section class="block" id="treks"><div class="wrap">
+    <div class="head"><div><span class="k">Upcoming departures</span><h2>Choose your trail</h2></div><p>Every trek includes guides, permits, meals on the trail, tents and sleeping bags. Just bring your boots.</p></div>
+    <div class="filters" role="group" aria-label="Filter by difficulty">
+      <button type="button" aria-pressed="true" data-f="all">All treks</button><button type="button" aria-pressed="false" data-f="easy">Easy</button><button type="button" aria-pressed="false" data-f="moderate">Moderate</button><button type="button" aria-pressed="false" data-f="hard">Challenging</button>
+    </div>
+    <div class="treks" id="list"></div>
+  </div></section>
+
+  <section class="block why" id="why"><div class="wrap">
+    <div class="head"><div><span class="k">Why Ridgeline</span><h2>Mountains first, comfort close behind</h2></div><p>We have turned back from summits when the weather said so. That's the kind of company we are.</p></div>
+    <div class="grid">
+      <div><i>🧭</i><h3>Certified guides</h3><p>Mountaineering-trained leads with first-aid and rescue certification on every trek.</p></div>
+      <div><i>⛺</i><h3>Proper camps</h3><p>Three-season tents, warm sleeping bags, dining tents and toilet tents at every site.</p></div>
+      <div><i>🩺</i><h3>Safety kit</h3><p>Oxygen cylinders, oximeters and a full medical kit carried every single day.</p></div>
+      <div><i>🌱</i><h3>Leave no trace</h3><p>Every group carries its waste down. We clean the trail on our way out too.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block" id="itinerary"><div class="wrap">
+    <div class="itin">
+      <div class="card"><span class="k" style="color:#FFB23F">Sample itinerary</span><h3>Kedarkantha</h3><p>The best first winter summit in India: snow trails, pine forests and a 360° view from the top.</p>
+        <ul><li>6 days · Dehradun to Dehradun</li><li>Max altitude 12,500 ft</li><li>Best Dec to April</li><li>₹12,950 per person</li></ul>
+        <a class="btn btn--sun" href="#enquire" style="margin-top:22px">Hold my spot</a></div>
+      <div class="days">
+        <details open><summary>Day 1 · Dehradun to Sankri <span>8 hr drive</span></summary><p>Scenic drive through Mussoorie and Purola to the village of Sankri. Briefing and kit check in the evening.</p></details>
+        <details><summary>Day 2 · Sankri to Juda ka Talab <span>4 km · 4 hr</span></summary><p>A forest trail of pine and oak to a frozen lake camp. Short acclimatisation walk after lunch.</p></details>
+        <details><summary>Day 3 · To Kedarkantha base <span>4 km · 3 hr</span></summary><p>Open meadows with the first full view of the summit. Early dinner before the big day.</p></details>
+        <details><summary>Day 4 · Summit and descent <span>11 km · 9 hr</span></summary><p>Start at 3 am, reach the summit for sunrise over Swargarohini and Bandarpoonch, then descend to Hargaon.</p></details>
+        <details><summary>Day 5 · Hargaon to Sankri <span>6 km · 4 hr</span></summary><p>Easy walk down through forest and apple orchards. Celebration dinner in Sankri.</p></details>
+        <details><summary>Day 6 · Sankri to Dehradun <span>8 hr drive</span></summary><p>Drive back, reaching Dehradun by early evening.</p></details>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="wrap" id="enquire"><div class="enq">
+    <div><h2>Your first summit is closer than you think.</h2><p>Tell us your dates and fitness level. A trek lead will call you back within a day, with honest advice.</p></div>
+    <form id="enqForm">
+      <input required placeholder="Your name" aria-label="Your name">
+      <input required type="tel" placeholder="Phone or WhatsApp" aria-label="Phone">
+      <select id="trekSel" aria-label="Trek"></select>
+      <button class="btn" type="submit">Request a call back</button>
+      <div class="ok" aria-live="polite"></div>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Ridgeline Treks · A concept website</span><span>Not a real company. No data is collected.</span></div></footer>
+
+<script>
+  const TREKS = [
+    { n: 'Kedarkantha', lvl: 'easy', d: 6, alt: '12,500 ft', st: 'Uttarakhand', p: '12,950', when: 'Dec–Apr', c: ['#5B6FA8', '#E8EEF8'] },
+    { n: 'Hampta Pass', lvl: 'moderate', d: 5, alt: '14,100 ft', st: 'Himachal', p: '14,500', when: 'Jun–Sep', c: ['#3E7C6B', '#D9EFE6'] },
+    { n: 'Valley of Flowers', lvl: 'easy', d: 6, alt: '14,100 ft', st: 'Uttarakhand', p: '13,800', when: 'Jul–Sep', c: ['#B4577A', '#F7E1EA'] },
+    { n: 'Rupin Pass', lvl: 'hard', d: 8, alt: '15,250 ft', st: 'Himachal', p: '21,500', when: 'May–Jun', c: ['#36486B', '#DDE3EF'] },
+    { n: 'Goechala', lvl: 'hard', d: 11, alt: '16,200 ft', st: 'Sikkim', p: '24,900', when: 'Oct–Nov', c: ['#6C4A86', '#ECE2F4'] },
+    { n: 'Kashmir Great Lakes', lvl: 'moderate', d: 7, alt: '13,750 ft', st: 'Kashmir', p: '19,950', when: 'Jul–Sep', c: ['#2F7D95', '#DCF0F5'] },
+  ];
+  const LV = { easy: 'Easy', moderate: 'Moderate', hard: 'Challenging' };
+  const art = (c, i) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="${c[1]}"/><circle cx="${230 - i * 18}" cy="62" r="22" fill="#FFB23F" opacity=".85"/><path d="M0 150 L60 ${88 + i * 4} L110 130 L170 ${62 + i * 6} L230 125 L280 ${92 - i * 3} L320 120 V200 H0Z" fill="${c[0]}" opacity=".55"/><path d="M0 175 L80 120 L150 165 L220 112 L320 160 V200 H0Z" fill="${c[0]}"/><path d="M170 ${62 + i * 6} l14 16 -8 -1 -6 7 -6 -8 -8 3z" fill="#fff" opacity=".9"/></svg>`;
+  const list = document.getElementById('list');
+  list.innerHTML = TREKS.map((t, i) => `<article class="trek" data-l="${t.lvl}"><div class="pic">${art(t.c, i)}<span class="lvl">${LV[t.lvl]}</span></div><div class="body"><h3>${t.n}</h3><div class="meta"><span>⏱ ${t.d} days</span><span>⛰ ${t.alt}</span><span>📍 ${t.st}</span></div><div class="foot"><div><b>₹${t.p}</b> <small>/ person · ${t.when}</small></div><a href="#enquire" data-t="${t.n}">Enquire →</a></div></div></article>`).join('');
+  document.getElementById('trekSel').innerHTML = TREKS.map((t) => `<option>${t.n}</option>`).join('');
+  document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.trek').forEach((t) => { t.hidden = b.dataset.f !== 'all' && t.dataset.l !== b.dataset.f; });
+  }));
+  list.addEventListener('click', (e) => { const a = e.target.closest('[data-t]'); if (a) document.getElementById('trekSel').value = a.dataset.t; });
+  document.getElementById('enqForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.querySelector('.ok').textContent = 'Thanks! This is a demo, so nothing was sent.';
+  });
+</script>
+</body>
+</html>
