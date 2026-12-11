@@ -7,15 +7,15 @@
   <meta name="description" content="Portfolio of Harshvardhan Singh Chauhan: Aerospace Engineering student at IIT Kharagpur building AI systems, low-latency software and websites. Incoming AI Engineer intern at Windflow.ai.">
   <meta name="author" content="Harshvardhan Singh Chauhan">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#06080D">
+  <meta name="theme-color" content="#12318F">
   <script>
-    // apply the saved theme before first paint (see ThemeToggle)
-    // (?theme=light or ?theme=dark in the URL picks one and remembers it)
-    try {
-      var q = new URLSearchParams(location.search).get('theme');
-      if (q === 'light' || q === 'dark') localStorage.setItem('hv-theme', q);
-      if (localStorage.getItem('hv-theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]').content = '#E8EFD3'; }
-    } catch (e) {}
+    // Apply the saved theme, or the device's, before first paint (see lib/theme.js).
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
   </script>
 
   <meta property="og:type" content="website">
@@ -37,10 +37,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- fonts load without blocking the first paint (text shows in a fallback font, then swaps) -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..600&display=swap"></noscript>
-  <link rel="preload" as="image" href="/assets/name-text-480.webp" type="image/webp">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap"></noscript>
 
   <script type="application/ld+json">
   {
@@ -72,10 +71,10 @@
 <body>
   <div id="root"></div>
   <noscript>
-    <p style="padding:24px;font-family:Georgia,serif;color:#ECE8DD;background:#06080D">
+    <p style="padding:24px;font-family:Arial,sans-serif">
       This portfolio needs JavaScript. You can still reach Harshvardhan at
-      <a href="mailto:harshchauhan4542@gmail.com" style="color:#9FDCFF">harshchauhan4542@gmail.com</a>
-      or <a href="/assets/Harshvardhan-Singh-Chauhan-Resume.pdf" style="color:#9FDCFF">read the resume</a>.
+      <a href="mailto:harshchauhan4542@gmail.com">harshchauhan4542@gmail.com</a>
+      or <a href="/assets/Harshvardhan-Singh-Chauhan-Resume.pdf">read the resume</a>.
     </p>
   </noscript>
   <script type="module" src="/src/main.jsx"></script>

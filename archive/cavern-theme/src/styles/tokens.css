@@ -1,0 +1,78 @@
+/* ==========================================================
+   Design tokens: one dark, glowing underground theme.
+   ========================================================== */
+:root {
+  /* surfaces */
+  --paper: #06080D;
+  --sheet: #0A0E16;
+  --raised: #10151F;
+  --night: #030509;
+
+  /* text */
+  --ink: #ECE8DD;          /* bone */
+  --ink-2: #CFCABD;
+  --graphite: #8D95A6;
+
+  /* lines */
+  --line: #2A3243;
+  --line-soft: #151B27;
+  --bone-line: rgba(236, 232, 221, .22);
+
+  /* light */
+  --accent: #9FDCFF;       /* soul glow */
+  --accent-deep: #D2EFFF;
+  --on-accent: #05080D;
+  --accent-tint: rgba(159, 220, 255, .12);
+  --thread: #7FC4EE;
+  --relic: #FFC46B;        /* pale gold */
+  --glow: rgba(159, 220, 255, .35);
+  --error: #FF8A8A;
+  --shadow: rgba(0, 0, 0, .75);
+
+  /* type */
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font: "Cormorant Garamond", "Perpetua", Georgia, serif;
+  --fs-note: .98rem;
+  --fs-small: 1.06rem;
+  --fs-body: 1.22rem;
+  --fs-lead: clamp(1.3rem, 1.1rem + .6vw, 1.55rem);
+  --fs-h3: clamp(1.35rem, 1.15rem + .7vw, 1.7rem);
+  --fs-h2: clamp(2.1rem, 1.4rem + 3vw, 4rem);
+  --fs-display: clamp(2.5rem, 1rem + 4.6vw, 5.8rem);
+
+  /* layout */
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1400px;
+  --section: clamp(80px, 11vw, 160px);
+  --radius: 4px;
+  --nav-h: 72px;
+  --ease: cubic-bezier(.65, 0, .35, 1);
+
+  /* ornament under section titles */
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22'%3E%3Cg fill='none' stroke='%23ECE8DD' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M2 11h110M188 11h110' opacity='.55'/%3E%3Cpath d='M112 11c10 0 14-8 22-8s8 8 16 8M188 11c-10 0-14-8-22-8s-8 8-16 8'/%3E%3Cpath d='M150 2l7 9-7 9-7-9z' stroke='%239FDCFF'/%3E%3Ccircle cx='150' cy='11' r='2' fill='%239FDCFF' stroke='none'/%3E%3Cpath d='M112 11c8 0 12 7 20 7M188 11c-8 0-12 7-20 7' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* colour channels used with alpha all over the styles: rgb(var(--x) / .5) */
+  --bone-rgb: 236 232 221;   /* lines, borders and faint text */
+  --glow-rgb: 159 220 255;   /* glows */
+  --shade-rgb: 3 6 12;       /* shading laid over scenery */
+  --panel-rgb: 16 24 38;     /* card faces */
+  --panel2-rgb: 8 12 20;
+  --drop: #000;              /* drop shadows */
+  --emboss: rgba(0, 0, 0, .6);
+
+  /* cavern backdrop (see lib/scene.js) */
+  --sc-bg-1: #040915; --sc-bg-2: #0A1D38; --sc-bg-3: #03060C;
+  --sc-core-1: #EAF8FF; --sc-core-2: #9ED8FF; --sc-core-3: #3E8FD0; --sc-core-4: #1B4E86;
+  --sc-ray: #CFEFFF;
+  --sc-haze-1: #2C6FB0; --sc-haze-2: #BFE6FF; --sc-haze-3: #8FD0FF; --sc-haze-4: #5BA8E8; --sc-haze-5: #2B5E96;
+  --sc-sil: #020307;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --nav-h: 64px;
+    --fs-body: 1.16rem;
+  }
+}

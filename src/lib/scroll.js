@@ -17,6 +17,7 @@ export const getLenis = () => lenis;
 export function scrollToTarget(target, { immediate = false, offset = 0 } = {}) {
   const el = typeof target === 'string' ? document.getElementById(target) : target;
   if (lenis) {
+    lenis.resize(); // the page may have grown since Lenis last measured it
     lenis.scrollTo(el ?? 0, { immediate, offset, force: true, duration: 1.2 });
     return;
   }

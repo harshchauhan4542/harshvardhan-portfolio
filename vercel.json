@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!assets/|concepts/|case-studies/|audio/|.*\\..*).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|concepts/|case-studies/|.*\\..*).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -12,10 +12,6 @@
     {
       "source": "/assets/(.*)\\.(webp|png|svg|pdf)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
-    },
-    {
-      "source": "/audio/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
     },
     {
       "source": "/case-studies/(.*)",

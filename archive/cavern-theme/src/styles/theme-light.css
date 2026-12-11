@@ -69,6 +69,11 @@ html[data-theme="light"] {
   --b-card-2: rgba(238, 244, 222, .92);
   --b-line: rgba(19, 38, 26, .2);
   --b-line-soft: rgba(19, 38, 26, .08);
+  --b-bloom: #E6FFA6;
+  --b-bloom-core: #FFFFF0;
+  --b-shell: #4F8239;
+  --b-shell-band: #24481C;
+  --b-shell-hi: rgba(238, 255, 196, .7);
 
   color-scheme: light;
 }

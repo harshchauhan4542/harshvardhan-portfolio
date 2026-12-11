@@ -1,4 +1,5 @@
-// Procedural drawing of the glowing cavern: vines, roots, sprouts, trunks and moths.
+// Procedural drawing of the glowing cavern: vines, roots, sprouts, trunks, moths,
+// butterfly-flowers and segmented shell coils.
 // Every function returns an SVG markup string built only from numbers generated here,
 // so it is safe to inject. A seeded random generator keeps each scene identical between visits.
 
@@ -146,6 +147,85 @@ function silhouettes(r) {
     '<path d="M-20 900C200 860 420 892 600 870S1000 860 1200 880 1520 860 1640 880V920H-20Z" style="fill:var(--sc-sil)"/>';
 }
 
+// ---------- glowing butterfly-flowers ----------
+// four rounded petals (two big upper, two small lower) around a bright core
+const PETAL_UP = 'M0 0C-1.5-6-8-15-15-13.5C-20.5-12-19-4.5-11-1.8C-7-.6-3 0 0 0Z';
+const PETAL_LOW = 'M0 0C-2.5 2.5-7.5 9.5-11.5 8C-15 6.6-12.5 1.6-6.5.4C-4 0-2 0 0 0Z';
+function blossom(x, y, sc, rot) {
+  const half = `<path class="bl-petal" d="${PETAL_UP}"/><path class="bl-petal" d="${PETAL_LOW}"/>` +
+    `<path class="bl-vein" d="${PETAL_UP}" transform="scale(.5)"/><path class="bl-vein" d="${PETAL_LOW}" transform="scale(.5)"/>`;
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(sc)})">` +
+    `<g class="bl-wings">${half}<g transform="scale(-1 1)">${half}</g></g><circle class="bl-core" r="1.8"/></g>`;
+}
+
+/** A thin curving stem with one to three butterfly-flowers, and sometimes a glowing bulb at its foot. */
+function bloom(x, y, h, r) {
+  const lean = (r() - 0.5) * h * 0.5;
+  const tx = x + lean;
+  const ty = y - h;
+  const sc = 0.9 + h / 80;
+  let stems = `<path class="bl-stem" d="M${f(x)} ${f(y)}Q${f(x - lean * 0.4)} ${f(y - h * 0.55)} ${f(tx)} ${f(ty)}"/>`;
+  let heads = blossom(tx, ty, sc, lean * 0.4 + (r() - 0.5) * 20);
+  const branches = h > 40 ? 1 + Math.floor(r() * 2) : 0;
+  for (let i = 0; i < branches; i++) {
+    const t = 0.35 + r() * 0.3;
+    const bx = x + (tx - x) * t * 0.7;
+    const by = y - h * t;
+    const dir = i % 2 ? 1 : -1;
+    const ex = bx + dir * (20 + r() * 26);
+    const ey = by - (22 + r() * 26);
+    stems += `<path class="bl-stem" d="M${f(bx)} ${f(by)}Q${f(bx + dir * 4)} ${f(ey + 6)} ${f(ex)} ${f(ey)}"/>`;
+    heads += blossom(ex, ey, sc * (0.6 + r() * 0.25), dir * (15 + r() * 25));
+  }
+  const bulb = r() > 0.55 ? `<circle class="bl-bulb" cx="${f(x + (r() - 0.5) * 14)}" cy="${f(y - 3)}" r="${f(3.5 + r() * 3)}"/>` : '';
+  const dur = (4 + r() * 3).toFixed(2);
+  const del = (-r() * 6).toFixed(2);
+  return `<g class="hk-bloom" style="--d:${dur}s;animation-delay:${del}s">${stems}${bulb}<g class="bl-heads" style="animation-delay:${del}s">${heads}</g></g>`;
+}
+
+// ---------- segmented shell coils ----------
+/** Path of a spiral that winds inward from radius r0 to r1 over `turns`. */
+function spiralPath(cx, cy, r0, r1, turns, a0, dir) {
+  const steps = Math.ceil(turns * 40);
+  let d = '';
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const a = a0 + dir * t * turns * Math.PI * 2;
+    const rad = r0 + (r1 - r0) * t;
+    d += `${i ? 'L' : 'M'}${f(cx + Math.cos(a) * rad)} ${f(cy + Math.sin(a) * rad)}`;
+  }
+  return d;
+}
+
+/** Draw a path as a ridged, segmented tube: body, ridges, and a rim of light along one side. */
+function tube(d, w) {
+  const seg = Math.max(4, w * 0.32);
+  return `<g class="shell"><path class="shell__body" d="${d}" stroke-width="${f(w)}"/>` +
+    `<path class="shell__band" d="${d}" stroke-width="${f(w * 0.94)}" stroke-dasharray="${f(seg * 0.28)} ${f(seg)}"/>` +
+    `<path class="shell__hi" d="${d}" stroke-width="${f(Math.max(1.4, w * 0.08))}" transform="translate(${f(-w * 0.22)} ${f(-w * 0.22)})"/></g>`;
+}
+
+function coil(cx, cy, size, r) {
+  const turns = 1.1 + r() * 0.6;
+  const dir = r() < 0.5 ? 1 : -1;
+  return tube(spiralPath(cx, cy, size, size * 0.18, turns, r() * Math.PI * 2, dir), size * 0.32);
+}
+
+/** A segmented tendril hanging from the top that curls up at its tip. */
+function tendril(x, len, w, r) {
+  const k = r() * 6;
+  let d = `M${f(x)} -20`;
+  let px = x;
+  for (let y = 0; y <= len; y += 20) {
+    px = x + Math.sin(y / 70 + k) * 14;
+    d += `L${f(px)} ${y}`;
+  }
+  const dir = r() < 0.5 ? 1 : -1;
+  const rad = 16 + r() * 14;
+  const curl = spiralPath(px + dir * rad, len, rad, rad * 0.25, 0.9, dir > 0 ? Math.PI : 0, -dir).replace(/^M/, 'L');
+  return tube(d + curl, w);
+}
+
 function moths(n, r, box) {
   let out = '';
   for (let i = 0; i < n; i++) {
@@ -185,6 +265,8 @@ export function cavernLayers({ seed = 7, small = false, light = [1080, 470] } = 
   back += '</g>';
 
   let mid = trunk(150, 230, r) + trunk(1420, 250, r) + trunk(1180, 120, r);
+  mid += `<g class="hk-coils">${coil(20, 470, 170, r)}${coil(1600, 380, 190, r)}${small ? '' : coil(1450, 760, 110, r)}</g>`;
+  mid += `<g class="hk-tendrils">${tendril(480 + r() * 120, 180 + r() * 120, 22, r)}${tendril(1240 + r() * 120, 140 + r() * 140, 26, r)}</g>`;
   mid += '<g class="hk-vines-back">';
   for (let i = 0; i < (small ? 8 : 14); i++) mid += vine(300 + r() * 1200, 100 + r() * 320, r, false);
   mid += '</g><g filter="url(#hk-glow)">';
@@ -197,6 +279,10 @@ export function cavernLayers({ seed = 7, small = false, light = [1080, 470] } = 
   for (let i = 0; i < (small ? 30 : 64); i++) {
     const gx = r() * 1600;
     ground += sprout(gx, 830 + r() * 50, 12 + r() * (gx > 560 && gx < 1300 ? 26 : 42), r);
+  }
+  for (let i = 0; i < (small ? 3 : 7); i++) {
+    const bx = r() < 0.5 ? 40 + r() * 480 : 1080 + r() * 500;
+    ground += bloom(bx, 850 + r() * 30, 60 + r() * 90, r);
   }
   ground += moths(small ? 3 : 6, r, [500, 150, 900, 550]) + '</g>';
 
@@ -222,6 +308,8 @@ export function canopy(seed, small = false) {
     const side = r() < 0.5 ? r() * 260 : 1340 + r() * 260;
     g += vine(side, 90 + r() * 200, r, true);
   }
+  g += `<g class="hk-coils">${coil(r() < 0.5 ? -30 : 1630, 40 + r() * 60, 80 + r() * 40, r)}</g>`;
+  g += `<g class="hk-tendrils">${tendril(r() < 0.5 ? 60 + r() * 160 : 1380 + r() * 160, 110 + r() * 90, 16, r)}</g>`;
   for (let i = 0; i < (small ? 2 : 4); i++) g += vine(400 + r() * 800, 40 + r() * 50, r, true);
   return g + '</g>';
 }
@@ -238,6 +326,10 @@ export function floor(seed, small = false) {
     const edge = x < 300 || x > 1300;
     g += sprout(x, 184 + r() * 22, (edge ? 16 : 8) + r() * (edge ? 34 : 18), r);
   }
+  for (let i = 0; i < (small ? 2 : 5); i++) {
+    const x = r() < 0.5 ? 20 + r() * 300 : 1280 + r() * 300;
+    g += bloom(x, 190 + r() * 12, 50 + r() * 60, r);
+  }
   g += moths(small ? 1 : 2, r, [100, 30, 1400, 90]) + '</g>';
   return g;
 }
@@ -249,6 +341,7 @@ export function backdrop(seed = 33) {
     '<ellipse cx="1500" cy="340" rx="310" ry="440" fill="url(#hk-blob-1)" opacity=".55"/>' +
     '<ellipse cx="1460" cy="760" rx="240" ry="210" fill="url(#hk-blob-2)" opacity=".32"/>' +
     '<ellipse cx="160" cy="180" rx="210" ry="180" fill="url(#hk-blob-2)" opacity=".26"/>';
+  g += `<g class="hk-coils">${coil(90, 120, 190, r)}${coil(1530, 780, 200, r)}${coil(1500, 90, 120, r)}${coil(70, 820, 130, r)}</g>`;
   g += trunk(40, 170, r) + trunk(1570, 190, r);
   for (let i = 0; i < 6; i++) g += vine(r() * 240, 120 + r() * 260, r, false);
   for (let i = 0; i < 6; i++) g += vine(1360 + r() * 240, 120 + r() * 260, r, false);
@@ -257,5 +350,7 @@ export function backdrop(seed = 33) {
   for (let i = 0; i < 4; i++) g += vine(1380 + r() * 200, 90 + r() * 220, r, true);
   for (let i = 0; i < 8; i++) g += sprout(20 + r() * 120, 260 + r() * 560, 8 + r() * 14, r);
   for (let i = 0; i < 8; i++) g += sprout(1480 + r() * 110, 200 + r() * 600, 8 + r() * 14, r);
+  for (let i = 0; i < 3; i++) g += bloom(30 + r() * 140, 420 + r() * 420, 60 + r() * 60, r);
+  for (let i = 0; i < 3; i++) g += bloom(1450 + r() * 130, 380 + r() * 460, 60 + r() * 60, r);
   return g + '</g>';
 }

@@ -1,26 +1,44 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { about } from '../data/about';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { useReveal } from '../hooks/useReveal';
-import Hero from '../components/sections/home/Hero';
-import Statement from '../components/sections/home/Statement';
-import Experience from '../components/sections/home/Experience';
-import About from '../components/sections/home/About';
-import Paths from '../components/sections/home/Paths';
-import BigLine from '../components/ui/BigLine';
+import { useMotion } from '../hooks/useMotion';
+import Hero from '../components/home/Hero';
+import Sunrise from '../components/home/Sunrise';
+import FlightPath from '../components/home/FlightPath';
+import FlowField from '../components/figures/FlowField';
+import SectionHead from '../components/ui/SectionHead';
+import Facts from '../components/ui/Facts';
 
-/** The first page is all about me: who I am, what I've done, where to go next. */
 export default function Home() {
   const root = useRef(null);
   usePageMeta(null, 'Harshvardhan Singh Chauhan: engineer at IIT Kharagpur building AI systems, low-latency software and websites.');
-  useReveal(root);
+  useMotion(root);
   return (
     <div ref={root}>
       <Hero />
-      <Statement />
-      <Experience />
-      <About />
-      <Paths />
-      <BigLine />
+
+      <Sunrise />
+
+      <section className="section section--sky">
+        <div className="wrap">
+          <SectionHead title="Flight path so far" />
+          <FlightPath />
+          <Link className="btn" to="/experience">See my full experience</Link>
+        </div>
+      </section>
+
+      <section className="wing" id="about" data-flow-host="">
+        <div className="wrap wing__text">
+          <h2>{about.title}</h2>
+          <p>{about.lead}</p>
+          <p>{about.more}</p>
+        </div>
+        <FlowField />
+      </section>
+      <section className="section wrap">
+        <Facts rows={about.facts} />
+      </section>
     </div>
   );
 }

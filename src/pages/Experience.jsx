@@ -1,42 +1,35 @@
 import { useRef } from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
+import { skills } from '../data/about';
+import { projects } from '../data/projects';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { useReveal } from '../hooks/useReveal';
-import { scrollToTarget } from '../lib/scroll';
-import PageHero from '../components/ui/PageHero';
-import RoleList from '../components/sections/experience/RoleList';
-import BigLine from '../components/ui/BigLine';
+import { useMotion } from '../hooks/useMotion';
+import { journey } from '../data/experience';
+import { islands } from '../lib/islands';
+import World from '../components/world/World';
+import SectionHead from '../components/ui/SectionHead';
+import Facts from '../components/ui/Facts';
 
-export default function Experience() {
+function ExperiencePage() {
   const root = useRef(null);
-  usePageMeta('Experience & Projects', "Harshvardhan Singh Chauhan's experience and projects: Windflow.ai, Climitra, Past Perfect, PayPilot, entity resolution, Synthetic-Bull and the Goldman Sachs Quant Hackathon.");
-  useReveal(root);
+  usePageMeta('Experience', "Harshvardhan Singh Chauhan's experience: Windflow.ai, Climitra, Past Perfect, campus leadership and skills.");
+  useMotion(root);
   return (
     <div ref={root}>
-      <PageHero
-        seed={31}
-        eyebrow="The Long Road"
-        title="Experience"
-        lead="Where I've worked, what I've started, and the things I've built along the way, in full."
-      >
-        <div className="page-hero__actions" data-hero-fade>
-          <a
-            className="btn btn--primary"
-            href="#roles"
-            onClick={(e) => { e.preventDefault(); scrollToTarget('roles', { offset: -40 }); }}
-          >
-            Read the details
-          </a>
-          <a
-            className="btn btn--ghost"
-            href="#projects"
-            onClick={(e) => { e.preventDefault(); scrollToTarget('projects', { offset: -40 }); }}
-          >
-            See the projects
-          </a>
-        </div>
-      </PageHero>
-      <RoleList />
-      <BigLine text="Built to ship" />
+      <World title="Experience" scene={islands} chapters={journey}>
+        <p>Five islands, one for each chapter so far. Scroll to fly through them, or pick one.</p>
+      </World>
+      <section className="section wrap" id="skills">
+        <SectionHead title="Skills" />
+        <Facts rows={skills} />
+      </section>
     </div>
   );
+}
+
+/** Project write-ups used to live here, so old links like /experience#paypilot move on. */
+export default function Experience() {
+  const { hash } = useLocation();
+  const moved = hash === '#projects' ? '#engineering' : projects.some((p) => `#${p.id}` === hash) && hash;
+  return moved ? <Navigate to={`/projects${moved}`} replace /> : <ExperiencePage />;
 }

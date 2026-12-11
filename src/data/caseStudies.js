@@ -1,9 +1,9 @@
-// Product case studies: each one is a full write-up in public/case-studies with a narrated demo.
+// Product case studies: each one is a full write-up in public/case-studies with a narrated demo. Screens are public/assets/work/<id>.webp.
 export const caseStudies = [
   {
     id: 'pinpitch',
     name: 'Pinpitch',
-    meta: 'Live SaaS · October 2026',
+    meta: 'Live product, October 2026',
     title: 'Turning Google Maps into a client list for freelance web designers.',
     summary:
       'Pinpitch finds local businesses that have no website, writes each owner a short, honest WhatsApp message, and leaves the freelancer with one job: pressing send.',
@@ -11,6 +11,7 @@ export const caseStudies = [
     url: '/case-studies/pinpitch/index.html',
     video: '/case-studies/pinpitch/demo.mp4',
     poster: '/case-studies/pinpitch/assets/intro.jpg',
+    screen: 'Pinpitch: a search for cafes around one spot on a map of Jaipur',
     duration: '2:19',
     live: 'https://pinpitch-419316499701.asia-southeast1.run.app',
   },
@@ -25,6 +26,7 @@ export const caseStudies = [
     url: '/case-studies/campusfest/index.html',
     video: '/case-studies/campusfest/demo.mp4',
     poster: '/case-studies/campusfest/assets/measure.jpg',
+    screen: 'The CampusFest dashboard: cash collected, deal pipeline and campaigns',
     duration: '2:28',
   },
   {
@@ -38,6 +40,7 @@ export const caseStudies = [
     url: '/case-studies/aangan/index.html',
     video: '/case-studies/aangan/demo.mp4',
     poster: '/case-studies/aangan/assets/poster.jpg',
+    screen: 'The Aangan home page with its free consultation form',
     duration: '2:12',
   },
 ];

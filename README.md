@@ -1,7 +1,9 @@
-# Harshvardhan Singh Chauhan · Portfolio
+# Harshvardhan Singh Chauhan, portfolio
 
-A multi-page React portfolio with an original, game-inspired underground theme:
-a glowing cavern drawn in code, a map of the site, hidden relics and achievements.
+A multi-page React portfolio. The home page opens with a glider made
+of particles that rebuilds itself into a neural network, an order book and a web page
+as you scroll. Projects and Experience are
+3D worlds you fly through by scrolling, drawn in plain WebGL with no 3D library.
 
 ## Run it
 
@@ -14,45 +16,47 @@ npm run preview   # serve the production build
 
 ## Pages
 
-| Route       | What's on it                                                        |
-| ----------- | ------------------------------------------------------------------- |
-| `/`         | About me: intro, character card, experience, background, next steps |
-| `/projects` | Detailed project write-ups                                          |
-| `/websites` | Client websites, concept sites and the freelance FAQ                |
-| `/contact`  | Contact channels and a message form (hands off to email/WhatsApp)  |
+| Route         | What's on it                                                  |
+| ------------- | ------------------------------------------------------------- |
+| `/`           | Intro, sunrise flight, experience as a flight path, about      |
+| `/projects`   | Four engineering projects as 3D machines, products, websites   |
+| `/experience` | Five 3D islands, one per chapter, each with a board; skills    |
+| `/contact`    | Message form (hands off to email or WhatsApp), direct channels |
 
 ## Structure
 
 ```
-public/                 static files served as-is (images, resume, concept demos)
+public/            static files served as-is (images, resume, case studies, concept sites)
 src/
-  main.jsx              entry: router, global styles
-  App.jsx               routes
-  data/                 all site content (edit text here, not in components)
-  pages/                one file per route
+  data/            all site content (edit text here, not in components)
+  pages/           one file per route
   components/
-    layout/             Layout, Nav, Footer, Loader, AreaTracker
-    ui/                 reusable pieces: PageHero, SectionHead, Marquee, BigLine, Badge
-    sections/<page>/    sections used by each page
-    game/               cavern scenery and the game layer (map, HUD, relics, beetle)
-  context/              GameContext: visited areas, relics, achievements, sound
-  hooks/                small hooks (page meta, reveal animations, hero intro, media queries)
-  lib/                  framework-free helpers: GSAP setup, smooth scroll, audio, storage, scene drawing
-  styles/               tokens, base, and CSS split by layout / sections / game
+    layout/        Layout, Nav, Footer, ThemeToggle, Gust (page transition)
+    home/          Hero (scroll scenes), Sunrise (night-to-morning flight), FlightPath (experience as a climb)
+    world/         World (the 3D scroll-through used by Projects and Experience)
+    figures/       ParticleStage, FlowField (live wing)
+    work/          Products (case study cards), Websites (sample site cards)
+    contact/       ContactForm, Channels
+    ui/            PageHead, SectionHead, Facts, WindName (footer name)
+  hooks/           useMotion (shared animations), page meta, media queries
+  lib/             solid (3D renderer and starfield), world (camera, boards), islands and machines (the models),
+                   particles, shapes and flight (WebGL), flow (wing aerodynamics), theme, smooth scroll, GSAP setup
+  styles/          tokens (colours, type), base, layout, pages
+archive/           earlier versions of the site, kept for reference and not deployed
 ```
 
 ## Editing content
 
-- Personal details, intro, stats: `src/data/profile.js`
-- Experience: `src/data/experience.js`
-- About groups: `src/data/about.js`
-- Projects: `src/data/projects.js`
-- Client sites, concepts, FAQ: `src/data/websites.js`
-- Map areas and beetle lines: `src/data/game.js`
+- Intro, hero scenes, contact details: `src/data/profile.js`
+- About and skills: `src/data/about.js`
+- Roles, leadership, their boards and labels: `src/data/experience.js` (label positions in `src/lib/islands.js`)
+- Products: `src/data/caseStudies.js`
+- Engineering projects: `src/data/projects.js` (a new one also needs a model and label positions in `src/lib/machines.js`)
+- Concept websites: `src/data/websites.js`
+- Colours for the light and dark themes: `src/styles/tokens.css`
+
+Animations switch off for visitors who ask their device for reduced motion.
 
 ## Deploy
 
-`vercel.json` builds with Vite and rewrites every page route to `index.html`
-so the client-side router handles it. `/assets/` and `/concepts/` are served as files.
-
-The old single-page static site is kept in `archive/` for reference and is not deployed.
+`vercel.json` builds with Vite and rewrites page routes to `index.html` so the client-side router handles them.

@@ -12,6 +12,7 @@
 - PayPilot: agentic AI checkout gateway with replay-safe, idempotent checkout and a JSON-RPC 2.0 agent interface
 - Multilingual entity resolution (Amazon ML Challenge 2026, top 300 of 30,000+ teams): 10M records, 0.97 F0.5
 - Synthetic-Bull: HFT market simulator handling 500K+ orders a second (Inter-Hall Open Soft 2026, bronze)
+- ML-driven quant framework (Goldman Sachs Quant Hackathon 2026, national semi-finalist): factor allocation, ETF hedging and swaption pricing
 
 ## Achievements
 - National semi-finalist, Goldman Sachs Quant Hackathon 2026
@@ -31,10 +32,10 @@
 - Resume: https://harshvardhan-sand.vercel.app/assets/Harshvardhan-Singh-Chauhan-Resume.pdf
 
 ## Pages
-- [About](https://harshvardhan-sand.vercel.app/): who I am, experience, skills and achievements
-- [Projects](https://harshvardhan-sand.vercel.app/projects): engineering projects
-- [Projects](https://harshvardhan-sand.vercel.app/projects): concept websites and freelance FAQ
+- [Home](https://harshvardhan-sand.vercel.app/): who I am, selected work, experience and achievements
+- [Projects](https://harshvardhan-sand.vercel.app/projects): engineering projects, product case studies and concept websites
+- [Experience](https://harshvardhan-sand.vercel.app/experience): roles, campus leadership and skills
 - [Contact](https://harshvardhan-sand.vercel.app/contact)
-- [Café website concept](https://harshvardhan-sand.vercel.app/concepts/ember-oat/)
-- [Interior design website concept](https://harshvardhan-sand.vercel.app/concepts/studio-mitti/)
-- [Coaching centre website concept](https://harshvardhan-sand.vercel.app/concepts/northstar/)
+- [Pinpitch case study](https://harshvardhan-sand.vercel.app/case-studies/pinpitch/index.html)
+- [CampusFest Growth Center case study](https://harshvardhan-sand.vercel.app/case-studies/campusfest/index.html)
+- [Aangan case study](https://harshvardhan-sand.vercel.app/case-studies/aangan/index.html)

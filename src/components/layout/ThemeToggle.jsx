@@ -1,40 +1,34 @@
-import { useEffect, useState } from 'react';
-import { ScrollTrigger } from '../../lib/motion';
+import { useState } from 'react';
+import { flushSync } from 'react-dom';
+import { prefersReducedMotion } from '../../lib/motion';
+import { applyTheme, currentTheme } from '../../lib/theme';
 
-const KEY = 'hv-theme';
-const current = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-
-/**
- * Switches between the dark cavern and the light moss grotto. The choice is
- * remembered; index.html applies it before first paint so there is no flash.
- */
+/** Light/dark switch. The new theme opens outward from the button. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(current);
+  const [theme, setTheme] = useState(currentTheme);
+  const next = theme === 'dark' ? 'light' : 'dark';
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'light') root.dataset.theme = 'light';
-    else delete root.dataset.theme;
-    try { localStorage.setItem(KEY, theme); } catch { /* storage blocked */ }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#E8EFD3' : '#06080D');
-    ScrollTrigger.refresh();
-  }, [theme]);
+  const change = (e) => {
+    const swap = () => flushSync(() => { applyTheme(next); setTheme(next); });
+    if (!document.startViewTransition || prefersReducedMotion()) { swap(); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2; const y = r.top + r.height / 2;
+    const far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    document.startViewTransition(swap).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    }).catch(() => {});
+  };
 
-  const light = theme === 'light';
   return (
-    <button
-      className="hk-sound hk-theme"
-      type="button"
-      aria-pressed={light}
-      aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'}
-      title={light ? 'Dark cavern' : 'Light grotto'}
-      onClick={() => setTheme(light ? 'dark' : 'light')}
-    >
-      {light ? (
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
-      ) : (
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
-      )}
+    <button className="theme" type="button" onClick={change} aria-label={`Switch to ${next} theme`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {theme === 'dark'
+          ? <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></>
+          : <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />}
+      </svg>
     </button>
   );
 }

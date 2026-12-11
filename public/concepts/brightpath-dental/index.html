@@ -81,6 +81,7 @@
   .info b { color: #fff; display: block; }
   form.f { background: #fff; color: var(--ink); border-radius: 22px; padding: 26px; display: grid; gap: 14px; }
   .f label { font-weight: 600; font-size: .88rem; display: grid; gap: 6px; }
+  @media (pointer: coarse) { .f input, .f select { font-size: 16px !important; } } /* stops iPhones zooming in */
   .f input, .f select { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); font: inherit; background: #FAFCFC; }
   .f .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .days, .slots { display: flex; gap: 8px; flex-wrap: wrap; }

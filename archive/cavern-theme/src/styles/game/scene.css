@@ -65,6 +65,23 @@
 .root-rim { fill: none; stroke: var(--c-rim); stroke-width: 1.4; }
 .moth ellipse { fill: var(--c-moth); opacity: .9; }
 
+/* butterfly-flowers */
+.bl-stem { fill: none; stroke: var(--c-stem); stroke-width: 1.5; stroke-linecap: round; opacity: .85; }
+.bl-petal { fill: var(--c-bloom); }
+.bl-vein { fill: var(--c-bloom-core); opacity: .75; }
+.bl-core, .bl-bulb { fill: var(--c-bloom-core); }
+.hk-bloom { animation: hk-sprout var(--d, 5s) ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.bl-heads { animation: hk-bloom-glow 3.4s ease-in-out infinite alternate; }
+@keyframes hk-bloom-glow { from { opacity: .72; } to { opacity: 1; } }
+
+/* segmented shell coils and tendrils */
+.shell path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.shell__body { stroke: var(--c-shell); }
+.shell__band { stroke: var(--c-shell-band); opacity: .85; }
+.shell__hi { stroke: var(--c-shell-hi); }
+.hk-coils { opacity: .95; }
+.hk-tendrils { opacity: .9; }
+
 .hk-vine { animation: hk-sway var(--d, 6s) ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
 .hk-sprout { animation: hk-sprout var(--d, 4s) ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
 .hk-rays path { animation: hk-ray 7s ease-in-out infinite alternate; }
@@ -83,11 +100,11 @@
 }
 
 /* scenery that is off screen stops animating (see usePauseOffscreen) */
-.is-off .hk-vine, .is-off .hk-sprout, .is-off .hk-drip path, .is-off .moth__wings, .is-off .hk-rays path { animation-play-state: paused; }
+.is-off .hk-vine, .is-off .hk-sprout, .is-off .hk-bloom, .is-off .bl-heads, .is-off .hk-drip path, .is-off .moth__wings, .is-off .hk-rays path { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .hk-spores { display: none; }
-  .hk-vine, .hk-sprout, .hk-rays path, .moth__wings { animation: none; }
+  .hk-vine, .hk-sprout, .hk-bloom, .bl-heads, .hk-rays path, .moth__wings { animation: none; }
 }
 
 /* ==========================================================
@@ -119,6 +136,11 @@
   --b-card-2: rgb(var(--panel2-rgb) / .86);
   --b-line: rgb(var(--bone-rgb) / .22);
   --b-line-soft: rgb(var(--bone-rgb) / .08);
+  --b-bloom: #BDF2FF;
+  --b-bloom-core: #F4FDFF;
+  --b-shell: #243A5E;
+  --b-shell-band: #0B1424;
+  --b-shell-hi: rgba(175, 215, 255, .5);
   --k: calc(var(--corrupt) * 100%);
   --c-leaf: color-mix(in oklab, var(--b-leaf), #FFB04A var(--k));
   --c-stem: color-mix(in oklab, var(--b-stem), #E8782A var(--k));
@@ -133,6 +155,11 @@
   --c-deep: color-mix(in oklab, var(--b-deep), #0E0503 var(--k));
   --c-vine: color-mix(in oklab, var(--b-vine), #170904 var(--k));
   --c-vine-back: color-mix(in oklab, var(--b-vine-back), #2A1208 var(--k));
+  --c-bloom: color-mix(in oklab, var(--b-bloom), #FFC46B var(--k));
+  --c-bloom-core: color-mix(in oklab, var(--b-bloom-core), #FFF1C8 var(--k));
+  --c-shell: color-mix(in oklab, var(--b-shell), #3A1E10 var(--k));
+  --c-shell-band: color-mix(in oklab, var(--b-shell-band), #170904 var(--k));
+  --c-shell-hi: color-mix(in oklab, var(--b-shell-hi), rgba(255, 150, 70, .35) var(--k));
   /* decorative accents in the scenery-side UI (big line, footer) */
   --c-accent: color-mix(in oklab, var(--b-accent), #FFB866 var(--k));
   --c-accent-soft: color-mix(in oklab, var(--b-accent-soft), rgba(255, 170, 90, .75) var(--k));
