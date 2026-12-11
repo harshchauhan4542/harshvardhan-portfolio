@@ -4,7 +4,7 @@ import { prefersReducedMotion } from '../../lib/motion';
 import { watchVisible } from '../../lib/visible';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const hex = (s) => [1, 3, 5].map((i) => parseInt(s.trim().slice(i, i + 2), 16));
+const hex = (s) => { const h = s.trim().slice(1); const full = h.length === 3 ? [...h].map((c) => c + c).join('') : h; return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)); }; // the build shortens #FFFFFF to #FFF
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const css = (c, k = 1, a = 1) => `rgb(${c.map((v) => Math.round(Math.min(255, v * k))).join(' ')} / ${a})`;
 
