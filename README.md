@@ -34,14 +34,15 @@ src/
     layout/        Layout, Nav, Footer, ThemeToggle, Gust (page transition)
     home/          Hero (scroll scenes), Sunrise (night-to-morning flight), FlightPath (experience as a climb)
     world/         World (the 3D scroll-through used by Projects and Experience)
-    figures/       ParticleStage, FlowField (live wing)
+    figures/       ParticleStage, DigitReader (a neural network that reads what you draw)
     work/          Products (case study cards), Websites (sample site cards)
     contact/       ContactForm, Channels
     ui/            PageHead, SectionHead, Facts, WindName (footer name)
   hooks/           useMotion (shared animations), page meta, media queries
   lib/             solid (3D renderer and starfield), world (camera, boards), islands and machines (the models),
-                   particles, shapes and flight (WebGL), flow (wing aerodynamics), theme, smooth scroll, GSAP setup
+                   digits (the digit network), particles, shapes and flight (WebGL), theme, smooth scroll, GSAP setup
   styles/          tokens (colours, type), base, layout, pages
+tools/             scripts that train the digit network
 archive/           earlier versions of the site, kept for reference and not deployed
 ```
 
@@ -60,3 +61,5 @@ Animations switch off for visitors who ask their device for reduced motion.
 ## Deploy
 
 `vercel.json` builds with Vite and rewrites page routes to `index.html` so the client-side router handles them.
+
+Live at https://harshvardhan-chauhan.vercel.app. Pushing to `main` in this repository publishes the site.

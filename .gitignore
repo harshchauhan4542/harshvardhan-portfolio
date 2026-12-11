@@ -8,3 +8,6 @@ dist
 /Projects/
 /Do_bCJPU4AAWg8n.jpg
 /Music/
+
+.vercel
+.env*

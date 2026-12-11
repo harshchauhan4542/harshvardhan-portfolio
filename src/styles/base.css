@@ -24,7 +24,7 @@ h3 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.14; font-weight: 62
 .section--mist { background: var(--mist); }
 .section--sky { background: var(--sky); }
 /* always dark, whichever theme is on */
-.section--night { --bg: #16254A; --mist: #22345F; --ink: #EDF2F8; --ink-2: #B3C1DA; --line: #3A4F7E; --blue: #93AFFF; --on-blue: #0E1728; --warm: #FF9670; --flow-warm: #FF8252; --flow-cool: #6F95FF; background: #0B1430; color: var(--ink); }
+.section--night { --bg: #16254A; --mist: #22345F; --ink: #EDF2F8; --ink-2: #B3C1DA; --line: #3A4F7E; --blue: #93AFFF; --on-blue: #0E1728; --warm: #FF9670; --flow-warm: #FF8252; background: #0B1430; color: var(--ink); }
 .section.wrap + .section.wrap { padding-top: 0; }
 .lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
 

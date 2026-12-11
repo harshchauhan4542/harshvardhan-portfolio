@@ -29,13 +29,13 @@
 - Phone and WhatsApp: +91 89305 25786
 - LinkedIn: https://www.linkedin.com/in/harsh-vardhan4542
 - GitHub: https://github.com/harshchauhan4542
-- Resume: https://harshvardhan-sand.vercel.app/assets/Harshvardhan-Singh-Chauhan-Resume.pdf
+- Resume: https://harshvardhan-chauhan.vercel.app/assets/Harshvardhan-Singh-Chauhan-Resume.pdf
 
 ## Pages
-- [Home](https://harshvardhan-sand.vercel.app/): who I am, selected work, experience and achievements
-- [Projects](https://harshvardhan-sand.vercel.app/projects): engineering projects, product case studies and concept websites
-- [Experience](https://harshvardhan-sand.vercel.app/experience): roles, campus leadership and skills
-- [Contact](https://harshvardhan-sand.vercel.app/contact)
-- [Pinpitch case study](https://harshvardhan-sand.vercel.app/case-studies/pinpitch/index.html)
-- [CampusFest Growth Center case study](https://harshvardhan-sand.vercel.app/case-studies/campusfest/index.html)
-- [Aangan case study](https://harshvardhan-sand.vercel.app/case-studies/aangan/index.html)
+- [Home](https://harshvardhan-chauhan.vercel.app/): who I am, selected work, experience and achievements
+- [Projects](https://harshvardhan-chauhan.vercel.app/projects): engineering projects, product case studies and concept websites
+- [Experience](https://harshvardhan-chauhan.vercel.app/experience): roles, campus leadership and skills
+- [Contact](https://harshvardhan-chauhan.vercel.app/contact)
+- [Pinpitch case study](https://harshvardhan-chauhan.vercel.app/case-studies/pinpitch/index.html)
+- [CampusFest Growth Center case study](https://harshvardhan-chauhan.vercel.app/case-studies/campusfest/index.html)
+- [Aangan case study](https://harshvardhan-chauhan.vercel.app/case-studies/aangan/index.html)

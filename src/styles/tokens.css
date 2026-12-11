@@ -13,11 +13,8 @@
   --warm: #C6401A;
   --field: #FFFFFF;
 
-  /* airflow: neutral air, low pressure, high pressure, the wing */
-  --flow-still: #C3D0DB;
+  /* bright accent for graphics */
   --flow-warm: #EE5A2C;
-  --flow-cool: #1B45C4;
-  --flow-wing: #10192B;
 
   --font: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
   --gutter: clamp(20px, 4.5vw, 64px);
@@ -39,8 +36,5 @@
   --sky: #1A2F63;
   --warm: #FF9670;
   --field: #15213A;
-  --flow-still: #34476A;
   --flow-warm: #FF8252;
-  --flow-cool: #6F95FF;
-  --flow-wing: #EDF2F8;
 }
