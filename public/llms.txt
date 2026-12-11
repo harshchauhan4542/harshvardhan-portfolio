@@ -1,6 +1,6 @@
 # Harshvardhan Singh Chauhan, engineer and developer
 
-> Dual-degree (B.Tech + M.Tech) Aerospace Engineering student at IIT Kharagpur (2023 to 2028). Builds AI systems, low-latency and backend software, and websites for businesses. Incoming AI Engineer intern at Windflow.ai (summer 2027). Open to internships, engineering roles, research collaborations and freelance web projects.
+> Dual-degree (B.Tech + M.Tech) Aerospace Engineering student at IIT Kharagpur (2023 to 2028) with a micro-specialisation in AI. Co-founder of Past Perfect. Builds AI systems, low-latency and backend software, and websites for businesses. Incoming AI Engineer intern at Windflow.ai (summer 2027). Open to internships, engineering roles, research collaborations and freelance web projects.
 
 ## Experience
 - Windflow.ai: incoming AI Engineer intern, summer 2027

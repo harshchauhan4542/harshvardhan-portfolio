@@ -12,7 +12,7 @@ import Facts from '../components/ui/Facts';
 
 export default function Home() {
   const root = useRef(null);
-  usePageMeta(null, 'Harshvardhan Singh Chauhan: engineer at IIT Kharagpur building AI systems, low-latency software and websites.');
+  usePageMeta(null, 'Harshvardhan Singh Chauhan: aerospace undergraduate at IIT Kharagpur with a micro-specialisation in AI, machine learning enthusiast and co-founder of Past Perfect.');
   useMotion(root);
   return (
     <div ref={root}>

@@ -2,25 +2,28 @@
 export const profile = {
   name: 'Harshvardhan Singh Chauhan',
   shortName: 'Harshvardhan',
-  headline: 'I build AI systems, fast backends and websites.',
+  // the home page's opening: who I am first, then one chapter per scroll, each with its own particle figure
+  headline: ["I'm Harshvardhan.", 'I study aerospace and AI.'],
   intro:
-    "I'm Harshvardhan, a dual-degree Aerospace Engineering student at IIT Kharagpur. In summer 2027 I join Windflow.ai as an AI Engineer intern.",
-  // what the particles turn into as you scroll past the headline
-  builds: [
+    "I'm an Aerospace Engineering undergraduate at IIT Kharagpur with a micro-specialisation in AI. In summer 2027 I join Windflow.ai as an AI Engineer intern.",
+  chapters: [
     {
-      title: 'AI systems',
-      text: 'A checkout gateway that lets AI agents pay safely, and an engine that matched 10 million records across languages for the Amazon ML Challenge.',
-      cta: 'See PayPilot', to: '/projects#paypilot',
+      figure: 'network',
+      title: 'Hooked on AI',
+      text: 'I am a machine learning and deep learning enthusiast. I have fine-tuned a 118M-parameter transformer, trained models on satellite data and built a checkout for AI agents.',
+      cta: 'See my engineering projects', to: '/projects',
     },
     {
-      title: 'Fast backends',
-      text: 'An exchange that matches 500K+ orders a second, and marketplace services that answered 5,000+ concurrent requests in under 50 ms.',
-      cta: 'See Synthetic-Bull', to: '/projects#synthetic-bull',
+      figure: 'shop',
+      title: 'Founder mindset',
+      text: 'I co-founded Past Perfect, an AI-powered marketplace for second-hand goods. It reached 2,000+ users, and I built most of the backend behind it.',
+      cta: 'See Past Perfect', to: '/experience#past-perfect',
     },
     {
-      title: 'Websites',
-      text: 'A live product, a growth dashboard, a studio website and seven concept sites, designed and built from a blank page.',
-      cta: 'See the websites', to: '/projects#concepts',
+      figure: 'portfolio',
+      title: 'This is my portfolio',
+      text: 'Everything I have done so far is here: AI systems, a trading simulator, live products, websites and the roles in between.',
+      cta: 'See all my work', to: '/projects',
     },
   ],
   // shown one at a time during the sunrise flight

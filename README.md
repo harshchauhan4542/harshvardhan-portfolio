@@ -1,7 +1,7 @@
 # Harshvardhan Singh Chauhan, portfolio
 
 A multi-page React portfolio. The home page opens with a glider made
-of particles that rebuilds itself into a neural network, an order book and a web page
+of particles that rebuilds itself into a neural network, a market stall and a portfolio
 as you scroll. Projects and Experience are
 3D worlds you fly through by scrolling, drawn in plain WebGL with no 3D library.
 

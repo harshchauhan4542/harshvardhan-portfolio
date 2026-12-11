@@ -4,13 +4,13 @@ import { profile } from '../../data/profile';
 import { followScroll, useGSAP, prefersReducedMotion } from '../../lib/motion';
 import ParticleStage from '../figures/ParticleStage';
 
-const SHAPES = ['glider', 'network', 'exchange', 'website'];
+const SHAPES = ['glider', ...profile.chapters.map((c) => c.figure)];
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (t) => t * t * (3 - 2 * t);
 
 /**
  * Home header. The particles start as a glider and, as you scroll, rebuild
- * into one shape for each thing in the headline.
+ * into one figure for each chapter: AI, the startup, the portfolio.
  */
 export default function Hero() {
   const root = useRef(null);
@@ -40,14 +40,14 @@ export default function Hero() {
         <ParticleStage shapes={SHAPES} progress={progress} />
         <div className="wrap hero__scenes">
           <div className="scene">
-            <h1 data-hero-title="">{profile.headline}</h1>
+            <h1 data-hero-title="">{profile.headline[0]}<br />{profile.headline[1]}</h1>
             <p className="lead" data-hero-fade="">{profile.intro}</p>
             <div className="actions" data-hero-fade="">
               <Link className="btn btn--light" to="/projects">See my projects</Link>
               <a className="btn btn--outline" href={profile.resume} target="_blank" rel="noopener">View my resume</a>
             </div>
           </div>
-          {profile.builds.map((b) => (
+          {profile.chapters.map((b) => (
             <div className="scene" key={b.title}>
               <h2>{b.title}</h2>
               <p className="lead">{b.text}</p>

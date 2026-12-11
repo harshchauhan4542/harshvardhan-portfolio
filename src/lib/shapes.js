@@ -93,49 +93,84 @@ function network(n) {
   ]);
 }
 
-/** An exchange's order book in 3D: bids on one side, asks on the other. */
-function exchange(n) {
+/** A market stall for Past Perfect: striped awning, counter with goods, and a price tag on a string. */
+function shop(n) {
   const r = seeded(37);
-  const bars = [];
-  for (let i = 0; i < 18; i += 1) {
-    for (let j = 0; j < 5; j += 1) {
-      const d = Math.abs(i - 8.5) / 8.5;
-      bars.push({ x: -1.6 + i * 0.188, z: -0.75 + j * 0.375, h: 0.1 + d * 1.15 * (0.6 + r() * 0.6), tone: i < 9 ? -1 : 1 });
-    }
-  }
-  const W = 0.062; const total = bars.reduce((a, b) => a + b.h + 0.3, 0);
-  const pick = () => { let t = r() * total; for (const b of bars) { t -= b.h + 0.3; if (t <= 0) return b; } return bars[0]; };
   const sgn = () => (r() > 0.5 ? 1 : -1);
-  return fill(n, [
-    [50, () => { const b = pick(); return [b.x + sgn() * W, -0.75 + r() * b.h, b.z + sgn() * W * 1.7, b.tone * 0.75]; }],
-    [34, () => { const b = pick(); const e = r() > 0.5; return [b.x + (e ? sgn() : r() * 2 - 1) * W, -0.75 + b.h, b.z + (e ? r() * 2 - 1 : sgn()) * W * 1.7, 0]; }],
-    [10, () => { const b = pick(); return [b.x + (r() * 2 - 1) * W, -0.75 + b.h, b.z + (r() * 2 - 1) * W * 1.7, b.tone]; }],
-    [6, () => [(r() - 0.5) * 3.6, -0.76, (r() - 0.5) * 2, -0.8]],
+  const STRIPES = 9; const HW = 1.3; const BACK = -0.55; const FRONT = 0.5;
+  const tone = (s) => (s % 2 ? 0 : 1);
+  const awning = (x, v) => [x * (HW + v * 0.12), 0.95 - v * 0.42 - 0.07 * Math.sin(v * Math.PI), lerp(BACK, FRONT + 0.3, v)];
+  const stripe = (x) => Math.min(STRIPES - 1, Math.floor(((x + 1) / 2) * STRIPES));
+  const line = (w, p, q, t) => [w, () => onLine(r, p, q, t, 0.016)];
+  // a box drawn as its edges plus a light fill on the faces you can see
+  const box = (w, [x, y, z], [a, b, c], t) => [w, () => {
+    const p = [r(), r(), r()]; const axis = Math.floor(r() * 3);
+    if (r() < 0.62) p.forEach((_, i) => { if (i !== axis) p[i] = Math.round(p[i]); }); else p[[1, 2, 2][axis]] = 1;
+    return [x + p[0] * a, y + p[1] * b, z + p[2] * c, t];
+  }];
+  const ball = (w, x, y, z, q, t) => [w, () => { const h = r() * 2 - 1; const a = r() * TAU; const k = Math.sqrt(1 - h * h) * q; return [x + Math.cos(a) * k, y + h * q, z + Math.sin(a) * k, t]; }];
+  const tag = (u, v) => [1.56 + u * 0.24, 0.12 - v * 0.58, 0.62]; // u -1 to 1, v 0 (top) to 1
+  const out = fill(n, [
+    [27, () => { const x = r() * 2 - 1; return awning(x, r()).concat(tone(stripe(x))); }],
+    [9, () => { // scalloped edge
+      const s = Math.floor(r() * STRIPES); const u = r() * 2 - 1; const [, y, z] = awning(0, 1);
+      return [(((s + 0.5 + u * 0.5) / STRIPES) * 2 - 1) * (HW + 0.12), y - r() * 0.17 * Math.sqrt(1 - u * u), z, tone(s)];
+    }],
+    ...[-1, 1].flatMap((s) => [line(2, [s * HW, -0.95, FRONT], [s * HW, 0.6, FRONT], 0), line(2, [s * HW, -0.95, BACK], [s * HW, 0.95, BACK], -0.8)]),
+    [8, () => [(r() * 2 - 1) * HW, Math.round(r() * 9) / 9 * 1.15 - 0.2, BACK, -1]], // boards at the back
+    line(2, [-0.95, 0.28, BACK + 0.12], [0.95, 0.28, BACK + 0.12], 0),
+    ...[-0.75, -0.45, 0.1, 0.4, 0.7].map((x, i) => box(1.3, [x - 0.09, 0.29, BACK + 0.08], [0.17, [0.22, 0.14, 0.26, 0.17, 0.22][i], 0.14], i % 2 ? 1 : 0)),
+    [13, () => [(r() * 2 - 1) * 1.2, -0.28 - Math.round(r() * 7) / 7 * 0.66, FRONT, -0.75]], // counter
+    box(8, [-1.26, -0.28, FRONT - 0.42], [2.52, 0.05, 0.46], 0),
+    box(3, [-1, -0.22, 0.2], [0.34, 0.26, 0.22], 0), ball(2.4, -0.4, -0.1, 0.3, 0.12, 1), box(2.4, [-0.12, -0.22, 0.2], [0.24, 0.38, 0.18], -0.7), ball(1.8, 0.37, -0.13, 0.3, 0.1, 0), box(3, [0.62, -0.22, 0.16], [0.42, 0.18, 0.28], 1),
+    line(1.2, [1.42, 0.5, 0.78], tag(0, 0.1), 0),
+    [5, () => { const v = r(); const w = Math.min(1, 0.35 + v * 2.6); return tag((r() > 0.55 ? sgn() : r() * 2 - 1) * w, v).concat(1); }],
+    [2, () => tag((r() * 2 - 1) * 0.6, [0.5, 0.68][Math.floor(r() * 2)]).map((v, i) => (i === 2 ? v + 0.05 : v)).concat(0)],
   ]);
+  for (let i = 0; i < out.length; i += 4) out[i] -= 0.2; // stall and tag, centred together
+  return out;
 }
 
-/** A web page in its browser window, with parts floating at different depths. */
-function website(n) {
+/** The portfolio as four floating tiles: a neural network, a trading chart, a web page and a plane. */
+function portfolio(n) {
   const r = seeded(41);
-  const rect = (x, y, w, h, z, tone, weight) => [weight ?? w * h * 60, () => [x + r() * w, y - r() * h, z + (r() - 0.5) * 0.01, tone]];
-  const frame = (x, y, w, h, z, tone, weight) => [weight, () => {
-    const t = r() * 2 * (w + h);
-    const [px, py] = t < w ? [t, 0] : t < w + h ? [w, t - w] : t < 2 * w + h ? [t - w - h, h] : [0, t - 2 * w - h];
-    return [x + px, y - py, z, tone];
-  }];
-  const disc = (x, y, rad, z, tone, weight) => [weight, () => { const a = r() * TAU; const q = Math.sqrt(r()) * rad; return [x + Math.cos(a) * q, y + Math.sin(a) * q, z, tone]; }];
-  const hill = (x) => 0.16 + 0.2 * Math.abs(Math.sin(x * 4.1)) + 0.1 * Math.abs(Math.sin(x * 9 + 1));
+  const W = 1.46; const H = 0.94;
+  const tile = (cx, cy, z, tone, parts) => {
+    const at = (x, y, t, lift = 0.09) => [cx + x, cy + y, z + lift, t];
+    const seg = (w, p, q, t) => [w, () => { const [x, y, , k] = onLine(r, [...p, 0], [...q, 0], t, 0.012); return at(x, y, k); }];
+    const rect = (w, x, y, a, b, t) => [w, () => at(x + r() * a, y - r() * b, t)];
+    const disc = (w, x, y, q, t) => [w, () => { const a = r() * TAU; const k = Math.sqrt(r()) * q; return at(x + Math.cos(a) * k, y + Math.sin(a) * k, t, 0.13); }];
+    const frame = (w, t, back) => [w, () => { const k = r() * (W + H); const s = r() > 0.5 ? 0.5 : -0.5; return k < W ? at(k - W / 2, s * H, t, back) : at(s * W, k - W - H / 2, t, back); }];
+    return [frame(6, tone, 0), frame(2.4, -1, -0.12), [0.9, () => at((r() - 0.5) * W, (r() - 0.5) * H, -1, 0)], ...parts({ seg, rect, disc })];
+  };
+  const net = ({ seg, disc }) => {
+    const layers = [[-0.5, 3], [-0.17, 4], [0.17, 4], [0.5, 2]].map(([x, c]) => Array.from({ length: c }, (_, i) => [x, (i - (c - 1) / 2) * 0.22]));
+    return [
+      ...layers.slice(0, -1).flatMap((l, i) => l.flatMap((p, j) => layers[i + 1].map((q, k) => seg(0.34, p, q, (i + j + k) % 5 === 0 ? 1 : -0.8)))),
+      ...layers.flatMap((l, i) => l.map(([x, y]) => disc(0.85, x, y, 0.045, i === 3 ? 1 : 0))),
+    ];
+  };
+  const chart = ({ seg, rect }) => [-0.2, -0.1, -0.16, -0.02, 0.06, -0.01, 0.12, 0.2].flatMap((y, i, all) => {
+    const x = -0.56 + i * 0.16; const prev = i ? all[i - 1] : -0.28; const up = y > prev; const top = Math.max(y, prev) + 0.03;
+    return [rect(1.9, x - 0.05, top, 0.1, Math.abs(y - prev) + 0.06, up ? -0.85 : 1), seg(0.4, [x, top + 0.1], [x, top - Math.abs(y - prev) - 0.14], 0)];
+  });
+  const page = ({ seg, rect, disc }) => [
+    seg(1.6, [-W / 2, 0.33], [W / 2, 0.33], 0), disc(0.35, -0.64, 0.4, 0.028, 1), disc(0.35, -0.55, 0.4, 0.028, 0), disc(0.35, -0.46, 0.4, 0.028, -1),
+    rect(2.6, -0.6, 0.23, 0.6, 0.09, 0), rect(2, -0.6, 0.1, 0.44, 0.09, 0), rect(1.1, -0.6, -0.06, 0.3, 0.09, 1),
+    rect(3.6, 0.16, 0.23, 0.44, 0.38, -0.9), disc(0.9, 0.46, 0.11, 0.06, 1),
+    ...[0, 1, 2].map((i) => rect(1.1, -0.6 + i * 0.42, -0.23, 0.36, 0.14, i === 1 ? 0 : -0.7)),
+  ];
+  const plane = ({ seg }) => { // the same glider, seen from above
+    const turn = ([x, y]) => [x * 0.86 - y * 0.5, x * 0.5 + y * 0.86]; const s = (w, p, q, t) => seg(w, turn(p), turn(q), t);
+    return [
+      ...[-0.018, 0, 0.018].map((d) => s(1, [-0.36, d * 0.4], [0.36, d], 0)),
+      ...[0, 0.25, 0.5, 0.75, 1].flatMap((k) => [-1, 1].map((d) => s(1.5, [0.18 - k * 0.17, d * 0.02], [0.08 - k * 0.07, d * 0.6], k ? -0.5 : 1))),
+      ...[-1, 1].map((d) => s(0.7, [-0.32, 0], [-0.36, d * 0.17], 1)), s(1, [-0.36, -0.17], [-0.36, 0.17], 0),
+    ];
+  };
   return fill(n, [
-    frame(-1.5, 1, 3, 2, 0, -0.5, 13), frame(-1.5, 1, 3, 2, -0.16, -1, 5),
-    [4, () => [-1.5 + r() * 3, 0.79, 0, -0.5]],
-    disc(-1.38, 0.895, 0.035, 0.03, 1, 1.4), disc(-1.27, 0.895, 0.035, 0.03, 0, 1.4), disc(-1.16, 0.895, 0.035, 0.03, -1, 1.4),
-    rect(-0.7, 0.93, 1.4, 0.07, 0.02, -0.9, 3),
-    rect(-1.3, 0.6, 1.2, 0.13, 0.16, 0, 11), rect(-1.3, 0.41, 0.9, 0.13, 0.16, 0, 9),
-    rect(-1.3, 0.2, 1.05, 0.035, 0.1, -0.8, 2.6), rect(-1.3, 0.12, 0.85, 0.035, 0.1, -0.8, 2.2),
-    rect(-1.3, 0, 0.46, 0.14, 0.3, 1, 7),
-    frame(0.12, 0.64, 1.2, 0.8, 0.24, 0, 5), disc(1, 0.4, 0.12, 0.36, 1, 5),
-    [9, () => { const x = r() * 1.2; return [0.12 + x, -0.16 + r() * hill(x), 0.28, -0.9]; }],
-    ...[0, 1, 2].flatMap((i) => [frame(-1.3 + i * 0.9, -0.36, 0.8, 0.5, 0.12 + i * 0.06, 0, 3.4), rect(-1.22 + i * 0.9, -0.44, 0.64, 0.2, 0.12 + i * 0.06, -1, 3), rect(-1.22 + i * 0.9, -0.71, 0.42, 0.04, 0.12 + i * 0.06, 0, 1.2)]),
+    ...tile(-0.8, 0.54, 0.06, 0, net), ...tile(0.8, 0.54, -0.06, -0.4, chart),
+    ...tile(-0.8, -0.54, -0.06, -0.4, plane), ...tile(0.8, -0.54, 0.06, 0, page),
   ]);
 }
 
@@ -162,7 +197,7 @@ export const SHAPES = {
   cloud: { make: cloud, yaw: 0.3, pitch: 0.2, roll: 0, scale: 1.1 },
   glider: { make: glider, yaw: -0.75, pitch: 0.5, roll: 0.2, scale: 1 },
   network: { make: network, yaw: 0.45, pitch: 0.16, roll: 0, scale: 0.92 },
-  exchange: { make: exchange, yaw: -0.5, pitch: 0.42, roll: 0, scale: 0.92 },
-  website: { make: website, yaw: -0.42, pitch: 0.1, roll: 0.03, scale: 0.9 },
+  shop: { make: shop, yaw: -0.42, pitch: 0.2, roll: 0, scale: 0.84 },
+  portfolio: { make: portfolio, yaw: -0.3, pitch: 0.08, roll: 0.02, scale: 0.92 },
   paperPlane: { make: paperPlane, yaw: -0.6, pitch: 0.5, roll: 0.3, scale: 1 },
 };
