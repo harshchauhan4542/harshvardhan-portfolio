@@ -26,12 +26,13 @@ export const profile = {
       cta: 'See all my work', to: '/projects',
     },
   ],
-  // shown one at a time during the sunrise flight
-  beliefs: [
-    'I like problems where the details matter.',
-    'Money that must never move twice.',
-    'Orders matched in microseconds.',
-    'Pages that load before you blink.',
+  // how I work on a problem, one line at a time during the sunrise flight
+  approach: [
+    'I look for problems worth solving.',
+    'I listen to the people who have them.',
+    'I start small and build something real.',
+    'I learn from what goes wrong.',
+    'And I keep going until it works.',
   ],
   email: 'harshchauhan4542@gmail.com',
   phone: '+91 89305 25786',

@@ -81,7 +81,7 @@
 .dawn__lines { position: relative; height: calc(max(var(--seen), var(--low)) * .62); transition: height .3s var(--ease); display: grid; place-items: center; padding: 72px var(--gutter) 0; text-align: center; }
 .dawn__line { grid-area: 1 / 1; font-size: clamp(2.5rem, min(8vw, 15svh), 8.4rem); line-height: .98; font-weight: 660; font-stretch: 112%; letter-spacing: -.042em; max-width: 10em; text-wrap: balance; will-change: transform; text-shadow: 0 2px 40px rgb(10 20 70 / .35); }
 @media (prefers-reduced-motion: no-preference) {
-  .dawn { height: calc(var(--tall) + 380vh); }
+  .dawn { height: calc(var(--tall) + 460vh); }
   .dawn__view { position: sticky; top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

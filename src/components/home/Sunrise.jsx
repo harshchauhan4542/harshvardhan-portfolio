@@ -8,7 +8,7 @@ import { watchVisible } from '../../lib/visible';
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
 /**
- * What I care about, as a flight from night into morning. Scrolling moves the
+ * How I solve problems, as a flight from night into morning. Scrolling moves the
  * sun and the plane; the last frame is clear sky, which the next section continues.
  */
 export default function Sunrise() {
@@ -69,11 +69,11 @@ export default function Sunrise() {
   }, []);
 
   return (
-    <section className="dawn" ref={root} aria-label="What I care about">
+    <section className="dawn" ref={root} aria-label="How I solve problems">
       <div className="dawn__view">
         <div className="dawn__sky" ref={holder} aria-hidden="true" />
         <div className="dawn__lines">
-          {profile.beliefs.map((b) => <p className="dawn__line" key={b}>{b}</p>)}
+          {profile.approach.map((b) => <p className="dawn__line" key={b}>{b}</p>)}
         </div>
       </div>
     </section>
