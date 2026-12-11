@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
-import { ScrollTrigger, useGSAP, prefersReducedMotion } from '../../lib/motion';
+import { followScroll, useGSAP, prefersReducedMotion } from '../../lib/motion';
 import ParticleStage from '../figures/ParticleStage';
 
 const SHAPES = ['glider', 'network', 'exchange', 'website'];
@@ -31,11 +31,7 @@ export default function Hero() {
       });
     };
     show(0);
-    ScrollTrigger.create({
-      trigger: root.current, start: 'top top', end: 'bottom bottom',
-      onUpdate: (s) => show(Math.min(3, s.progress * 3.25)),
-      onRefresh: (s) => show(Math.min(3, s.progress * 3.25)),
-    });
+    followScroll(root.current, root.current.firstElementChild, (s) => show(Math.min(3, s.progress * 3.25)));
   }, { scope: root });
 
   return (

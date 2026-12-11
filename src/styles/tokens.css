@@ -20,6 +20,11 @@
   --gutter: clamp(20px, 4.5vw, 64px);
   --gap: clamp(88px, 11vw, 168px);
   --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Full-screen scenes. Phone browsers slide their bars away while you scroll, so the screen grows:
+     scenes are painted for the tallest it can get (--tall), words and buttons keep to what shows now (--seen). */
+  --tall: 100vh;
+  --seen: 100vh;
 }
 
 :root[data-theme="dark"] {
@@ -37,4 +42,10 @@
   --warm: #FF9670;
   --field: #15213A;
   --flow-warm: #FF8252;
+}
+
+@supports (height: 100dvh) {
+  :root { --tall: 100lvh; --seen: calc(100dvh - env(safe-area-inset-bottom, 0px)); }
+  /* and a little more, for the strip behind the system buttons */
+  @media (hover: none) { :root { --tall: calc(100lvh + 96px); } }
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { profile } from '../../data/profile';
 import { createFlight } from '../../lib/flight';
 import { createPace } from '../../lib/pace';
-import { ScrollTrigger, useGSAP, prefersReducedMotion } from '../../lib/motion';
+import { followScroll, useGSAP, prefersReducedMotion } from '../../lib/motion';
 import { watchVisible } from '../../lib/visible';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -32,10 +32,7 @@ export default function Sunrise() {
       });
     };
     show(0);
-    ScrollTrigger.create({
-      trigger: root.current, start: 'top top', end: 'bottom bottom',
-      onUpdate: (s) => show(s.progress), onRefresh: (s) => show(s.progress),
-    });
+    followScroll(root.current, root.current.firstElementChild, (s) => show(s.progress));
   }, { scope: root });
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { createPace } from '../../lib/pace';
 import { createWorld } from '../../lib/world';
-import { ScrollTrigger, useGSAP, prefersReducedMotion } from '../../lib/motion';
+import { followScroll, useGSAP, prefersReducedMotion } from '../../lib/motion';
 import { scrollToTarget } from '../../lib/scroll';
 import { watchVisible } from '../../lib/visible';
 
@@ -39,7 +39,7 @@ export default function World({ title, scene, chapters, id, className = '', chil
       bars.forEach((b, n) => b.style.setProperty('--fill', clamp(u - n, 0, 1)));
       setStop(Math.round(target.current));
     };
-    ScrollTrigger.create({ trigger: root.current, start: 'top top', end: 'bottom bottom', onUpdate: move, onRefresh: move });
+    followScroll(root.current, root.current.querySelector('.world__view'), move);
   }, { scope: root });
 
   const go = useCallback((n) => {
@@ -61,6 +61,7 @@ export default function World({ title, scene, chapters, id, className = '', chil
       const i = Number(node.dataset.place);
       return { node, i, pin: scene.pins[chapters[i].id][node.dataset.pin], text: node.firstChild };
     });
+    const front = el.querySelector('.world__seen'); // the part of the view that is on screen
     const signs = [...el.querySelectorAll('.sign')];
     const boards = [...el.querySelectorAll('.board')].map((node) => ({ node, w: 0, h: 0 }));
     let raf = 0; let prev = 0; let time = 6; let visible = false;
@@ -68,7 +69,7 @@ export default function World({ title, scene, chapters, id, className = '', chil
 
     /** Sizes labels to their text, and each board to the space beside its scene. */
     const layout = () => {
-      world.resize();
+      world.resize(front.offsetHeight);
       marks.forEach(({ text }) => {
         text.style.width = '';
         const range = document.createRange(); range.selectNodeContents(text);
@@ -77,7 +78,7 @@ export default function World({ title, scene, chapters, id, className = '', chil
       });
       boards.forEach(({ node }) => { node.style.cssText = ''; });
       if (world.isFlat()) { world.setBoards([]); return; }
-      const W = canvas.clientWidth; const H = canvas.clientHeight;
+      const W = canvas.clientWidth; const H = front.offsetHeight;
       const left = clamp(W * 0.048, 34, 130); const room = { w: W * 0.375, h: H - 196 };
       world.setBoards(boards.map((b) => {
         let best = 0;
@@ -135,8 +136,10 @@ export default function World({ title, scene, chapters, id, className = '', chil
       } else if (e.pointerType === 'mouse') lean = -(e.clientX / window.innerWidth - 0.5) * 0.05;
     };
     const fit = () => { layout(); draw(); };
-    const ro = new ResizeObserver(fit);
-    layout(); theme(); ro.observe(canvas);
+    const ro = new ResizeObserver((entries) => { // a browser bar sliding away only changes the height on screen
+      if (world.isFlat() && entries.every((e) => e.target === front)) { world.resize(front.offsetHeight); draw(); } else fit();
+    });
+    layout(); theme(); ro.observe(canvas); ro.observe(front);
     document.fonts?.ready.then(() => { if (canvas.isConnected) fit(); });
     const io = watchVisible(canvas, (on) => { visible = on; if (visible && !raf && !still) raf = requestAnimationFrame(frame); });
     canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
@@ -162,49 +165,51 @@ export default function World({ title, scene, chapters, id, className = '', chil
       <div className="world__view">
         <div className="world__canvas" ref={holder} aria-hidden="true" />
 
-        {/* short labels pinned to the models; the same facts are on each board */}
-        <div aria-hidden="true">
-          {chapters.map((c, i) => c.marks.map(([pin, text], n) => {
-            const lift = scene.pins[c.id][pin][3];
+        <div className="world__seen">
+          {/* short labels pinned to the models; the same facts are on each board */}
+          <div aria-hidden="true">
+            {chapters.map((c, i) => c.marks.map(([pin, text], n) => {
+              const lift = scene.pins[c.id][pin][3];
+              return (
+                <p key={c.id + pin} data-place={i} data-pin={pin} className={`mark mark--${lift < 0 ? 'down' : 'up'}${stop === i + 1 ? ' is-on' : ''}`} style={{ '--stem': `${Math.abs(lift)}px`, '--i': n }}>
+                  <span>{text}</span>
+                </p>
+              );
+            }))}
+          </div>
+
+          <div className={`world__intro wrap${stop === 0 ? ' is-on' : ''}`}>
+            <div><h1>{title}</h1>{children}</div>
+          </div>
+
+          {chapters.map((c, i) => {
+            const on = stop === i + 1; const full = on && open;
             return (
-              <p key={c.id + pin} data-place={i} data-pin={pin} className={`mark mark--${lift < 0 ? 'down' : 'up'}${stop === i + 1 ? ' is-on' : ''}`} style={{ '--stem': `${Math.abs(lift)}px`, '--i': n }}>
-                <span>{text}</span>
-              </p>
+              <article key={c.id} className={`board${on ? ' is-on' : ''}${full ? ' is-open' : ''}`} {...(full ? { 'data-lenis-prevent': '' } : {})}>
+                <header>
+                  {c.when && <p className="board__when">{c.when}</p>}
+                  <h2>{c.org}</h2>
+                  <p className="board__role">{c.role}</p>
+                </header>
+                <div className="board__full">
+                  {c.place && <p className="board__place">{c.place}</p>}
+                  {c.points.length > 0 ? <ul className="points">{c.points.map((p) => <li key={p}>{skim(p)}</li>)}</ul> : <p>{c.summary}</p>}
+                  {c.tags.length > 0 && <p className="tags">Skills used: {c.tags.join(', ')}</p>}
+                </div>
+                <ul className="board__marks">{c.marks.map(([pin, text]) => <li key={pin}>{text}</li>)}</ul>
+                {c.points.length > 0 && <button type="button" className="btn btn--small" aria-expanded={full} onClick={() => setOpen(!full)}>{full ? 'Show less' : 'Read the full board'}</button>}
+              </article>
             );
-          }))}
+          })}
+
+          {chapters.map((c, i) => <button key={c.id} type="button" tabIndex={-1} aria-hidden="true" className={`sign${stop === 0 ? ' is-on' : ''}`} onClick={() => go(i + 1)}>{c.short}</button>)}
+
+          <nav className="stops" aria-label={`${title}: jump to`}>
+            <ol className="wrap">
+              {chapters.map((c, i) => <li key={c.id}><button type="button" aria-current={stop === i + 1 ? 'step' : undefined} onClick={() => go(i + 1)}><span>{c.short}</span></button></li>)}
+            </ol>
+          </nav>
         </div>
-
-        <div className={`world__intro wrap${stop === 0 ? ' is-on' : ''}`}>
-          <div><h1>{title}</h1>{children}</div>
-        </div>
-
-        {chapters.map((c, i) => {
-          const on = stop === i + 1; const full = on && open;
-          return (
-            <article key={c.id} className={`board${on ? ' is-on' : ''}${full ? ' is-open' : ''}`} {...(full ? { 'data-lenis-prevent': '' } : {})}>
-              <header>
-                {c.when && <p className="board__when">{c.when}</p>}
-                <h2>{c.org}</h2>
-                <p className="board__role">{c.role}</p>
-              </header>
-              <div className="board__full">
-                {c.place && <p className="board__place">{c.place}</p>}
-                {c.points.length > 0 ? <ul className="points">{c.points.map((p) => <li key={p}>{skim(p)}</li>)}</ul> : <p>{c.summary}</p>}
-                {c.tags.length > 0 && <p className="tags">Skills used: {c.tags.join(', ')}</p>}
-              </div>
-              <ul className="board__marks">{c.marks.map(([pin, text]) => <li key={pin}>{text}</li>)}</ul>
-              {c.points.length > 0 && <button type="button" className="btn btn--small" aria-expanded={full} onClick={() => setOpen(!full)}>{full ? 'Show less' : 'Read the full board'}</button>}
-            </article>
-          );
-        })}
-
-        {chapters.map((c, i) => <button key={c.id} type="button" tabIndex={-1} aria-hidden="true" className={`sign${stop === 0 ? ' is-on' : ''}`} onClick={() => go(i + 1)}>{c.short}</button>)}
-
-        <nav className="stops" aria-label={`${title}: jump to`}>
-          <ol className="wrap">
-            {chapters.map((c, i) => <li key={c.id}><button type="button" aria-current={stop === i + 1 ? 'step' : undefined} onClick={() => go(i + 1)}><span>{c.short}</span></button></li>)}
-          </ol>
-        </nav>
       </div>
     </section>
   );

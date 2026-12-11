@@ -68,7 +68,7 @@ export function createWorld(canvas, scene) {
   const stand = make(scene.stand);
   const moving = scene.moving(make);
 
-  let view = pose(); let box = { w: 1, h: 1 }; let flat = false; let tall = false; let detail = 1; let boards = [];
+  let view = pose(); let box = { w: 1, h: 1 }; let full = 1; let flat = false; let tall = false; let detail = 1; let boards = [];
   const on = (i, ...local) => mul(land[i].place, pose(...local));
 
   /** Where the camera rests: 0 sees everything, then one stop per place. */
@@ -84,7 +84,8 @@ export function createWorld(canvas, scene) {
   return {
     isFlat: () => flat,
     setDetail(v) { detail = v; gpu.resize(v); },
-    resize() { gpu.resize(detail); box = { w: canvas.clientWidth || 1, h: canvas.clientHeight || 1 }; flat = window.matchMedia(FLAT).matches; tall = flat && !window.matchMedia(SIDEWAYS).matches; },
+    /** The scene is framed in the top `seen` pixels, which may be less than the whole canvas. */
+    resize(seen) { gpu.resize(detail); full = canvas.clientHeight || 1; box = { w: canvas.clientWidth || 1, h: Math.min(full, seen || full) }; flat = window.matchMedia(FLAT).matches; tall = flat && !window.matchMedia(SIDEWAYS).matches; },
 
     /** Stands a board at every place. `rects` say where each should appear, in CSS pixels, when the camera rests there. */
     setBoards(rects) {
@@ -106,7 +107,8 @@ export function createWorld(canvas, scene) {
       const mix = (k) => lerp(a[k], b[k], f);
       const c = a.c.map((v, n) => lerp(v, b.c[n], f));
       const dist = mix('dist') + (i ? Math.sin(f * Math.PI) * 9 : 0); // pull back between places
-      view = mul(lens(FOCAL, box.w / box.h, 2, 260, ...shift(mix('side'))), look(eyeOf(c, mix('yaw') + swing, mix('pitch'), dist), c));
+      const [sx, sy] = shift(mix('side')); const part = box.h / full;
+      view = mul(lens(FOCAL * part, box.w / full, 2, 260, sx, 1 - (1 - sy) * part), look(eyeOf(c, mix('yaw') + swing, mix('pitch'), dist), c));
       const sa = mix('yaw') - 0.95; const sunDir = [Math.sin(sa) * 0.66, 0.75, Math.cos(sa) * 0.66];
       const wave = (s, o = 0) => Math.sin(time * s + o);
       const items = [...land, trail, ...moving({ on, wave, time })];
@@ -142,7 +144,7 @@ export function createWorld(canvas, scene) {
     /** Screen position, in CSS pixels, of a point at a place. */
     project(i, point) {
       const [x, y, , w] = apply(view, apply(land[i].place, point));
-      return [((x / w) * 0.5 + 0.5) * box.w, (0.5 - (y / w) * 0.5) * box.h];
+      return [((x / w) * 0.5 + 0.5) * box.w, (0.5 - (y / w) * 0.5) * full];
     },
 
     /** How far board `n` has risen (0 to 1), and the CSS transform that lays a `w` by `h` pixel page exactly on it. */
@@ -152,7 +154,7 @@ export function createWorld(canvas, scene) {
       const m = mul(view, bd.place);
       const column = (x, y, o) => { // a direction (o = 0) or a point (o = 1) on the board, in homogeneous screen pixels
         const [cx, cy, q] = [0, 1, 3].map((r) => m[r] * x + m[4 + r] * y + o * m[12 + r]);
-        return [(cx + q) * 0.5 * box.w, (q - cy) * 0.5 * box.h, q];
+        return [(cx + q) * 0.5 * box.w, (q - cy) * 0.5 * full, q];
       };
       const o = column(-bd.w / 2, bd.h / 2, 1);
       if (o[2] <= 0) return { show: 0 };

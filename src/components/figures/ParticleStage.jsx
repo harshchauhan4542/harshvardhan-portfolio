@@ -19,9 +19,12 @@ export default function ParticleStage({ shapes, progress, spot = 'hero' }) {
     ref.current.append(canvas);
     const still = prefersReducedMotion();
     const small = window.innerWidth < 900;
-    const layout = (W, H) => (W < 900 && H > W * 0.7
+    const words = spot === 'hero' ? ref.current.nextElementSibling : null; // as tall as the part of the screen that shows
+    let seen = Infinity;
+    const place = (W, H) => (W < 900 && H > W * 0.7
       ? { x: W * 0.5, y: H * (spot === 'hero' ? 0.29 : 0.32), unit: Math.min(W * 0.27, H * 0.2) }
       : { x: W * (W > 1600 ? 0.75 : 0.72), y: H * (spot === 'hero' ? 0.5 : 0.54), unit: Math.min(W * 0.155, H * (spot === 'hero' ? 0.36 : 0.4)) });
+    const layout = (W, H) => place(W, Math.min(H, seen));
     let stage = null;
     try { stage = createParticles(canvas, ['cloud', ...key.split(',')], { count: small ? 11000 : 34000, layout }); } catch (e) { console.warn('Particles unavailable:', e.message); }
     if (!stage) { canvas.remove(); return undefined; }
@@ -49,8 +52,12 @@ export default function ParticleStage({ shapes, progress, spot = 'hero' }) {
       s.mouseX = e.clientX - b.left; s.mouseY = e.clientY - b.top;
       want.x = (e.clientX / window.innerWidth) * 2 - 1; want.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
-    const ro = new ResizeObserver(() => { stage.resize(); draw(); });
-    ro.observe(canvas);
+    const ro = new ResizeObserver((entries) => {
+      if (words) seen = words.offsetHeight;
+      if (entries.some((e) => e.target === canvas)) stage.resize();
+      draw();
+    });
+    ro.observe(canvas); if (words) ro.observe(words);
     const io = watchVisible(canvas, (on) => { visible = on; if (visible) start(); });
     if (!still) window.addEventListener('pointermove', onMove, { passive: true });
     return () => {
