@@ -5,7 +5,7 @@ export const profile = {
   // the home page's opening: who I am first, then one chapter per scroll, each with its own particle figure
   headline: ["I'm Harshvardhan.", 'I study aerospace and AI.'],
   intro:
-    "I'm an Aerospace Engineering undergraduate at IIT Kharagpur with a micro-specialisation in AI. In summer 2027 I join Windflow.ai as an AI Engineer intern.",
+    "I'm an Aerospace Engineering undergraduate at IIT Kharagpur with a micro-specialisation in AI. In summer 2027 I will join Windflow.ai as an AI Engineer intern.",
   chapters: [
     {
       figure: 'network',
